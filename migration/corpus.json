@@ -1,0 +1,158 @@
+{
+  "schema": "pqcr.corpus.v1",
+  "study": "PQCR-001A",
+  "revision": "ea339b733a2cb925090d6ff7f928b704b4c22bda",
+  "report_sha256": "373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153",
+  "pins_sha256": "6675f80f56de0af74c49b3868f528f2dc3774c255778b37ed9b8976d54b78342",
+  "environment_sha256": "7e0b2a7376e7a450fda3c9eda3218bfb109ac87eebfc5ec6bf10769e7f0df7e7",
+  "lock_sha256": "1f4af3a3d21c2575b62a8fcb1e6fb385960e78a41f43da1d197cc2a205a19059",
+  "vector_sha256": "4ddfbbd7eba7fff4a671dc4983f06fdb9109b8c784da4929a4543f01414b54cb",
+  "formats": {
+    "archive-v1": {
+      "schema": "pqcr.archive.v1",
+      "algorithm": "ML-DSA",
+      "parameter_set": "ML-DSA-65",
+      "mode": "pure",
+      "context_hex": "",
+      "key": "raw",
+      "key_bytes": 1952,
+      "signature": "detached-raw",
+      "signature_bytes": 3309,
+      "manifest": "sha256sum-lf",
+      "manifest_bytes": 77
+    }
+  },
+  "providers": {
+    "A": {
+      "backend": "OpenSSL 4.0.1 9 Jun 2026",
+      "native_sha256": "613ec570594be2691ce18fe8aa51aa4716584c0e586ec97dd790c4b9757b5a83",
+      "package": "cryptography",
+      "version": "50.0.0"
+    },
+    "B": {
+      "backend": "PQCLEAN_MLDSA65_CLEAN",
+      "native_sha256": "9d854e633ec04c2640fa71ee07591456445f131b1205ccd2a478b421f902f59e",
+      "package": "pqcrypto",
+      "version": "0.3.4"
+    },
+    "C": {
+      "package": "libcrypto.so.3",
+      "backend": "OpenSSL default",
+      "version": "3.5.x"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "A.original",
+      "format": "archive-v1",
+      "signer": "A",
+      "case": "original",
+      "key_sha256": "cd57a516b9c8980300008d1bf444290bb03bb0ca3212f7df5d1eead8efb3bc0f",
+      "decision": "ACCEPT",
+      "first_failure": null,
+      "signature_check": 1
+    },
+    {
+      "id": "A.changed-payload",
+      "format": "archive-v1",
+      "signer": "A",
+      "case": "changed-payload",
+      "key_sha256": "cd57a516b9c8980300008d1bf444290bb03bb0ca3212f7df5d1eead8efb3bc0f",
+      "decision": "REJECT",
+      "first_failure": "PAYLOAD_DIGEST",
+      "signature_check": 1
+    },
+    {
+      "id": "A.changed-manifest",
+      "format": "archive-v1",
+      "signer": "A",
+      "case": "changed-manifest",
+      "key_sha256": "cd57a516b9c8980300008d1bf444290bb03bb0ca3212f7df5d1eead8efb3bc0f",
+      "decision": "REJECT",
+      "first_failure": "SIGNATURE",
+      "signature_check": 1
+    },
+    {
+      "id": "A.unexpected-signer",
+      "format": "archive-v1",
+      "signer": "A",
+      "case": "unexpected-signer",
+      "key_sha256": "cd57a516b9c8980300008d1bf444290bb03bb0ca3212f7df5d1eead8efb3bc0f",
+      "decision": "REJECT",
+      "first_failure": "KEY_TRUST",
+      "signature_check": 0
+    },
+    {
+      "id": "A.missing-signature",
+      "format": "archive-v1",
+      "signer": "A",
+      "case": "missing-signature",
+      "key_sha256": "cd57a516b9c8980300008d1bf444290bb03bb0ca3212f7df5d1eead8efb3bc0f",
+      "decision": "REJECT",
+      "first_failure": "REQUIRED_INPUT",
+      "signature_check": 0
+    },
+    {
+      "id": "B.original",
+      "format": "archive-v1",
+      "signer": "B",
+      "case": "original",
+      "key_sha256": "3551cc7711b543d0f223320220d9e3f09326a758345e2e8e7c3539387944cc37",
+      "decision": "ACCEPT",
+      "first_failure": null,
+      "signature_check": 1
+    },
+    {
+      "id": "B.changed-payload",
+      "format": "archive-v1",
+      "signer": "B",
+      "case": "changed-payload",
+      "key_sha256": "3551cc7711b543d0f223320220d9e3f09326a758345e2e8e7c3539387944cc37",
+      "decision": "REJECT",
+      "first_failure": "PAYLOAD_DIGEST",
+      "signature_check": 1
+    },
+    {
+      "id": "B.changed-manifest",
+      "format": "archive-v1",
+      "signer": "B",
+      "case": "changed-manifest",
+      "key_sha256": "3551cc7711b543d0f223320220d9e3f09326a758345e2e8e7c3539387944cc37",
+      "decision": "REJECT",
+      "first_failure": "SIGNATURE",
+      "signature_check": 1
+    },
+    {
+      "id": "B.unexpected-signer",
+      "format": "archive-v1",
+      "signer": "B",
+      "case": "unexpected-signer",
+      "key_sha256": "3551cc7711b543d0f223320220d9e3f09326a758345e2e8e7c3539387944cc37",
+      "decision": "REJECT",
+      "first_failure": "KEY_TRUST",
+      "signature_check": 0
+    },
+    {
+      "id": "B.missing-signature",
+      "format": "archive-v1",
+      "signer": "B",
+      "case": "missing-signature",
+      "key_sha256": "3551cc7711b543d0f223320220d9e3f09326a758345e2e8e7c3539387944cc37",
+      "decision": "REJECT",
+      "first_failure": "REQUIRED_INPUT",
+      "signature_check": 0
+    }
+  ],
+  "adapter_sha256": "4c03f55991e46fe3a933edd1211ae442d0fbf8893e4209a97b6bb3a5054c3ddf",
+  "supported_formats": {
+    "A": [
+      "archive-v1"
+    ],
+    "B": [
+      "archive-v1"
+    ],
+    "C": [
+      "archive-v1"
+    ]
+  }
+}

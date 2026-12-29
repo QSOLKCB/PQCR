@@ -12,3 +12,5 @@ evidence/PQCR-001B/*.json -text
 evidence/PQCR-002/report.json -text
 cost/fixtures/* binary
 evidence/PQCR-003/*.json -text
+migration/corpus.json -text
+evidence/PQCR-004/report.json -text
