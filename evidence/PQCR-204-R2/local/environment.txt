@@ -1,0 +1,10 @@
+PQCR-204-R2 operator=EmergentMonk run=52599410256 attempt=1
+revision=b40118743e0befa6d131f6f0d314333317b9a419
+zip_sha256=ac73d59bae4cc0ad432ca68f4233e89be3a4bd162bb281d3c2290fb97412f91d
+evidence_sha256=d7b0be2ce77cbd9dc6d46ea2094bbc034578b0cbe0c831de48afc510360adf9e
+offline=operator-confirmed
+2026-12-29T21:20:29Z
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+7.0.0-48-generic x86_64
+uv 0.13.9 (x86_64-unknown-linux-gnu)
+Python 3.14.4

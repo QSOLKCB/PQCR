@@ -20,6 +20,13 @@ MEMBERS = (*RECORDS, "provenance.json")
 MANUAL = "workflow_dispatch"
 REPO = "QSOLKCB/PQCR"
 
+# Review pins for attempt 1 only. Fresh dispatches continue to use their own pins.
+RETAINED = ROOT / "evidence/PQCR-204-R2"
+REVISION = "b40118743e0befa6d131f6f0d314333317b9a419"
+HOSTED_INDEX = "d7b0be2ce77cbd9dc6d46ea2094bbc034578b0cbe0c831de48afc510360adf9e"
+LOCAL_INDEX = "40067887bc75f2283928852fb5ddca368c4de80a8d79afbf324f7bd95cee23b6"
+LOCAL_FILES = ("environment.txt", "verification.json", "status.txt")
+
 
 def request(actor, trigger, event, ref, workflow, revision, run_id, attempt, pin, confirmed):
     require(pin == study.PIN == PINS[ARCHIVE])
@@ -142,9 +149,39 @@ def collect(work, preparation):
     return report
 
 
+def check(root):
+    """Reproduce the reviewed comparison without executing any submitted code."""
+    plain(root)
+    require({p.name for p in root.iterdir()} == {"hosted", "local"})
+    local = root / "local"
+    plain(local)
+    require({p.name for p in local.iterdir()} == {*LOCAL_FILES, "SHA256SUMS"})
+    index = read(local / "SHA256SUMS", 512)
+    require(digest(index) == LOCAL_INDEX)
+    files = {name: read(local / name, 4096) for name in LOCAL_FILES}
+    require(index == b"".join(f"{digest(data)}  {name}\n".encode() for name, data in files.items()))
+    require(files["status.txt"] == b"verification_exit=0\n")
+
+    report = verify(root / "hosted", HOSTED_INDEX, REVISION)
+    expected = (json.dumps(report, indent=2) + "\n").encode()
+    require(files["verification.json"] == expected)
+    req = report["request"]
+    require(req["actor"] == "EmergentMonk" and req["run_id"] == "52599410256" and req["attempt"] == "1")
+    require(report["exits"] == [1, 0] and report["live"]["live"][study.MATCH] == 76)
+    return dict(schema="pqcr.terrain-review.v1", providers="NOT_RUN", revision=REVISION,
+                operator=req["actor"], run=req["url"], independence=report["live"]["independence"],
+                local_isolation="OPERATOR_DECLARED", verified_files=8,
+                undeclared_members=0, sentinel_findings=0, evidence_sha256=HOSTED_INDEX,
+                verification_sha256=digest(expected), verification_bytes=len(expected),
+                verification_exit=0, blocked_unresolved=report["blocked"]["live"][study.UNKNOWN],
+                protocol=report["live"]["protocol"], live=report["live"]["live"],
+                native_vs_x86=report["native_vs_x86"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("check", help="audit the retained ARM64 and workstation evidence")
     commands.add_parser("stage").add_argument("folder", type=Path)
     run = commands.add_parser("collect")
     run.add_argument("folder", type=Path)
@@ -154,8 +191,11 @@ def main():
     review.add_argument("--sha256", required=True)
     review.add_argument("--revision", required=True)
     args = parser.parse_args()
-    path = args.folder.absolute()
     try:
+        if args.action == "check":
+            print(json.dumps(check(RETAINED), indent=2))
+            return 0
+        path = args.folder.absolute()
         if args.action == "stage":
             stage(path, os.environ)
             return 0
