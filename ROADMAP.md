@@ -25,7 +25,7 @@ The [000C qualification record](docs/GLASS_BOX.md#local-qualification-record) re
 
 PQCR-001A recorded four acceptances and sixteen rejections. Twelve cases reached a signature provider. Eight stopped at earlier checks. Each direction contains an original, a changed payload, a changed manifest, an unexpected signer and a missing signature. Record the first failing check. Keep additional parser robustness cases in a separate suite. An execution error, unsupported case or unexecuted row must remain visible.
 
-PQCR-001B also checked a fresh run and a deliberately substituted signature. The [comparison record](docs/INDEPENDENT_WITNESS.md#observations-and-disagreements) distinguishes protocol agreement from a separate operator's replay. PQCR-006 retains that question. Optional PROVENANCE packaging remains open and must preserve public artefact identities.
+PQCR-001B also checked a fresh run and a deliberately substituted signature. The [comparison record](docs/INDEPENDENT_WITNESS.md#observations-and-disagreements) distinguishes protocol agreement from a separate operator's replay. The [workstation study](docs/WORKSTATION_REPLAY.md) records the separate operator’s result. Optional PROVENANCE packaging remains open and must preserve public artefact identities.
 
 ## Shared secrets and subsequent studies
 
@@ -37,17 +37,20 @@ PQCR-001B also checked a fresh run and a deliberately substituted signature. The
 | [PQCR-003 · THE COST OF VERIFICATION](docs/VERIFICATION_COST.md) | Merged | How does archive size affect verification cost for two signature families? | [Run the benchmark](README.md#measure-verification-cost). 28 controls matched before 2,412 timed operations. The [report](evidence/PQCR-003/report.json) binds six raw files, encoded sizes, median, p95, p99, host and worker peak RSS. |
 | [PQCR-004 · PROVIDER MIGRATION](docs/PROVIDER_MIGRATION.md) | Merged | Can a replacement verifier still read historical bundles? | [Repeat the switch](README.md#replay-provider-migration). Ten historical cases matched on the replacement. Both original verifiers matched before and after the switch. The [record](evidence/PQCR-004/report.json) binds the original report digest to the rollback check. |
 | [PQCR-005 · CHECKED INTERFACES](docs/CHECKED_INTERFACES.md) | Merged | Which properties of a manifest reader can we prove? | [Run the Ada reader](README.md#check-the-manifest-reader) and [repeat the proof](README.md#repeat-the-spark-proof). GNATprove discharged [28 checks](evidence/PQCR-005/gnatprove.txt). All 34 policy tests and 601 manifest comparisons matched. |
-| [PQCR-006 · INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md) | In review | Can another operator reproduce an archived result without the original workstation? | [Run the v1 kit](README.md#replay-from-the-portable-kit). The local and hosted replays each recovered 20/20 rows and the original 15,327 bytes. The [record chain](docs/INDEPENDENT_REPLAY.md#observations) preserves the earlier unsupported attempt. A separate human comparison remains open. |
+| [PQCR-006 · INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md) | Merged | Can another operator reproduce an archived result without the original workstation? | [Run the v1 kit](README.md#replay-from-the-portable-kit). The local and hosted replays each recovered 20/20 rows and the original 15,327 bytes. The [record chain](docs/INDEPENDENT_REPLAY.md#observations) preserves the earlier unsupported attempt.
+| [PQCR-006-R3 · INDEPENDENT WORKSTATION REPLAY](docs/WORKSTATION_REPLAY.md) | In review | Does a separately operated workstation reproduce the public archive? | [Audit R3](docs/WORKSTATION_REPLAY.md#audit-r3-without-providers). All 20 decisions and first failures, 16 provider answers, two native module hashes and 15,327 report bytes matched R1b and R2. | |
 
 The [PQCR-003 workflow](.github/workflows/cost.yml) checks public fixtures and audits the retained timings separately from the earlier studies. Timing runs are manual. No machine has to beat a latency or memory threshold.
 
-The [PQCR-004 corpus](migration/corpus.json) freezes the first study’s public inputs, format, key fingerprints and expected decisions. [Migration CI](.github/workflows/migration.yml) distinguishes disagreements, unavailable capabilities and execution failures. The rollback test covers an already prepared environment. Rebuilding that environment on another operator’s machine remains part of PQCR-006.
+The [PQCR-004 corpus](migration/corpus.json) freezes the first study’s public inputs, format, key fingerprints and expected decisions. [Migration CI](.github/workflows/migration.yml) distinguishes disagreements, unavailable capabilities and execution failures. The rollback test covers an already prepared environment. PQCR-006-R3 repeated the original archive comparison from prepared wheels. The full migration and rollback sequence remains a separate test.
 
 [PQCR-005 CI](.github/workflows/checked.yml) checks the SPARK contracts and tests the compiled reader separately. The [proof boundary](docs/CHECKED_INTERFACES.md#proof-record) leaves file collection, provider calls and the relationship between the model and the binary open. The [PQCR-006 kit](evidence/PQCR-006/PQCR-006-v1.zip) targets the original signed archive. It requires neither Ada nor the signing software.
 
 ### Independent operator milestone
 
-[Replay CI](.github/workflows/replay.yml) rebuilds the ZIP and installs the locked wheels offline without a cache. A separate operator can use the [transfer instructions](replay/OPERATOR.md) to return a comparison, including a discrepancy. Review the operator’s identity, environment changes, original and replay digests, affected rows and any linked corrections before describing a result as independently reproduced. Preserve version 1 when publishing a revised kit.
+**Reproduced for the PQCR-001A public archive.** On 29 December 2026, `EmergentMonk` returned a [separate workstation record](evidence/PQCR-006/records/08d56c4604b7aaba590c3d24ae4c71e9bf1fbc07b97f3f1aa51e53772009f827.json) from Ubuntu 26.04.1 LTS. [Replay CI](.github/workflows/replay.yml) audits the submitted answers before preparing its own providers. The [scope and evidence](docs/WORKSTATION_REPLAY.md#evidence-and-scope) distinguish the verified comparison from operator-supplied environment details.
+
+Further operators can follow the [transfer instructions](replay/OPERATOR.md) and return either a match or a discrepancy. Preserve version 1 and prior attempts when publishing corrections.
 
 ## How study status changes
 
