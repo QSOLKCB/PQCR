@@ -1,0 +1,85 @@
+name: PQCR-206 durable record
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Audit retained returns and stage two isolated copies offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/offline" <<'SH'
+          set -eu
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/python3 -I -B -S durable/study.py "$@"
+          SH
+          bash "$RUNNER_TEMP/offline" check
+          for copy in incoming reviewer; do
+            bash "$RUNNER_TEMP/offline" stage "$RUNNER_TEMP/$copy"
+            cmp durable/study.py "$RUNNER_TEMP/$copy/durable/study.py"
+          done
+          cd "$RUNNER_TEMP/incoming"
+          actor=(--operator github-actions --kind AUTOMATION)
+          bash ../offline run ../audit.json "${actor[@]}"
+          rc=0
+          bash ../offline run ../blocked.json "${actor[@]}" \
+            --profile archive-v1 --profile archive-v2 --profile ML-KEM-768 || rc=$?
+          test "$rc" = 1
+          cd ../reviewer
+          bash ../offline verify ../audit.json --sha256 "$(sha256sum ../audit.json | cut -d' ' -f1)"
+          rc=0
+          bash ../offline verify ../blocked.json --sha256 "$(sha256sum ../blocked.json | cut -d' ' -f1)" || rc=$?
+          test "$rc" = 1
+          python3 -I -B -S - <<'PY'
+          import json
+          with open("../blocked.json") as f:
+              assert json.load(f)["receipt"]["summary"]["UNRESOLVED"] == 76
+          PY
+      - name: Prepare pinned binary wheels while connected
+        run: |
+          cd "$RUNNER_TEMP"
+          python3.12 -m venv providers
+          providers/bin/python -m pip install --only-binary=:all: --require-hashes -r "incoming/terrain/$(uname -m).txt"
+      - name: Return and verify the correction offline
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/incoming"
+          parent=$(sha256sum ../blocked.json | cut -d' ' -f1)
+          rc=0
+          bash ../offline run ../corrected.json --operator github-actions --kind AUTOMATION \
+            --profile archive-v1 --profile archive-v2 --profile ML-KEM-768 \
+            --python ../providers/bin/python --parent ../blocked.json --parent-sha256 "$parent" --reason SETUP || rc=$?
+          test "$rc" -le 1
+          cd ../reviewer
+          result=0
+          bash ../offline verify ../corrected.json --sha256 "$(sha256sum ../corrected.json | cut -d' ' -f1)" \
+            --parent ../blocked.json --parent-sha256 "$parent" || result=$?
+          test "$result" = "$rc"
+          cmp evidence/PQCR-202/PQCR-202-v1.zip ../incoming/evidence/PQCR-202/PQCR-202-v1.zip
+          test "$rc" = 0
+          python3 -I -B -S - <<'PY'
+          import json
+          with open("../corrected.json") as f:
+              r = json.load(f)["receipt"]
+          assert r["summary"]["SUPPORTED_AND_MATCHED"] == 76
+          assert r["correction"]["reason"] == "SETUP" and r["independence"] == "UNVERIFIED"
+          PY
