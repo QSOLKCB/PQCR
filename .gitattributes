@@ -14,3 +14,4 @@ cost/fixtures/* binary
 evidence/PQCR-003/*.json -text
 migration/corpus.json -text
 evidence/PQCR-004/report.json -text
+evidence/PQCR-005/*.txt text eol=lf

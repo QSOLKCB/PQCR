@@ -35,13 +35,15 @@ PQCR-001B also checked a fresh run and a deliberately substituted signature. The
 | --- | --- | --- | --- |
 | [PQCR-002 · SHARED SECRETS](docs/SHARED_SECRETS.md) | Merged | Can two ML-KEM-768 providers agree in both directions? | [24/24 cases matched](evidence/PQCR-002/report.json). Four originals agreed. Eight changed-ciphertext or wrong-key cases disagreed. Twelve malformed inputs stopped at PQCR checks. |
 | [PQCR-003 · THE COST OF VERIFICATION](docs/VERIFICATION_COST.md) | Merged | How does archive size affect verification cost for two signature families? | [Run the benchmark](README.md#measure-verification-cost). 28 controls matched before 2,412 timed operations. The [report](evidence/PQCR-003/report.json) binds six raw files, encoded sizes, median, p95, p99, host and worker peak RSS. |
-| [PQCR-004 · PROVIDER MIGRATION](docs/PROVIDER_MIGRATION.md) | In review | Can a replacement verifier still read historical bundles? | [Repeat the switch](README.md#replay-provider-migration). Ten historical cases matched on the replacement. Both original verifiers matched before and after the switch. The [record](evidence/PQCR-004/report.json) binds the original report digest to the rollback check. |
-| PQCR-005 · Checked interfaces | Proposed | Which properties of a manifest reader can we prove? | Specify bounds and parsing contracts in Ada/SPARK or an equivalent tool. Record tool versions, assumptions, discharged obligations and open ones. |
+| [PQCR-004 · PROVIDER MIGRATION](docs/PROVIDER_MIGRATION.md) | Merged | Can a replacement verifier still read historical bundles? | [Repeat the switch](README.md#replay-provider-migration). Ten historical cases matched on the replacement. Both original verifiers matched before and after the switch. The [record](evidence/PQCR-004/report.json) binds the original report digest to the rollback check. |
+| [PQCR-005 · CHECKED INTERFACES](docs/CHECKED_INTERFACES.md) | In review | Which properties of a manifest reader can we prove? | [Run the Ada reader](README.md#check-the-manifest-reader) and [repeat the proof](README.md#repeat-the-spark-proof). GNATprove discharged [28 checks](evidence/PQCR-005/gnatprove.txt). All 34 policy tests and 601 manifest comparisons matched. |
 | PQCR-006 · Independent replay | Proposed | Can another operator reproduce an archived result without the original workstation? | Publish a versioned evidence bundle, SHA-256 inventory, offline instructions and a second operator's comparison with the original record. |
 
 The [PQCR-003 workflow](.github/workflows/cost.yml) checks public fixtures and audits the retained timings separately from the earlier studies. Timing runs are manual. No machine has to beat a latency or memory threshold.
 
 The [PQCR-004 corpus](migration/corpus.json) freezes the first study’s public inputs, format, key fingerprints and expected decisions. [Migration CI](.github/workflows/migration.yml) distinguishes disagreements, unavailable capabilities and execution failures. The rollback test covers an already prepared environment. Rebuilding that environment on another operator’s machine remains part of PQCR-006.
+
+[PQCR-005 CI](.github/workflows/checked.yml) checks the SPARK contracts and tests the compiled reader separately. The [proof boundary](docs/CHECKED_INTERFACES.md#proof-record) leaves file collection, provider calls and the relationship between the model and the binary open. PQCR-006 should let a second operator compare the evidence and preserve any discrepancy alongside the original record.
 
 ## How study status changes
 
