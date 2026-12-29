@@ -117,3 +117,26 @@ jobs:
             offline /usr/bin/python3 -I -B -S scripts/cbom.py verify "$run" --sha256 "$pin" || failed=1
           done
           exit "$failed"
+      - name: Check the detached PQCR-202 signature and reject a changed signature offline
+        if: ${{ !cancelled() && steps.wheels.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          data=evidence/PQCR-202
+          verify_signature() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              "$PWD/.venv/bin/python" -I -B scripts/package.py verify "$data/PQCR-202-v1.zip" \
+              --sha256 0590064e9be5333a98866b976300ae1a4bd4db6f1a00fa39841c66a0a22bac07 \
+              --key "$data/research.key" --key-sha256 1141bdcece99644c1d74f44f8849dcc338c092f6c81eaec640a3aa77e9b29b4c \
+              --signature "$1"
+          }
+          verify_signature "$data/research.sig" | tee "$work/good.json"
+          cmp "$work/good.json" "$data/assured.json"
+          python3 -I -B -c 'from pathlib import Path; d=Path("evidence/PQCR-202/research.sig").read_bytes(); import sys; sys.stdout.buffer.write(d[:-1]+bytes([d[-1]^1]))' > "$work/changed.sig"
+          rc=0
+          verify_signature "$work/changed.sig" > "$work/bad.json" || rc=$?
+          test "$rc" = 1
+          sed 's/"assurance": "VERIFIED"/"assurance": "FAILED"/' "$data/assured.json" | cmp - "$work/bad.json"
+          cat "$work/bad.json"

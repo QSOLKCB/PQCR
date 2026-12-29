@@ -58,7 +58,23 @@ The [full v2 run](evidence/PQCR-201/live-v2.json) matched 32/32 cases. The [part
 
 [Record and verify a new run](docs/CBOM.md#record-and-verify-a-new-run) · [Provider relationships](docs/CBOM.md#provider-relationships) · [Evidence digests](evidence/PQCR-201/SHA256SUMS)
 
-Next, PQCR-202 will package these records for independent offline transfer.
+### PQCR-202 — THE PORTABLE EVIDENCE PACKAGE
+
+The [portable ZIP](evidence/PQCR-202/PQCR-202-v1.zip) carries the public inputs and readers needed to check both profiles, six CBOM records, the original ledger receipt and four historical attempts. Two clean transfers verified and a restored copy rebuilt the same 615,825 bytes.
+
+Verify the package offline from this checkout with Python 3.11+ and the standard library.
+
+```sh
+uv run --offline --no-project python -I -B -S scripts/package.py verify \
+  evidence/PQCR-202/PQCR-202-v1.zip \
+  --sha256 0590064e9be5333a98866b976300ae1a4bd4db6f1a00fa39841c66a0a22bac07
+```
+
+Expect `PACKAGE_VERIFIED` and 66 public members. Detached assurance reads `NOT_PRESENT` unless requested separately. A recipient needs an independently trusted [verifier](scripts/package.py) and digest.
+
+[Transfer and restore](docs/PORTABLE_EVIDENCE.md#verify-a-transfer) · [Optional signature check](docs/PORTABLE_EVIDENCE.md#optional-detached-verification) · [Checksums](evidence/PQCR-202/SHA256SUMS)
+
+Next, PQCR-202A will test repeated construction, transfer, interruption and recovery.
 
 ## PQCR-006-R3 — Independent workstation replay
 

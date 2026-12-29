@@ -1,0 +1,9 @@
+{
+  "status": "PACKAGE_VERIFIED",
+  "package_identity": "69a7f3bb3e7587ba49703d126d8018fd477c0654ac2c32a74b62488bf71c247d",
+  "zip_sha256": "0590064e9be5333a98866b976300ae1a4bd4db6f1a00fa39841c66a0a22bac07",
+  "members": 66,
+  "assurance": "NOT_PRESENT",
+  "runs": 6,
+  "history": 4
+}
