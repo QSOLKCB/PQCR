@@ -1,0 +1,42 @@
+name: PQCR-004 provider migration
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migration:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare the original locked providers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/uv-bootstrap"
+          echo 'uv==0.13.15 --hash=sha256:58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28' > "$RUNNER_TEMP/uv.txt"
+          "$RUNNER_TEMP/uv-bootstrap/bin/pip" install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/uv.txt"
+          "$RUNNER_TEMP/uv-bootstrap/bin/uv" sync --locked --no-build --extra archive --python 3.12
+      - name: Check the historical record, switch verifiers and replay after rollback offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          offline() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              "$PWD/.venv/bin/python" -I -B migration/study.py "$@"
+          }
+          offline verify evidence/PQCR-004 --sha256 d5f98360a0cd8392824a2af6fea5ceb53c1c2bda993cce0d9e70ae511812327c
+          work=$(mktemp -d)
+          offline run "$work/run" | tee "$work/result.json"
+          digest=$(python3 -I -B -c 'import json,sys; print(json.load(sys.stdin)["report_sha256"])' < "$work/result.json")
+          cp -R "$work/run" "$work/clean"
+          offline verify "$work/clean" --sha256 "$digest"
+          git diff --exit-code -- evidence migration uv.lock
