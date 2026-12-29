@@ -12,14 +12,14 @@ The [preserved advanced plan](docs/archive/PQCR_ADVANCED_PLAN.md) records the pr
 | --- | --- | --- |
 | PQCR-000 · Foundations | Merged | [Study protocol](docs/PQCR-001.md), [record template](docs/EXPERIMENT.md) and research method. |
 | PQCR-000A · THE EXCAVATION | Merged | [Donor and attribution register](docs/EXCAVATION.md), preserved plan, architecture, Python CLI, exact public inputs, 20 unique planned IDs, negative tests and CI. |
-| [PQCR-000B · THE LEDGER](docs/LEDGER.md) | Implemented | [Replay a synthetic receipt](README.md#replay-a-synthetic-receipt) against frozen Unicode bytes. Verify identity exclusion, exact ID coverage, failure stages, all five totals and correction history. [Regression tests](tests/test_ledger.py) include rehashed inconsistent claims. |
-| PQCR-000C · THE GLASS BOX | Proposed | Connect simulated adapter outcomes to the ledger before testing the full protocol engine. Exercise success, rejection, unsupported capability, timeout and malformed output. Compare diagnostics on and off. Run the separate engineering qualification below. |
+| [PQCR-000B · THE LEDGER](docs/LEDGER.md) | Merged | [Replay a synthetic receipt](README.md#replay-a-synthetic-receipt) against frozen Unicode bytes. Verify identity exclusion, exact ID coverage, failure stages, all five totals and correction history. [Regression tests](tests/test_ledger.py) include rehashed inconsistent claims. |
+| [PQCR-000C · THE GLASS BOX](docs/GLASS_BOX.md) | Implemented | [Run 1,000 synthetic cycles](README.md#run-the-glass-box) through ordered checks, simulated provider outcomes, ledger replay and diagnostic comparisons. Retain fault and interruption probes separately. |
 | PQCR-001A · THE SIGNED ARCHIVE | Proposed | Pin two established providers. Check public vectors, local controls and raw encodings. Record backend independence and all four directions. Preserve 20 observations with expected, observed and interpreted fields, then replay from a clean directory. |
 | PQCR-001B · THE INDEPENDENT WITNESS | Proposed | Use a separately implemented reader to compare canonical bytes and recompute decisions. Document disagreements. Optional PROVENANCE packaging must preserve public artefact identities. |
 
 ### Separate engineering qualification
 
-PQCR-000C will exercise **1,000 synthetic cycles**. Record the schedule, environment, resource measurements, interruptions, recovery and every failed attempt. Check receipt determinism, replay, complete ID coverage, totals and diagnostic parity. Report resource trends against a declared baseline. Keep this count separate from the 20 observations in PQCR-001A.
+The [000C qualification record](docs/GLASS_BOX.md#local-qualification-record) reports **1,000 synthetic cycles**, 20,000 matching control rows, 100 fault probes and ten cooperative interruptions. All 1,110 receipt pairs matched with diagnostics off and on. The [resource readings](docs/GLASS_BOX.md#evidence-and-resource-readings) compare ten windows with the first 100 cycles. Real process-crash recovery and independent provider verification remain open.
 
 The first real study expects four acceptances and sixteen rejections. Each direction contains an original, a changed payload, a changed manifest, an unexpected signer and a missing signature. Record the first failing check. Keep additional parser robustness cases in a separate suite. An execution error, unsupported case or unexecuted row must remain visible.
 

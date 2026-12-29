@@ -61,6 +61,6 @@ The foundation reads a local checkout with Python's standard library. No keys, s
 | --- | --- | --- |
 | Someone replaces both a file and a local checksum | Check against a pinned recipe or digest in a reviewed revision. | The operator needs a trusted copy of PQCR. |
 | Accidental disclosure in study data | Accept exactly two known public byte strings. Suppress unexpected filenames and file contents in diagnostics. | This is a closed inventory check. Other repository paths still require human review. |
-| Missing work looks like success | Verify unique planned IDs and stages in tests. Label output PLANNED. | No observations exist until a study runs. |
+| Missing work looks like success | Verify unique planned IDs and stages in tests. Label output PLANNED. | [000C observations](GLASS_BOX.md) cover simulated execution only. |
 | Accidental network dependency | Use standard-library commands and run the CI tests in a separate network namespace after checkout. | Local `uv --offline` controls dependency resolution. It cannot isolate arbitrary code from the network. |
 | Misleading agreement | Keep distinct signer, verifier and first failure fields. | Future adapters must disclose shared backends and version identities. |

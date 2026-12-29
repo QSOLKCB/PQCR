@@ -6,7 +6,7 @@ Can a researcher verify a signed archive years after the original signing softwa
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first proposed experiment gives two implementations the same public evidence and asks whether they reach the same verdict.
 
-**PQCR-000B — THE LEDGER** records synthetic attempts offline. It checks all 20 case IDs, distinguishes an unexpected rejection from a provider error and keeps corrections alongside earlier records. The example uses declared test data. No cryptographic provider ran.
+**PQCR-000C — THE GLASS BOX** exercises the archive protocol with an in-memory simulator. All 20,000 control observations matched their expectations across 1,000 cycles. We kept the 100 fault probes and ten interrupted attempts separate. No cryptographic provider ran.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
 
@@ -44,7 +44,23 @@ The first command verifies the [preserved plan](docs/archive/PQCR_ADVANCED_PLAN.
 
 The second command prints **expectations** for A → A, A → B, B → A and B → B. Each direction has one original and four mutations. That makes **4 expected acceptances and 16 expected rejections**. A timeout cannot count as a rejection. The [ten research invariants](docs/INVARIANTS.md) explain how we will check the evidence.
 
-Next, **PQCR-000C — THE GLASS BOX** will test simulated providers and qualify the harness over 1,000 synthetic cycles. Real interoperability and independent replay follow in PQCR-001A and 001B. See [how we classify evidence](docs/METHOD.md#evidence-labels).
+## Run the Glass Box
+
+Use a fresh directory on a local filesystem with hard-link support. The example needs about 9 MiB on Linux. Keep the printed path for later replay.
+
+```sh
+work=$(mktemp -d)
+printf 'Qualification directory: %s/run\n' "$work"
+uv run --offline --no-project python -I -B scripts/pqcr.py glass qualify "$work/run"
+cmp tests/fixtures/glass/summary.json "$work/run/summary.json"
+uv run --offline --no-project python -I -B scripts/pqcr.py glass replay "$work/run"
+```
+
+Each control exercises the same 20 planned cases. The runner also checks 1,110 pairs of receipts with diagnostics off and on. The 100 injected mismatches, 300 simulated errors, 100 unsupported cases and 130 unexecuted rows belong to the separate probes. All ten retries reproduced their first seven rows.
+
+[Inspect a trace and the qualification record](docs/GLASS_BOX.md) · [Frozen summary](tests/fixtures/glass/summary.json) · [Evidence labels](docs/METHOD.md#evidence-labels)
+
+**Next up** is PQCR-001A, the first study with real providers. PQCR-001B will add an independently implemented reader.
 
 ## Inspect the first study
 

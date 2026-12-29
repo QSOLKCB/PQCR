@@ -46,7 +46,7 @@ Every observation requires an exact case `id` and `status`. Only the additional 
 | `UNSUPPORTED` | `reason` is `CAPABILITY_MISSING` | `unsupported` |
 | `UNEXECUTED` | `reason` is `NOT_RUN` or `INTERRUPTED` | `unexecuted` |
 
-`ACCEPT` requires a null first failure. `REJECT` requires one of `REQUIRED_INPUT`, `FILENAME_POLICY`, `KEY_TRUST`, `SIGNATURE`, `MANIFEST_FORMAT` or `PAYLOAD_DIGEST`. For example, the fixture's AA changed payload is rejected at SIGNATURE. It counts as a mismatch because the expected stage is PAYLOAD_DIGEST. The ledger compares the declared values. The protocol engine in 000C will exercise decision order.
+`ACCEPT` requires a null first failure. `REJECT` requires one of `REQUIRED_INPUT`, `FILENAME_POLICY`, `KEY_TRUST`, `SIGNATURE`, `MANIFEST_FORMAT` or `PAYLOAD_DIGEST`. For example, the fixture's AA changed payload is rejected at SIGNATURE. It counts as a mismatch because the expected stage is PAYLOAD_DIGEST. The ledger compares the declared values. The [000C simulator](GLASS_BOX.md) exercises decision order.
 
 ## Canonical bytes and identity
 
