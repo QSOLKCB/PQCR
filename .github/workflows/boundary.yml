@@ -1,0 +1,49 @@
+name: PQCR-205 checked boundary II
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Ada and SPARK tools
+        run: bash checked/prepare.sh "$RUNNER_TEMP/tools"
+      - name: Build and compare all admission cases offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/tools"
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env PATH="$tools/gnat/bin:$tools/gprbuild/bin:/usr/bin:/bin" \
+            LIBRARY_PATH="$tools/gnat/lib64" bash -eu -c '
+              gnat --version
+              gprbuild --version
+              python3 --version
+              gprbuild -p -P boundary/boundary.gpr
+              work=$(mktemp -d)
+              python3 -I -B -S boundary/parity.py run "$work/run"
+              cmp evidence/PQCR-205/cases.tsv "$work/run/cases.tsv"
+              cmp evidence/PQCR-205/summary.json "$work/run/summary.json"
+              python3 -I -B -S boundary/parity.py check
+            '
+      - name: Prove bounded admission offline
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/tools"
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env PATH="$tools/gnat/bin:$tools/gprbuild/bin:$tools/gnatprove/bin:/usr/bin:/bin" \
+            LIBRARY_PATH="$tools/gnat/lib64" bash boundary/prove.sh
