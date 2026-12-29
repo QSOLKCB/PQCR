@@ -10,3 +10,5 @@ evidence/PQCR-001A/**/manifest.sig binary
 witness/verify.py text eol=lf
 evidence/PQCR-001B/*.json -text
 evidence/PQCR-002/report.json -text
+cost/fixtures/* binary
+evidence/PQCR-003/*.json -text
