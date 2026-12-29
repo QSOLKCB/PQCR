@@ -114,7 +114,19 @@ uv run --offline --no-project python -I -B -S terrain/study.py check
 
 The ARM64 run used GitHub Actions. **Independent operator confirmation remains open.** [Study and limits](docs/SECOND_TERRAIN.md) · [Run a separate replay](docs/SECOND_TERRAIN.md#operator-handoff) · [Record digests](terrain/records.sha256)
 
-Next is PQCR-205 — THE CHECKED BOUNDARY II.
+### PQCR-205 — THE CHECKED BOUNDARY II
+
+**Ada and Python agreed on the first outcome in all 1,500 admission cases.** The [case log](evidence/PQCR-205/cases.tsv) records 469 passes and 1,031 rejections. It covers every entry in the portable package and all 625 ways to link four correction records to each other or to no parent.
+
+Audit the [retained results](evidence/PQCR-205/summary.json) offline with Python alone. This regenerates the cases, checks each decision and verifies the saved proof transcript against the policy sources.
+
+```sh
+uv run --offline --no-project python -I -B -S boundary/parity.py check
+```
+
+GNATprove [discharged 77/77 checks](evidence/PQCR-205/gnatprove.txt) for the bounded policy over supplied facts. ZIP parsing, hashing, provider behaviour and compiled equivalence remain outside the proof. [Read the scope](docs/CHECKED_BOUNDARY_II.md) or [rebuild and repeat the proof](docs/CHECKED_BOUNDARY_II.md#operator-replay). Independent operator confirmation remains open.
+
+Next is PQCR-206 — THE DURABLE RECORD.
 
 ## PQCR-006-R3 — Independent workstation replay
 
