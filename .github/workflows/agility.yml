@@ -1,0 +1,45 @@
+name: PQCR-203 agility matrix
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare isolated CPython 3.12 environments from pinned wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          for build in baseline update; do
+            python3.12 -m venv "$RUNNER_TEMP/$build"
+            "$RUNNER_TEMP/$build/bin/python" -m pip install --only-binary=:all: --require-hashes -r "agility/$build.txt"
+          done
+      - name: Audit the retained run and replay all three phases offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          offline() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/python3 -I -B -S agility/study.py "$@"
+          }
+          offline check
+          work=$(mktemp -d)
+          rc=0
+          offline run "$work/run" --baseline "$RUNNER_TEMP/baseline/bin/python" \
+            --update "$RUNNER_TEMP/update/bin/python" | tee "$work/result" || rc=$?
+          pin=$(python3 -I -B -S -c 'import json,sys; print(json.load(sys.stdin)["matrix_sha256"])' < "$work/result")
+          cp -R "$work/run" "$work/copy"
+          offline verify "$work/copy" --sha256 "$pin"
+          test "$rc" = 0
+          git diff --exit-code -- evidence profiles agility uv.lock
