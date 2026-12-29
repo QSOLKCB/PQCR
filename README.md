@@ -2,9 +2,11 @@
 
 **QSOL-IMC · Adelaide, South Australia · Independent research**
 
-How much time does a signature check add when you also have to verify every file in an archive?
+Can a replacement verifier read an old signed archive, and can we still repeat the original checks after switching back?
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first studies cover signed archives and shared secrets across OpenSSL and PQClean.
+
+**[PQCR-004 — PROVIDER MIGRATION](docs/PROVIDER_MIGRATION.md)** recovered the expected decisions and first failures for **10/10 historical cases** with system OpenSSL 3.5.10. The two original providers matched all 20 cases before the switch and all 20 after it. On rollback the original reader reproduced the entire 15,327-byte archive report.
 
 **[PQCR-003 — THE COST OF VERIFICATION](docs/VERIFICATION_COST.md)** compared ML-DSA-65 with SLH-DSA-SHA2-192s on one Linux host. All 28 functional controls matched before timing. On the 8 MiB workload, median signature checks took 0.127 ms and 0.380 ms respectively. Including key checks, key import and payload hashing brought those medians to 4.091 ms and 4.425 ms.
 
@@ -39,13 +41,35 @@ Each worker runs 10 warm-ups and collects 201 samples per scope. [Inspect the ra
 
 ## Prepare the Python providers
 
-PQCR-001A, the archive mode of PQCR-001B and live PQCR-002 exchanges use the same locked wheels. On a **first checkout** with an empty cache, run this once with package access on Linux x86-64.
+PQCR-001A, the archive mode of PQCR-001B, live PQCR-002 exchanges and the original verifiers in PQCR-004 use the same locked wheels. On a **first checkout** with an empty cache, run this once with package access on Linux x86-64.
 
 ```sh
 uv sync --locked --no-build --extra archive --python 3.12
 ```
 
 Use `--offline` on later syncs only when those wheels are cached. If uv reports a missing wheel such as `pqcrypto==0.3.4`, stop and repeat the connected setup above. A passing standard-library test suite checks the harness. The live provider commands below must also succeed to establish interoperability. Preserve any earlier unsupported report and use a fresh output directory.
+
+## Replay provider migration
+
+Check the [retained migration report](evidence/PQCR-004/report.json) against the [versioned corpus](migration/corpus.json) with Python 3.11+ and the standard library. This audits recorded observations without loading any provider.
+
+```sh
+python3 -I -B migration/study.py verify evidence/PQCR-004 \
+  --sha256 d5f98360a0cd8392824a2af6fea5ceb53c1c2bda993cce0d9e70ae511812327c
+```
+
+For a live run, [prepare the original wheels](#prepare-the-python-providers) first. The replacement uses the Linux system OpenSSL 3.5.x default provider. Run from the repository root with a new output directory.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  printf 'Migration directory: %s/run\n' "$work"
+  .venv/bin/python -I -B migration/study.py run "$work/run"
+)
+```
+
+Expect 50 matches and `RESTORED` on the supported setup. The runner switches readers in fresh processes without changing installed packages. A failed replacement still triggers rollback and exits nonzero. [Interpret the outcomes and check a public copy](docs/PROVIDER_MIGRATION.md#reading-the-report).
 
 ## Run the shared secret study
 
@@ -91,7 +115,7 @@ uv run --offline --no-project python -I -B witness/verify.py ledger tests/fixtur
 
 The first command should reproduce the [archive comparison](evidence/PQCR-001B/archive.json), including 12 signature checks. The second uses only the standard library to rebuild a separate [6,702-byte synthetic receipt](tests/fixtures/ledger/golden.json). Both commands exit 1 on disagreement. [Compare the exact bytes or run from a clean directory](docs/INDEPENDENT_WITNESS.md#replay-without-the-producer).
 
-**Next up** is PQCR-004, a study of provider migration with historical archives.
+**Next up** is PQCR-005, a study of checked interfaces for the manifest reader.
 
 ## Replay a synthetic receipt
 
@@ -163,7 +187,7 @@ A matching checksum alone cannot establish who supplied the file. An archive tha
 | [FIPS 203 · ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) | Shared secret establishment | Check agreement between providers without recording secrets. |
 | [FIPS 205 · SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final) | Stateless hash-based signatures | Measure signature size and verification cost on the same archive. |
 
-Later work covers migration between providers, resource use on ordinary computers and formal checks on the software that handles evidence. The provider integrations use established cryptographic libraries. A successful experiment supports a claim about the tested versions and inputs only.
+Later work covers formal checks on the software that handles evidence and replay by another operator. The provider integrations use established cryptographic libraries. A successful experiment supports a claim about the tested versions and inputs only.
 
 ## Australian context
 
