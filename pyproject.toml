@@ -1,0 +1,9 @@
+[project]
+name = "pqcr"
+version = "0.0.0"
+description = "Offline preparation and evidence checks for PQCR studies"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false

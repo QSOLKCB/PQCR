@@ -1,6 +1,6 @@
 # Security reporting
 
-PQCR currently contains research documentation and a public sample. There are no supported production releases. Use synthetic inputs and disposable test keys for experiments.
+PQCR currently checks a fixed public sample and research inputs offline. Keep all local outputs outside the allowlisted study tree. There are no supported production releases. Use synthetic inputs and disposable test keys for experiments.
 
 ## Reporting a concern
 

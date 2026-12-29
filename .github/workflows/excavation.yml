@@ -1,0 +1,28 @@
+name: PQCR-000A
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify local inventory and planning output
+        run: |
+          python3 -I -B scripts/pqcr.py check
+          python3 -I -B scripts/pqcr.py matrix
+          (cd studies/PQCR-001/public && sha256sum --check manifest.txt)
+      - name: Run tests without a network interface or elevated privileges
+        run: |
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/python3 -I -B -m unittest discover -s tests -v

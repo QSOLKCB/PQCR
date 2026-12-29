@@ -13,6 +13,21 @@ Choose a specific operation, an input and an observable outcome. State what woul
 - Separate online preparation from offline execution. List the files and dependencies needed for a clean replay. Include the working directory, exact commands, exit statuses and expected outputs.
 - Preserve public evidence and exclude secrets at collection time. Keep the digest inventory outside the set of files it hashes. State how a reviewer obtains a trusted copy of the inventory.
 
+## Evidence labels
+
+Assign labels to specific statements. One study can contain several kinds of evidence. Each statement needs its own basis.
+
+| Label | Meaning | Required context |
+| --- | --- | --- |
+| `DECLARED` | An operator, source or protocol supplies the statement. | Source, revision and scope |
+| `OBSERVED` | A run records the outcome directly. | Command, inputs, environment and raw result |
+| `DERIVED` | A calculation uses recorded inputs. | Inputs, method and result |
+| `REPRODUCED` | A separate recorded replay agrees. | Original and replay records, operator and differences |
+| `PROVEN` | A formal argument establishes a named property in its model. | Model, assumptions, proof artefact and remaining obligations |
+| `UNRESOLVED` | Evidence is missing, conflicting or inconclusive. | Gap, conflicting records and what remains open |
+
+The planned matrix is a declaration. Its generated counts are derived from that declaration. Neither label implies a provider ran. Identify an independent operator explicitly when claiming independent reproduction.
+
 ## Interpret results
 
 | Observation | What it can support | What remains open |
