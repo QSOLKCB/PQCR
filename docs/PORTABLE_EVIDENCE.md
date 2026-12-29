@@ -24,7 +24,7 @@ Use Python 3.11+ and the standard library. Obtain a reviewed verifier and the ex
 )
 ```
 
-Expect [PACKAGE_VERIFIED](../evidence/PQCR-202/result.json), 66 payload members, six runs, four historical records and NOT_PRESENT for detached assurance. The manifest is the 67th ZIP entry. Use a new destination for each build or restore. If interrupted during restoration, retain the partial copy separately and retry in a new directory. Crash recovery and repeated endurance testing belong to PQCR-202A.
+Expect [PACKAGE_VERIFIED](../evidence/PQCR-202/result.json), 66 payload members, six runs, four historical records and NOT_PRESENT for detached assurance. The manifest is the 67th ZIP entry. Use a new destination for each build or restore. If interrupted during restoration, retain the partial copy separately and retry in a new directory. [PQCR-202A](LONG_HAUL.md) tests this procedure with cooperative stops and forced worker exits during local transfers and restores.
 
 ## Inventory and trust
 

@@ -1,0 +1,33 @@
+name: PQCR-202A synthetic endurance and recovery
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run all 3,200 cycles offline and compare every attempt
+        shell: bash
+        run: |
+          set -euo pipefail
+          offline() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/python3 -I -B -S scripts/long_haul.py "$@"
+          }
+          work=$(mktemp -d)
+          offline check
+          offline qualify "$work/run"
+          offline check "$work/run"
+          cmp evidence/PQCR-202A/cycles.jsonl "$work/run/cycles.jsonl"
+          cmp evidence/PQCR-202A/summary.json "$work/run/summary.json"
