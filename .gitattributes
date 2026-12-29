@@ -40,3 +40,5 @@ evidence/PQCR-202A/** -text
 agility/** text eol=lf
 evidence/PQCR-203/** -text
 evidence/PQCR-203-unavailable/** -text
+terrain/** text eol=lf
+evidence/PQCR-204/** -text
