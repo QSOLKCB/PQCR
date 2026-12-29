@@ -86,7 +86,23 @@ uv run --offline --no-project python -I -B -S scripts/long_haul.py check
 
 [Repeat the full run on Linux](docs/LONG_HAUL.md#repeat-the-qualification) · [Qualification summary](evidence/PQCR-202A/summary.json) · [Tests](tests/test_long_haul.py)
 
-The run used local files and disposable workers. Power loss and independent transfer to a second platform remain open. PQCR-203 — THE AGILITY MATRIX is next.
+The run used local files and disposable workers. Power loss and independent transfer to a second platform remain open.
+
+### PQCR-203 — THE AGILITY MATRIX
+
+**228/228 functional observations matched.** The [baseline](evidence/PQCR-203/baseline.json) used cryptography 48.0.0 with OpenSSL 4.0.0. The [update](evidence/PQCR-203/update.json) moved to the v1 archive environment, cryptography 50.0.0 with OpenSSL 4.0.1. [Rollback](evidence/PQCR-203/rollback.json) restored the baseline identities and outcomes. PQCrypto stayed at 0.3.4.
+
+Each phase checked 20 historical and 32 admitted ML-DSA-65 archive cases plus 24 fresh ML-KEM-768 cases. The [separate missing-rollback run](evidence/PQCR-203-unavailable/matrix.json) preserved 152 matches and 76 unresolved rows.
+
+Audit the complete matrix offline without installing either provider environment.
+
+```sh
+uv run --offline --no-project python -I -B -S agility/study.py check
+```
+
+[Prepare and repeat the live study](docs/AGILITY_MATRIX.md#repeat-the-study) · [CBOM changes](evidence/PQCR-203/matrix.json) · [Scope and timing controls](docs/AGILITY_MATRIX.md#what-the-results-cover)
+
+Next is PQCR-204 — THE SECOND TERRAIN.
 
 ## PQCR-006-R3 — Independent workstation replay
 
