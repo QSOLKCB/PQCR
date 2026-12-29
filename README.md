@@ -1,8 +1,16 @@
 # ![PQCR — Post-Quantum Cryptography Research](docs/assets/pqcr.svg)
 
-PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. QSOL-IMC conducts this independent research in Adelaide, South Australia.
+[![Release v1.0.0](docs/assets/badges/release.svg)](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0)
+[![6 of 6 research missions implemented](docs/assets/badges/missions.svg)](ROADMAP.md)
+[![v1.0.0 regression tests passed, 110 of 110](docs/assets/badges/tests.svg)](#run-the-foundation-checks)
+[![SPARK policy checks discharged, 28 of 28](docs/assets/badges/spark.svg)](docs/CHECKED_INTERFACES.md#proof-record)
+[![Mozilla Public License 2.0](docs/assets/badges/licence.svg)](LICENSE)
 
-[Roadmap](ROADMAP.md) · [Replay the public archive](#replay-from-the-portable-kit) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
+## v1.0.0 — THE REPRODUCIBLE ARCHIVE
+
+**Released 29 December 2026.** PQCR is an offline-first research project from QSOL-IMC in Adelaide, South Australia. Its first six studies cover signed archives, shared secrets, verification costs, provider migration, Ada/SPARK interface checks and independent replay.
+
+[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Tagged source](https://github.com/QSOLKCB/PQCR/tree/v1.0.0) · [Roadmap](ROADMAP.md) · [Replay the archive](#replay-from-the-portable-kit) · [Research method](docs/METHOD.md)
 
 ## PQCR-006-R3 — Independent workstation replay
 
@@ -17,6 +25,13 @@ PQCR studies how to use standardised post-quantum cryptography in software that 
 The three runs shared the same public inputs and provider binaries. The [study record](docs/WORKSTATION_REPLAY.md) explains the scope of the comparison and preserves the submitted evidence. [Audit R3 without installing providers](docs/WORKSTATION_REPLAY.md#audit-r3-without-providers) or run your own comparison below.
 
 ## Replay from the portable kit
+
+To use the published version, start with a fresh checkout of [`v1.0.0`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a). If you already have that revision, start at the repository root.
+
+```sh
+git clone --branch v1.0.0 --depth 1 https://github.com/QSOLKCB/PQCR.git PQCR-v1.0.0
+cd PQCR-v1.0.0
+```
 
 The [v1 ZIP](evidence/PQCR-006/PQCR-006-v1.zip) contains public inputs, code, provider requirements and instructions. From a trusted checkout with Python 3.11+ and GNU coreutils, inspect the kit and audit the local correction chain offline. This first step needs no provider wheels.
 
@@ -53,7 +68,7 @@ If changing machines, transfer the original ZIP and `wheels` and extract the ver
 
 Keep the printed record digest and the new `records` directory even when a run fails. [Read the operator instructions](replay/OPERATOR.md) for auditing, correcting or submitting a comparison.
 
-## Earlier studies
+## Studies in v1.0.0
 
 **[PQCR-006 — INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md)** packages the public signed archive with its standalone witness and a [versioned inventory](evidence/PQCR-006/release.json). The [correction record](evidence/PQCR-006/records/a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff.json) links the successful local replay to its earlier unsupported attempt.
 
@@ -66,6 +81,8 @@ Keep the printed record digest and the new `records` directory even when a run f
 **[PQCR-002 — SHARED SECRETS](docs/SHARED_SECRETS.md)** recorded agreement in **both ML-KEM-768 cross-provider directions** and both local controls. All 24 cases matched their expected outcomes. Twelve compared secrets in memory and twelve checked how PQCR handles malformed inputs. The [public report](evidence/PQCR-002/report.json) contains decisions, provider requirements and fingerprints of public inputs.
 
 **[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
+
+**[PQCR-001A — THE SIGNED ARCHIVE](docs/SIGNED_ARCHIVE.md)** tested ML-DSA-65 signatures across OpenSSL and PQClean. Both providers verified the same 77-byte manifest. The [original report](evidence/PQCR-001A/archive/report.json) records the first failing check for each mutation.
 
 ## Check the manifest reader
 
@@ -223,7 +240,7 @@ One changed payload was rejected at the signature check instead of the file dige
 
 ## Run the foundation checks
 
-Without uv, start the Python commands at `python` using your installed interpreter.
+The v1.0.0 test suite contains 110 tests. These commands use Python 3.11+ and the standard library. Without uv, start each command at `python` using your installed interpreter.
 
 ```sh
 uv run --offline --no-project python -I -B scripts/pqcr.py check
@@ -233,7 +250,7 @@ uv run --offline --no-project python -I -B -m unittest discover -s tests -v
 
 The first command verifies the [preserved plan](docs/archive/PQCR_ADVANCED_PLAN.md), the [donor register](docs/donors.json) and the two exact sample files. To compare any of the 15 pinned files against local donor sources, see [THE EXCAVATION](docs/EXCAVATION.md#verify-a-local-donor).
 
-The second command prints **expectations** for A → A, A → B, B → A and B → B. Each direction has one original and four mutations. That makes **4 expected acceptances and 16 expected rejections**. A timeout cannot count as a rejection. The [ten research invariants](docs/INVARIANTS.md) explain how we will check the evidence.
+The second command prints **expectations** for A → A, A → B, B → A and B → B. Each direction has one original and four mutations. That makes **4 expected acceptances and 16 expected rejections**. A timeout cannot count as a rejection. The [ten research invariants](docs/INVARIANTS.md) describe the evidence checks.
 
 ## Run the Glass Box
 
@@ -276,6 +293,12 @@ The provider integrations use established cryptographic libraries. A successful 
 ## Australian context
 
 The Australian Signals Directorate [recommends planning for migration](https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography) and completing the transition to post-quantum cryptography by the end of 2030. Its [Information Security Manual](https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography) describes algorithm and parameter choices for the environments it covers. PQCR is independent. These references provide context and imply no government affiliation, validation or endorsement.
+
+## Cite v1.0.0
+
+Trent Slade (QSOL-IMC). 2026. *[PQCR — Post-Quantum Cryptography Research, The Reproducible Archive](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0)* (v1.0.0). Computer software and research evidence. GitHub.
+
+[Release commit `928b342dd92f85ae0bf5ec8bb87eba655268e72a`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a) · [Replay kit inventory](https://github.com/QSOLKCB/PQCR/blob/v1.0.0/evidence/PQCR-006/release.json)
 
 ## Participate
 
