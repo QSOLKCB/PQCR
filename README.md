@@ -25,7 +25,26 @@ The verifier restores all 129 tagged files in a temporary directory and runs the
 
 [Inspect the result](evidence/PQCR-200A/result.json) · [Check an independent source ZIP](docs/TIME_CAPSULE.md) · [Original v2 proposal](docs/archive/PQCR_V2_ROADMAP.md)
 
-Next, PQCR-200 will describe the old archive and a new profile explicitly. Later studies will track provider builds, transfer evidence, test recovery and compare a separately operated platform. The roadmap distinguishes a completed study, a successful offline transfer and a matching live run.
+### PQCR-200 — THE PROFILE REGISTRY
+
+The [registry](docs/PROFILE_REGISTRY.md) imports the original 20-case archive by reference. A second profile uses new signed fixtures at the 4,096-byte payload limit. Both prepared adapters matched [all 32 v2 cases](evidence/PQCR-200/admission.json), including the 4,097-byte rejection. A [partial installation](evidence/PQCR-200/partial.json) returned 16 matches, 16 unsupported rows and exit 1.
+
+Check both declarations, external pins, fixture bytes and retained admission evidence offline with the standard library.
+
+```sh
+uv run --offline --no-project python -I -B -S scripts/profiles.py check
+```
+
+For a fresh capability check, [prepare the providers](#prepare-the-python-providers) once and select a profile explicitly.
+
+```sh
+.venv/bin/python -I -B scripts/profiles.py probe archive-v1
+.venv/bin/python -I -B scripts/profiles.py probe archive-v2
+```
+
+[Inspect the import](profiles/archive-v1.json) · [Inspect the new profile](profiles/archive-v2.json) · [Read the controls and limitations](docs/PROFILE_REGISTRY.md#fixtures-and-controls)
+
+Next, PQCR-201 will record provider builds and shared implementation dependencies in a cryptographic bill of materials.
 
 ## PQCR-006-R3 — Independent workstation replay
 
@@ -159,7 +178,7 @@ Each worker runs 10 warm-ups and collects 201 samples per scope. [Inspect the ra
 
 ## Prepare the Python providers
 
-PQCR-001A, the archive mode of PQCR-001B, live PQCR-002 exchanges and the original verifiers in PQCR-004 use the same locked wheels. On a **first checkout** with an empty cache, run this once with package access on Linux x86-64.
+PQCR-001A, the archive mode of PQCR-001B, live PQCR-002 exchanges, the original verifiers in PQCR-004 and live PQCR-200 probes use the same locked wheels. On a **first checkout** with an empty cache, run this once with package access on Linux x86-64.
 
 ```sh
 uv sync --locked --no-build --extra archive --python 3.12

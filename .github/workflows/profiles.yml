@@ -1,0 +1,32 @@
+name: PQCR-200 profile registry
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  profiles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify both profiles, canonical bytes and negative controls offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          offline() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/python3 -I -B -S "$@"
+          }
+          offline scripts/profiles.py check
+          for id in archive-v1 archive-v2; do
+            offline scripts/profiles.py show "$id" | cmp - "profiles/$id.json"
+          done
+          offline -m unittest discover -s tests -p test_profiles.py -v

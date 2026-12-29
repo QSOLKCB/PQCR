@@ -98,3 +98,14 @@ jobs:
           digest=$(python3 -I -B -c 'import json,sys; print(json.load(sys.stdin)["report_sha256"])' < "$work/result.json")
           cp -R "$work/new" "$work/clean"
           kem verify "$work/clean" --sha256 "$digest"
+      - name: Probe both explicit PQCR-200 profiles with prepared providers offline
+        if: ${{ !cancelled() && steps.wheels.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for id in archive-v1 archive-v2; do
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              "$PWD/.venv/bin/python" -I -B scripts/profiles.py probe "$id"
+            echo
+          done
