@@ -114,6 +114,12 @@ uv run --offline --no-project python -I -B -S terrain/study.py check
 
 The ARM64 run used GitHub Actions. **Independent ARM64 operator confirmation remains open.** [Study and limits](docs/SECOND_TERRAIN.md) · [Run a separate replay](docs/SECOND_TERRAIN.md#operator-handoff) · [Record digests](terrain/records.sha256)
 
+### PQCR-204-R2 — THE INDEPENDENT ARM64 REPLAY
+
+**Ready for manual dispatch.** A separate operator can [check the package pin and run the replay](docs/INDEPENDENT_ARM64.md#dispatch-from-main) on GitHub-hosted Ubuntu 24.04 ARM64. Select **PQCR-204-R2 independent ARM64 replay** in Actions. The [manual workflow](.github/workflows/terrain-r2.yml) keeps both the unprepared control and the live comparison, together with the run provenance and checksums.
+
+[Verify the downloaded evidence offline](docs/INDEPENDENT_ARM64.md#verify-the-downloaded-evidence) and return it with an operator statement. The PR rehearsal counts as automation. Independent qualification remains pending until a reviewer checks the return and confirms operator separation.
+
 ### PQCR-205 — THE CHECKED BOUNDARY II
 
 **Ada and Python agreed on the first outcome in all 1,500 admission cases.** The [case log](evidence/PQCR-205/cases.tsv) records 469 passes and 1,031 rejections. It covers every entry in the portable package and all 625 ways to link four correction records to each other or to no parent.

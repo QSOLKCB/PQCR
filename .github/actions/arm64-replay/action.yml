@@ -1,0 +1,62 @@
+name: PQCR-204-R2 hosted comparison
+description: Stage pinned files, isolate the replay and publish only audited returns
+inputs:
+  package_sha256:
+    description: Trusted ZIP digest
+    required: true
+  operator_confirmed:
+    description: Operator declaration, always false for a rehearsal
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Validate request and freeze the nine-file transfer
+      id: stage
+      shell: bash
+      env:
+        PACKAGE_SHA256: ${{ inputs.package_sha256 }}
+        CONFIRMED: ${{ inputs.operator_confirmed }}
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        test "$(uname -m)" = aarch64
+        /usr/bin/python3.12 -I -B -S terrain/r2.py stage "$RUNNER_TEMP/r2"
+    - name: Prepare locked binary wheels while connected
+      id: prepare
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP/r2"
+        /usr/bin/python3.12 -m venv providers
+        providers/bin/python -m pip install --only-binary=:all: --require-hashes -r incoming/terrain/aarch64.txt
+    - name: Collect and recheck both returns with networking denied
+      if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+      shell: bash
+      env:
+        PREPARATION: ${{ steps.prepare.outcome }}
+      run: |
+        set -euo pipefail
+        sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+          --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+          /usr/bin/python3.12 -I -B -S terrain/r2.py collect "$RUNNER_TEMP/r2" "$PREPARATION"
+    - name: Retain reviewed public files even on incomplete comparisons
+      if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+      shell: bash
+      id: bundle
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP/r2/public"
+        sha256sum --check SHA256SUMS
+        pin=$(sha256sum SHA256SUMS | cut -d' ' -f1)
+        echo "Evidence SHA-256 $pin" >> "$GITHUB_STEP_SUMMARY"
+        echo "ready=true" >> "$GITHUB_OUTPUT"
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: ${{ !cancelled() && steps.bundle.outputs.ready == 'true' }}
+      with:
+        name: PQCR-204-${{ github.event_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/r2/public/blocked.json
+          ${{ runner.temp }}/r2/public/return.json
+          ${{ runner.temp }}/r2/public/provenance.json
+          ${{ runner.temp }}/r2/public/SHA256SUMS
+        if-no-files-found: error
