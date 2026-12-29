@@ -2,19 +2,19 @@
 
 [Foundation](EXCAVATION.md) · [Method](METHOD.md) · [Roadmap](../ROADMAP.md)
 
-These are requirements for the named domains. The last column identifies the work that can establish evidence. Planned checks remain open. The [current tests](../tests/test_excavation.py) cover the preparation layer only.
+These are requirements for the named domains. The last column identifies the work that can establish evidence. Planned checks remain open. The [foundation tests](../tests/test_excavation.py) cover preparation. The [ledger tests](../tests/test_ledger.py) exercise synthetic receipts and corrections.
 
 | ID | Domain and required property | Counterexample to retain | Evidence and owner |
 | --- | --- | --- | --- |
-| PQCR-INV-001 | Receipt identity binds every public field except the declared identity itself. | A limitation changes without changing the identity. | 000B · golden receipt and tamper checks |
+| PQCR-INV-001 | Receipt identity binds every public field except the declared identity itself. | A limitation changes without changing the identity. | 000B · [golden bytes and tamper checks](LEDGER.md#canonical-bytes-and-identity) |
 | PQCR-INV-002 | Planned cases equal matches + mismatches + execution errors + unsupported + unexecuted. | A missing observation disappears from the totals. | 000B · recompute all counts |
 | PQCR-INV-003 | Provider failure cannot satisfy an expected rejection. | A timeout appears as an invalid signature. | 000C · simulated outcomes |
 | PQCR-INV-004 | The expected key comes from a separate trusted source. | A different valid bundle supplies its own trust decision. | 000C and 001A · independent pin and wrong signer |
 | PQCR-INV-005 | Public output excludes private material. | A sentinel appears in a study file or diagnostic. | 000A checks fixed public inputs. Extend to all provider outputs before publication. |
 | PQCR-INV-006 | Offline replay needs no network access. | A missing local input triggers a download. | 000A isolates CI tests. Repeat for full replay in 001B. |
 | PQCR-INV-007 | Timings must reference a matching functional result. | A faster run skipped work. | 003 · compare the same workload before measuring |
-| PQCR-INV-008 | Each planned ID occurs once. The observation ID set must exactly match the plan. | Twenty rows contain one duplicate and one omission. | 000A tests planned IDs. 000B must validate observed IDs. |
-| PQCR-INV-009 | Independent writers encode the same admitted record as identical canonical bytes. | A Unicode arrow is escaped by one writer and emitted as UTF-8 by another. | 000B specifies golden bytes. 001B checks an independent implementation. |
+| PQCR-INV-008 | Each planned ID occurs once. The observation ID set must exactly match the plan. | Twenty rows contain one duplicate and one omission. | 000A tests planned IDs. 000B checks the exact ordered IDs of synthetic observations. |
+| PQCR-INV-009 | Independent writers encode the same admitted record as identical canonical bytes. | A Unicode arrow is escaped by one writer and emitted as UTF-8 by another. | 000B freezes a Unicode fixture. 001B checks an independent implementation. |
 | PQCR-INV-010 | Enabling diagnostics preserves decisions, first failures and execution states. | Logging changes the handling of an error. | 000C · compare identical inputs with diagnostics on and off |
 
 ## Why a rejection needs a stage

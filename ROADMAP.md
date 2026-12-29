@@ -11,9 +11,9 @@ The [preserved advanced plan](docs/archive/PQCR_ADVANCED_PLAN.md) records the pr
 | Mission | Status | Deliverable and evidence |
 | --- | --- | --- |
 | PQCR-000 · Foundations | Merged | [Study protocol](docs/PQCR-001.md), [record template](docs/EXPERIMENT.md) and research method. |
-| PQCR-000A · THE EXCAVATION | Implemented | [Donor and attribution register](docs/EXCAVATION.md), preserved plan, architecture, Python CLI, exact public inputs, 20 unique planned IDs, negative tests and CI. |
-| PQCR-000B · THE LEDGER | Proposed | Specify the versioned canonical receipt, strict input rules and golden bytes, including Unicode. Check every field binding, identity exclusion, unique case coverage and outcome totals. Preserve failed attempts and corrections. |
-| PQCR-000C · THE GLASS BOX | Proposed | Introduce the simulated adapter before the full protocol engine. Exercise success, rejection, unsupported capability, timeout and malformed output. Compare diagnostics on and off. Run the separate engineering qualification below. |
+| PQCR-000A · THE EXCAVATION | Merged | [Donor and attribution register](docs/EXCAVATION.md), preserved plan, architecture, Python CLI, exact public inputs, 20 unique planned IDs, negative tests and CI. |
+| [PQCR-000B · THE LEDGER](docs/LEDGER.md) | Implemented | [Replay a synthetic receipt](README.md#replay-a-synthetic-receipt) against frozen Unicode bytes. Verify identity exclusion, exact ID coverage, failure stages, all five totals and correction history. [Regression tests](tests/test_ledger.py) include rehashed inconsistent claims. |
+| PQCR-000C · THE GLASS BOX | Proposed | Connect simulated adapter outcomes to the ledger before testing the full protocol engine. Exercise success, rejection, unsupported capability, timeout and malformed output. Compare diagnostics on and off. Run the separate engineering qualification below. |
 | PQCR-001A · THE SIGNED ARCHIVE | Proposed | Pin two established providers. Check public vectors, local controls and raw encodings. Record backend independence and all four directions. Preserve 20 observations with expected, observed and interpreted fields, then replay from a clean directory. |
 | PQCR-001B · THE INDEPENDENT WITNESS | Proposed | Use a separately implemented reader to compare canonical bytes and recompute decisions. Document disagreements. Optional PROVENANCE packaging must preserve public artefact identities. |
 

@@ -6,13 +6,33 @@ Can a researcher verify a signed archive years after the original signing softwa
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first proposed experiment gives two implementations the same public evidence and asks whether they reach the same verdict.
 
-**PQCR-000A — THE EXCAVATION** adds offline checks for the research plan, five donor repositories and the first public sample. The CLI lists 20 planned cases. No provider has signed or verified an archive in this mission.
+**PQCR-000B — THE LEDGER** records synthetic attempts offline. It checks all 20 case IDs, distinguishes an unexpected rejection from a provider error and keeps corrections alongside earlier records. The example uses declared test data. No cryptographic provider ran.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
 
+## Replay a synthetic receipt
+
+Run from the repository root with Python 3.11+ and uv installed. The commands use only the Python standard library. Keep the printed identity with the directory if you want to replay the record later.
+
+```sh
+store=$(mktemp -d)
+identity=$(uv run --offline --no-project python -I -B scripts/pqcr.py ledger add "$store" tests/fixtures/ledger/attempt.json)
+printf 'Ledger directory: %s\n' "$store"
+uv run --offline --no-project python -I -B scripts/pqcr.py ledger verify "$store" "$identity"
+cmp "$store/$identity.json" tests/fixtures/ledger/golden.json
+```
+
+The example deliberately includes unsuccessful cases. A valid receipt preserves them all.
+
+| Planned | Matched | Mismatched | Execution error | Unsupported | Unexecuted |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 15 | 2 | 1 | 1 | 1 |
+
+One changed payload was rejected at the signature check instead of the file digest check. That is a mismatch even though rejection was expected. [Try recording a correction](docs/LEDGER.md#try-a-correction) and verify both versions, or read the [receipt format](docs/LEDGER.md#canonical-bytes-and-identity).
+
 ## Run the foundation checks
 
-From the repository root with Python 3.11+ and uv installed, run the following commands. The project uses only the Python standard library. Without uv, start each command at `python` using your installed interpreter.
+Without uv, start the Python commands at `python` using your installed interpreter.
 
 ```sh
 uv run --offline --no-project python -I -B scripts/pqcr.py check
@@ -24,7 +44,7 @@ The first command verifies the [preserved plan](docs/archive/PQCR_ADVANCED_PLAN.
 
 The second command prints **expectations** for A → A, A → B, B → A and B → B. Each direction has one original and four mutations. That makes **4 expected acceptances and 16 expected rejections**. A timeout cannot count as a rejection. The [ten research invariants](docs/INVARIANTS.md) explain how we will check the evidence.
 
-Next, THE LEDGER defines canonical receipts. THE GLASS BOX will test simulated providers and qualify the harness over 1,000 synthetic cycles. Real interoperability and independent replay follow in PQCR-001A and 001B. See [how we classify evidence](docs/METHOD.md#evidence-labels).
+Next, **PQCR-000C — THE GLASS BOX** will test simulated providers and qualify the harness over 1,000 synthetic cycles. Real interoperability and independent replay follow in PQCR-001A and 001B. See [how we classify evidence](docs/METHOD.md#evidence-labels).
 
 ## Inspect the first study
 
