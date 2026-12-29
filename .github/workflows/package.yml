@@ -1,0 +1,33 @@
+name: PQCR-202 portable evidence package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild, transfer twice and check negative cases without providers or network
+        shell: bash
+        run: |
+          set -euo pipefail
+          offline() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/python3 -I -B -S "$@"
+          }
+          work=$(mktemp -d)
+          (cd evidence/PQCR-202 && sha256sum --check SHA256SUMS)
+          offline scripts/package.py build "$work/rebuilt.zip" | tee "$work/result.json"
+          cmp "$work/rebuilt.zip" evidence/PQCR-202/PQCR-202-v1.zip
+          cmp "$work/result.json" evidence/PQCR-202/result.json
+          offline -m unittest discover -s tests -p test_package.py -v

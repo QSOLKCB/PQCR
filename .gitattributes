@@ -29,3 +29,9 @@ evidence/PQCR-200/** -text
 evidence/PQCR-200/**/public.key binary
 evidence/PQCR-200/**/manifest.sig binary
 evidence/PQCR-201/** -text
+package/** -text
+scripts/package.py text eol=lf
+evidence/PQCR-202/** -text
+evidence/PQCR-202/*.zip binary
+evidence/PQCR-202/*.key binary
+evidence/PQCR-202/*.sig binary
