@@ -1,0 +1,41 @@
+name: PQCR-003 verification cost
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  correctness:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check both signature families and audit retained samples offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          offline() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/python3 -I -B cost/bench.py "$@"
+          }
+          offline check
+          offline verify evidence/PQCR-003 --sha256 27e191cf4d6fc110bf4f5a83f3d083823ae3464918e29b286ba30a1c5db8998c
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            work=$(mktemp -d)
+            offline run "$work/new" | tee "$work/summary.json"
+            digest=$(python3 -I -B -c 'import json,sys; print(json.load(sys.stdin)["report_sha256"])' < "$work/summary.json")
+            cp -R "$work/new" "$work/clean"
+            offline verify "$work/clean" --sha256 "$digest"
+            for record in "$work/new"/*.json; do
+              echo "$(basename "$record")"
+              cat "$record"
+              echo
+            done
+          fi
