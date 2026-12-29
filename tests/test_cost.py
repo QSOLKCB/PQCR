@@ -4,6 +4,7 @@ from contextlib import nullcontext
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -103,6 +104,29 @@ class CostTests(unittest.TestCase):
             (self.folder / "report.json").write_bytes(raw)
             with self.assertRaises(bench.CheckError):
                 bench.verify(self.folder, corpus.digest(raw))
+
+    def test_check_cli_fails_on_provider_errors(self):
+        # Exercise the entry point without depending on the host's OpenSSL version.
+        script = """
+from pathlib import Path
+import runpy
+import sys
+from unittest.mock import patch
+
+sys.argv.pop(0)
+sys.path.insert(0, str(Path(sys.argv[0]).parent))
+import evp
+with patch.object(evp, "OpenSSL") as provider:
+    provider.return_value.version = "stub"
+    provider.return_value.key.side_effect = evp.ProviderError
+    runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+        result = subprocess.run([sys.executable, "-I", "-B", "-c", script,
+                                 str(ROOT / "cost/bench.py"), "check"], capture_output=True)
+        self.assertEqual(result.stderr, b"")
+        self.assertEqual(json.loads(result.stdout)["controls"],
+                         {name: "PROVIDER_ERROR" for name in bench.contract()})
+        self.assertEqual(result.returncode, 1)
 
     def test_global_gate_stops_timing_and_retains_failure(self):
         provider = Mock(version="stub", flags="stub")
