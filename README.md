@@ -2,9 +2,11 @@
 
 **QSOL-IMC · Adelaide, South Australia · Independent research**
 
-When a signed manifest reaches the reader, which checks can we prove it performs before returning a digest?
+Can another operator recover a signed archive’s decision table on a clean machine, without the original checkout or a populated package cache?
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first studies cover signed archives and shared secrets across OpenSSL and PQClean.
+
+**[PQCR-006 — INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md)** packages the public signed archive with its standalone witness and a [versioned inventory](evidence/PQCR-006/release.json). Fresh Debian and Ubuntu environments each recovered **20/20 decisions** and **all 15,327 report bytes**. The [correction record](evidence/PQCR-006/records/a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff.json) also preserves the link to an earlier unsupported attempt. A separate human operator’s comparison remains open.
 
 **[PQCR-005 — CHECKED INTERFACES](docs/CHECKED_INTERFACES.md)** models the signed archive’s file policy, decision order and 77-byte manifest grammar in Ada/SPARK. GNATprove discharged **28/28 checks** in the policy package. The executable passed 34 policy tests and matched the Python reader on **601/601 manifest cases**. The proof covers the parser and its supplied inputs. Signature verification and payload hashing remain separate.
 
@@ -17,6 +19,43 @@ PQCR studies how to use standardised post-quantum cryptography in software that 
 **[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
+
+## Replay from the portable kit
+
+The [v1 ZIP](evidence/PQCR-006/PQCR-006-v1.zip) contains public inputs, code, provider requirements and instructions. From a trusted checkout with Python 3.11+ and GNU coreutils, inspect the kit and audit the local correction chain offline. This first step needs no provider wheels.
+
+```sh
+work=$(mktemp -d)
+printf 'Replay directory %s\n' "$work"
+zip=evidence/PQCR-006/PQCR-006-v1.zip
+pin=2b65fa4d12b84fcb4b947c3e2f18bf6af87c81f18622cf23f865d936b4402f18
+echo "2e94197fb85326355ff0907134cc62ac0ba4165976ff3f83c923cb4518f0ab47  $zip" | sha256sum -c - &&
+  python3 -I -B -m zipfile -e "$zip" "$work/kit" &&
+  python3 -I -B "$work/kit/run.py" --sha256 "$pin" check &&
+  python3 -I -B "$work/kit/run.py" --sha256 "$pin" audit evidence/PQCR-006/records \
+  a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff
+```
+
+Expect `MATCH` and a chain length of two. Audit recomputes the comparison from recorded provider answers. For a **live replay**, use the same shell and prepare the four locked wheels once with network access and curl.
+
+```sh
+python3 -I -B "$work/kit/wheels.py" "$work/wheels"
+```
+
+If changing machines, transfer the original ZIP and `wheels` and extract the verified ZIP again. On the receiving machine, set `work` to their parent directory and set `pin` from the trusted value above. Verify the [transfer before executing any code](docs/INDEPENDENT_REPLAY.md#trust-and-transfer). Disconnect and run with Linux x86-64, glibc 2.34+, CPython 3.12 and uv installed. Replace `local-replay` with a public operator alias when contributing evidence.
+
+```sh
+(
+  set -eu
+  cd "$work"
+  uv venv --offline --no-cache --no-python-downloads --python 3.12 env
+  uv pip install --offline --no-cache --no-index --find-links wheels \
+    --only-binary :all: --require-hashes --python env/bin/python -r kit/requirements.txt
+  env/bin/python -I -B kit/run.py --sha256 "$pin" run records --operator local-replay
+)
+```
+
+Keep the printed record digest and the new `records` directory even when a run fails. [Read the operator instructions](replay/OPERATOR.md) for auditing, correcting or submitting a comparison.
 
 ## Check the manifest reader
 
@@ -151,8 +190,6 @@ uv run --offline --no-project python -I -B witness/verify.py ledger tests/fixtur
 ```
 
 The first command should reproduce the [archive comparison](evidence/PQCR-001B/archive.json), including 12 signature checks. The second uses only the standard library to rebuild a separate [6,702-byte synthetic receipt](tests/fixtures/ledger/golden.json). Both commands exit 1 on disagreement. [Compare the exact bytes or run from a clean directory](docs/INDEPENDENT_WITNESS.md#replay-without-the-producer).
-
-**Next up** is PQCR-006, an independent operator’s replay of a versioned evidence bundle.
 
 ## Replay a synthetic receipt
 

@@ -1,0 +1,70 @@
+name: PQCR-006 independent replay
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ZIP_SHA: 2e94197fb85326355ff0907134cc62ac0ba4165976ff3f83c923cb4518f0ab47
+      RELEASE_SHA: 2b65fa4d12b84fcb4b947c3e2f18bf6af87c81f18622cf23f865d936b4402f18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the public transfer file and verify before extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          echo "WORK=$work" >> "$GITHUB_ENV"
+          python3 -I -B replay/build.py "$work/rebuilt.zip"
+          cmp "$work/rebuilt.zip" evidence/PQCR-006/PQCR-006-v1.zip
+          cd "$work"
+          echo "$ZIP_SHA  rebuilt.zip" | sha256sum -c -
+          python3 -I -B -m zipfile -e rebuilt.zip kit
+          python3 -I -B kit/run.py --sha256 "$RELEASE_SHA" check
+      - name: Prepare pinned uv and the four portable wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$WORK"
+          python3.12 -m venv bootstrap
+          echo 'uv==0.13.15 --hash=sha256:58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28' > uv.txt
+          bootstrap/bin/pip install --only-binary=:all: --require-hashes -r uv.txt
+          python3 -I -B kit/wheels.py wheels
+      - name: Install without a cache, replay and audit in a network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$WORK"
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env RELEASE_SHA="$RELEASE_SHA" bash -euo pipefail <<'SH'
+          python3.12 --version
+          bootstrap/bin/uv venv --offline --no-cache --no-python-downloads --python /usr/bin/python3.12 env
+          bootstrap/bin/uv pip install --offline --no-cache --no-index --find-links wheels \
+            --only-binary :all: --require-hashes --python env/bin/python -r kit/requirements.txt
+          status=0
+          env/bin/python -I -B kit/run.py --sha256 "$RELEASE_SHA" run records --operator github-ci > result.json || status=$?
+          cat result.json
+          id=$(python3 -I -B -c 'import json; print(json.load(open("result.json"))["record_sha256"])')
+          sha256sum "records/$id.json"
+          python3 -I -B - "$id" <<'PY'
+          import json, sys
+          r = json.load(open("records/" + sys.argv[1] + ".json"))
+          print("Replay inputs", json.dumps({k: r[k] for k in ("metadata", "native", "answers")}))
+          PY
+          test "$status" = 0
+          python3 -I -S -B kit/run.py --sha256 "$RELEASE_SHA" audit records "$id"
+          env/bin/python -I -B kit/verify.py archive kit/archive --pins kit/pins.json \
+            --vectors kit/vectors.json --emit-report | cmp - kit/archive/report.json
+          python3 -I -B kit/run.py --sha256 "$RELEASE_SHA" check
+          SH

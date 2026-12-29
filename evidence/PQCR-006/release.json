@@ -1,0 +1,119 @@
+{
+  "members": [
+    {
+      "bytes": 16726,
+      "path": "LICENSE",
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    {
+      "bytes": 2178,
+      "path": "NIST-NOTICE.txt",
+      "sha256": "78e1c7e8b1027019408476bfdcfbd209887686a9c551755f8e9d435d28fd4183"
+    },
+    {
+      "bytes": 2800,
+      "path": "OPERATOR.md",
+      "sha256": "8ff4885cadcba0e3f08c5cca0c79d87babc6fad7c4c5b51bef1df0acef187e64"
+    },
+    {
+      "bytes": 3309,
+      "path": "archive/A/manifest.sig",
+      "sha256": "07bbb4d324d8ad8754ee139a55ce058a89808e79d0e6dd89c09b51dfb41b75c7"
+    },
+    {
+      "bytes": 77,
+      "path": "archive/A/manifest.txt",
+      "sha256": "d6c8ec3226b00faa196e718ac2ca67735ba4f568a39e40c725ce7b313459177c"
+    },
+    {
+      "bytes": 1952,
+      "path": "archive/A/public.key",
+      "sha256": "cd57a516b9c8980300008d1bf444290bb03bb0ca3212f7df5d1eead8efb3bc0f"
+    },
+    {
+      "bytes": 15,
+      "path": "archive/A/sample.txt",
+      "sha256": "13ff848cc7c6f51faef679254c9f91fc098b185972c291e74bce675010863f5a"
+    },
+    {
+      "bytes": 3309,
+      "path": "archive/B/manifest.sig",
+      "sha256": "89268c0b229e3b9ce05f680ff898ff1d1dbfe67e8c2e56b9bae8f7a46e5d77cd"
+    },
+    {
+      "bytes": 77,
+      "path": "archive/B/manifest.txt",
+      "sha256": "d6c8ec3226b00faa196e718ac2ca67735ba4f568a39e40c725ce7b313459177c"
+    },
+    {
+      "bytes": 1952,
+      "path": "archive/B/public.key",
+      "sha256": "3551cc7711b543d0f223320220d9e3f09326a758345e2e8e7c3539387944cc37"
+    },
+    {
+      "bytes": 15,
+      "path": "archive/B/sample.txt",
+      "sha256": "13ff848cc7c6f51faef679254c9f91fc098b185972c291e74bce675010863f5a"
+    },
+    {
+      "bytes": 15327,
+      "path": "archive/report.json",
+      "sha256": "373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153"
+    },
+    {
+      "bytes": 5245,
+      "path": "environment.json",
+      "sha256": "7e0b2a7376e7a450fda3c9eda3218bfb109ac87eebfc5ec6bf10769e7f0df7e7"
+    },
+    {
+      "bytes": 143,
+      "path": "pins.json",
+      "sha256": "6675f80f56de0af74c49b3868f528f2dc3774c255778b37ed9b8976d54b78342"
+    },
+    {
+      "bytes": 4565,
+      "path": "protocol.md",
+      "sha256": "7a0fab3ba9c929a1aa1feaf7c58508b38be2f13529a9a2993363268cde255111"
+    },
+    {
+      "bytes": 381,
+      "path": "requirements.txt",
+      "sha256": "12532594461e68005f39e11e9c789e925b081f9e62a701decf648e1eb7b369eb"
+    },
+    {
+      "bytes": 10852,
+      "path": "run.py",
+      "sha256": "c7b95502d07965345121a29fc170d8998b8cc09feb84685a9365647a668f0d5b"
+    },
+    {
+      "bytes": 8068,
+      "path": "study.md",
+      "sha256": "0ed6769edc1168cf8e17ce682e3160d5578d7cd3482dbdb60aa7bf243cec56cf"
+    },
+    {
+      "bytes": 55916,
+      "path": "uv.lock",
+      "sha256": "1f4af3a3d21c2575b62a8fcb1e6fb385960e78a41f43da1d197cc2a205a19059"
+    },
+    {
+      "bytes": 30493,
+      "path": "vectors.json",
+      "sha256": "4ddfbbd7eba7fff4a671dc4983f06fdb9109b8c784da4929a4543f01414b54cb"
+    },
+    {
+      "bytes": 13871,
+      "path": "verify.py",
+      "sha256": "33498e668a394eb5518b21f11666a5daf6a78866e2043a86cf3ef08b7268f266"
+    },
+    {
+      "bytes": 1710,
+      "path": "wheels.py",
+      "sha256": "bbf30f17acfe97d8f9e016bb8db497f2a852ee0b8312a06bbde3c310eb4ebe27"
+    }
+  ],
+  "release": "PQCR-006-v1",
+  "schema": "pqcr.release.v1",
+  "source_commit": "751922dc0d0b46aa0fd2c099eccb590dd9e3fe00",
+  "study": "PQCR-001A",
+  "study_commit": "ea339b733a2cb925090d6ff7f928b704b4c22bda"
+}
