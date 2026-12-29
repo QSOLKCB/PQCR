@@ -4,7 +4,7 @@
 
 ## v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
 
-**In development.** Can a separate operator recover the historical evidence, identify what changed in a provider or platform and return a verifiable comparison without rewriting the original?
+**Implementation complete through PQCR-206. Independent review remains open.** A separate operator can [audit the handoff and return a new record](docs/DURABLE_RECORD.md#operator-handoff). The [release scorecard](docs/DURABLE_RECORD.md#release-scorecard) tracks which claims still need external evidence. v1.0.0 remains the published release.
 
 The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. This roadmap governs implementation. [PQCR-100](https://qsol-imc.com/research/accessions/pqcr-100/) remains the institutional accession for v1.0.0. The proposed missions 100–106 become 200–206 in order. Two additional missions cover preservation before import and endurance before live comparisons.
 
@@ -20,7 +20,7 @@ The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. 
 | [PQCR-203 · THE AGILITY MATRIX](docs/AGILITY_MATRIX.md) | Implemented | [228/228 functional rows](evidence/PQCR-203/matrix.json) across baseline, update and rollback. Two archive profiles, fresh ML-KEM-768 cases in both directions, CBOM differences and 180 gated raw timings. A [missing rollback](evidence/PQCR-203-unavailable/matrix.json) retained all 76 unresolved cases. |
 | [PQCR-204 · THE SECOND TERRAIN](docs/SECOND_TERRAIN.md) | Implemented · independent return pending | [Predeclared Ubuntu ARM64](terrain/PLAN.md) verified the package and reproduced both decision tables. [Hosted replay](evidence/PQCR-204/arm64.json) matched 76/76 live cases with different module digests. The [blocked control](evidence/PQCR-204/blocked.json) preserved 76 unresolved cases. A separate operator must still [return a record](docs/SECOND_TERRAIN.md#operator-handoff). |
 | [PQCR-205 · THE CHECKED BOUNDARY II](docs/CHECKED_BOUNDARY_II.md) | Implemented · independent proof replay pending | Ada/SPARK and Python agreed on [1,500/1,500 admission cases](evidence/PQCR-205/summary.json), including 1,031 negatives across the corpus and coverage of all six payload classes. The [bounded proof](evidence/PQCR-205/gnatprove.txt) discharged 77/77 checks. A separate operator can [repeat the run or record a blocker](docs/CHECKED_BOUNDARY_II.md#operator-replay). |
-| PQCR-206 · THE DURABLE RECORD | Proposed next | An external operator receives the package and a trusted digest, audits offline, prepares dependencies separately, runs selected studies offline and returns a verifiable child record. Retain the original package and every discrepancy or failed transfer. |
+| [PQCR-206 · THE DURABLE RECORD](docs/DURABLE_RECORD.md) | Implemented · external return pending | The [audit](evidence/PQCR-206/audit.json) and [blocked attempt](evidence/PQCR-206/blocked.json) survive a [76/76 correction](evidence/PQCR-206/corrected.json). [CI](.github/workflows/durable.yml) repeats both sides offline on x86-64 and ARM64. An independent operator must still return a reviewed record. |
 
 ### Identity and compatibility rules
 
@@ -40,7 +40,7 @@ PQCR-202A completed **1,000 constructions, 1,000 transfer and restore cycles, 1,
 | Portable evidence demonstrated | An independent operator on the predeclared different environment verifies package closure, history and identities offline and returns a valid comparison. |
 | Live portability demonstrated | On that second terrain a named supported profile completes with matching functional results for every required case. Report exact byte and build comparisons separately. |
 
-For release review, link each row of the [original scorecard](docs/archive/PQCR_V2_ROADMAP.md#release-scorecard) to its evidence and state which decisions the results support. Require zero private-key or shared-secret sentinel findings, zero undeclared members and network-denied audit and replay after preparation. Report proof limitations, unresolved capabilities and unsuccessful attempts in the release notes. The v1 DOI and accession continue to identify v1 alone.
+The [current review](docs/DURABLE_RECORD.md#release-scorecard) maps the [original scorecard](docs/archive/PQCR_V2_ROADMAP.md#release-scorecard) to evidence. Next, obtain a separate operator’s comparison on the declared Ubuntu ARM64 target and a [proof replay or recorded blocker](docs/CHECKED_BOUNDARY_II.md#operator-replay). Require zero private-key or shared-secret sentinel findings, zero undeclared members and network-denied audit and replay after preparation. Report proof limitations, unresolved capabilities and unsuccessful attempts in the release notes. The v1 DOI and accession continue to identify v1 alone.
 
 ## v1.0.0 — THE REPRODUCIBLE ARCHIVE
 

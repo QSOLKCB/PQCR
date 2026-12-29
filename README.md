@@ -126,7 +126,19 @@ uv run --offline --no-project python -I -B -S boundary/parity.py check
 
 GNATprove [discharged 77/77 checks](evidence/PQCR-205/gnatprove.txt) for the bounded policy over supplied facts. ZIP parsing, hashing, provider behaviour and compiled equivalence remain outside the proof. [Read the scope](docs/CHECKED_BOUNDARY_II.md) or [rebuild and repeat the proof](docs/CHECKED_BOUNDARY_II.md#operator-replay). Independent operator confirmation remains open.
 
-Next is PQCR-206 — THE DURABLE RECORD.
+### PQCR-206 — THE DURABLE RECORD
+
+A separate operator can now [receive a 12-file handoff](docs/DURABLE_RECORD.md#operator-handoff), audit the original ZIP without providers and return a comparison for any selection of the two archives and ML-KEM-768. Each retry gets a new file. A correction requires the original record and its digest.
+
+The [audit-only return](evidence/PQCR-206/audit.json) verified six CBOM bindings and four historical records. The [unprepared attempt](evidence/PQCR-206/blocked.json) kept all 76 live cases unresolved. After preparation, the [linked correction](evidence/PQCR-206/corrected.json) matched **76/76**. The original package stayed byte-identical.
+
+Verify all three retained returns offline with Python 3.11+ and the standard library.
+
+```sh
+uv run --offline --no-project python -I -B -S durable/study.py check
+```
+
+The audit expects the blocked result and makes no live provider calls. [Ubuntu x86-64 and ARM64 automation](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216) repeated the transfer. The [v2 review](docs/DURABLE_RECORD.md#release-scorecard) still needs an external operator’s return and an independent proof replay attempt.
 
 ## PQCR-006-R3 — Independent workstation replay
 
