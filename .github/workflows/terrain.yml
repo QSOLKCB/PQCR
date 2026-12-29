@@ -1,0 +1,76 @@
+name: PQCR-204 second terrain
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Stage the public handoff and audit offline before preparation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          sh terrain/handoff.sh "$RUNNER_TEMP/incoming"
+          cd "$RUNNER_TEMP/incoming"
+          rc=0
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/python3 -I -B -S terrain/study.py run ../blocked.json \
+            --operator github-actions --kind AUTOMATION || rc=$?
+          test "$rc" = 1
+          python3 -I -B -S - <<'PY'
+          import json
+          with open("../blocked.json") as f:
+              r = json.load(f)["receipt"]
+          assert r["terrain"] == "TARGET" and r["summary"]["UNRESOLVED"] == 76
+          assert all(v["status"] == "MATCH" for v in r["protocol"].values())
+          PY
+      - name: Prepare hash-pinned CPython 3.12 ARM64 wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python3.12 -m venv providers
+          providers/bin/python -m pip install --only-binary=:all: --require-hashes -r incoming/terrain/aarch64.txt
+      - name: Replay on ARM64 and audit the returned comparison without providers
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/incoming"
+          offline() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/python3 -I -B -S terrain/study.py "$@"
+          }
+          rc=0
+          offline run ../arm64.json --operator github-actions --kind AUTOMATION \
+            --python "$RUNNER_TEMP/providers/bin/python" || rc=$?
+          pin=$(sha256sum ../arm64.json | cut -d' ' -f1)
+          result=0
+          offline verify ../arm64.json --sha256 "$pin" || result=$?
+          test "$result" = "$rc"
+          test "$result" -le 1
+          # Transport only the audited public comparison via the job log.
+          echo "PQCR204-SHA $pin"
+          base64 -w 640 ../arm64.json | sed 's/^/PQCR204-DATA /'
+          test "$rc" = 0
+          python3 -I -B -S - <<'PY'
+          import json
+          with open("../arm64.json") as f:
+              doc = json.load(f)
+          assert doc["receipt"]["terrain"] == "TARGET"
+          assert doc["receipt"]["summary"]["SUPPORTED_AND_MATCHED"] == 76
+          assert all(v == "DIFFERENT" for pair in doc["cbom"]["native_vs_x86"].values() for v in pair.values())
+          PY
