@@ -75,4 +75,4 @@ Return only the reviewed `return.json`, its digest by a separate trusted channel
 
 ## Limits
 
-**Independent operation remains unverified.** The hosted run demonstrates functional agreement across the two recorded architectures. A separate operator must still return a reviewed result on the selected target for the roadmap release condition. A public alias, host fields and a matching digest cannot authenticate the operator or hardware. The study makes no inference about physical CPU speed, native execution versus emulation, build provenance, broader portability or security certification.
+The original hosted run demonstrates automated agreement across architectures. The [reviewed R2 return](INDEPENDENT_ARM64.md#reviewed-return) supplies the additional evidence for separate operation. A public alias, host fields and a matching digest cannot authenticate the operator or hardware. The study makes no inference about physical CPU speed, native execution versus emulation, build provenance, broader portability or security certification.

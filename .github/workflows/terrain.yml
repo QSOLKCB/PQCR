@@ -16,6 +16,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Reproduce the R2 workstation report without providers or network
+        run: |
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/python3 -I -B -S terrain/r2.py check
       - name: Stage the public handoff and audit offline before preparation
         shell: bash
         run: |

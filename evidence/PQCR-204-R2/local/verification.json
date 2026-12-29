@@ -1,0 +1,92 @@
+{
+  "exits": [
+    1,
+    0
+  ],
+  "preparation": "success",
+  "request": {
+    "actor": "EmergentMonk",
+    "attempt": "1",
+    "confirmed": "true",
+    "event": "workflow_dispatch",
+    "kind": "OPERATOR_DECLARED",
+    "pin": "0590064e9be5333a98866b976300ae1a4bd4db6f1a00fa39841c66a0a22bac07",
+    "ref": "refs/heads/main",
+    "revision": "b40118743e0befa6d131f6f0d314333317b9a419",
+    "run_id": "52599410256",
+    "runner": "ubuntu-24.04-arm",
+    "schema": "pqcr.terrain-request.v1",
+    "trigger": "EmergentMonk",
+    "url": "https://github.com/QSOLKCB/PQCR/actions/runs/52599410256/attempts/1",
+    "workflow": "QSOLKCB/PQCR/.github/workflows/terrain-r2.yml@refs/heads/main"
+  },
+  "blocked": {
+    "record_sha256": "5893ed45e6e8031a8cbf54c201d6f3a72023b2557d9fa4040e22504fbb236c17",
+    "terrain": "TARGET",
+    "operator": "EmergentMonk",
+    "independence": "UNVERIFIED",
+    "package": "PACKAGE_VERIFIED",
+    "protocol": {
+      "archive-v1": {
+        "cases": 20,
+        "rows_sha256": "9aae2f21e989b0846842ee1774c1b6c1f3bebb28e12a34f8ded789b0df164f6b",
+        "status": "MATCH"
+      },
+      "archive-v2": {
+        "cases": 32,
+        "rows_sha256": "b0ce2167b51826588b6068edebffd9cfd4feb495daed13ac970ecfc087a2d485",
+        "status": "MATCH"
+      }
+    },
+    "live": {
+      "SUPPORTED_AND_MATCHED": 0,
+      "SUPPORTED_BUT_DIFFERENT": 0,
+      "EXPLICITLY_UNSUPPORTED": 0,
+      "EXECUTION_FAILED": 0,
+      "UNRESOLVED": 76
+    },
+    "status": "INCOMPLETE_OR_DIFFERENT"
+  },
+  "live": {
+    "record_sha256": "c93261dfb3bffe64b974035aa4c1fc67811853358b7743277c802264a5e53afa",
+    "terrain": "TARGET",
+    "operator": "EmergentMonk",
+    "independence": "UNVERIFIED",
+    "package": "PACKAGE_VERIFIED",
+    "protocol": {
+      "archive-v1": {
+        "cases": 20,
+        "rows_sha256": "9aae2f21e989b0846842ee1774c1b6c1f3bebb28e12a34f8ded789b0df164f6b",
+        "status": "MATCH"
+      },
+      "archive-v2": {
+        "cases": 32,
+        "rows_sha256": "b0ce2167b51826588b6068edebffd9cfd4feb495daed13ac970ecfc087a2d485",
+        "status": "MATCH"
+      }
+    },
+    "live": {
+      "SUPPORTED_AND_MATCHED": 76,
+      "SUPPORTED_BUT_DIFFERENT": 0,
+      "EXPLICITLY_UNSUPPORTED": 0,
+      "EXECUTION_FAILED": 0,
+      "UNRESOLVED": 0
+    },
+    "status": "MATCH"
+  },
+  "native_vs_x86": {
+    "archive-v1": {
+      "A": "DIFFERENT",
+      "B": "DIFFERENT"
+    },
+    "archive-v2": {
+      "A": "DIFFERENT",
+      "B": "DIFFERENT"
+    },
+    "ML-KEM-768": {
+      "A": "DIFFERENT",
+      "B": "DIFFERENT"
+    }
+  },
+  "evidence_sha256": "d7b0be2ce77cbd9dc6d46ea2094bbc034578b0cbe0c831de48afc510360adf9e"
+}

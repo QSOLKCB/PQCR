@@ -1,5 +1,6 @@
 """Synthetic operator fixtures exercise the R2 reader without claiming a new replay."""
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -142,3 +143,64 @@ class HostedTests(unittest.TestCase):
         record.symlink_to(self.work / "copy")
         with self.assertRaises(ValueError):
             r2.verify(self.folder, self.pin, REV)
+
+
+class RetainedReviewTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = shutil.copytree(r2.RETAINED, Path(tmp.name) / "return")
+        self.local = self.root / "local"
+
+    def test_provider_free_check_from_another_directory(self):
+        result = subprocess.run([sys.executable, "-I", "-B", "-S", ROOT / "terrain/r2.py", "check"],
+                                cwd=self.root, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        audit = json.loads(result.stdout)
+        self.assertEqual(audit["providers"], "NOT_RUN")
+        self.assertEqual(audit["independence"], "UNVERIFIED")
+        self.assertEqual(audit["operator"], "EmergentMonk")
+        self.assertEqual(audit["blocked_unresolved"], 76)
+        self.assertEqual(audit["live"][r2.study.MATCH], 76)
+        self.assertEqual(audit["verification_bytes"], 2634)
+        self.assertEqual(audit["verification_sha256"], r2.digest((self.local / "verification.json").read_bytes()))
+
+    def test_both_inventories_and_links(self):
+        for folder in (self.root, self.local, self.root / "hosted"):
+            extra = folder / "unexpected"
+            extra.touch()
+            with self.assertRaises(ValueError):
+                r2.check(self.root)
+            extra.unlink()
+        status = self.local / "status.txt"
+        copy = self.root.parent / "copy"
+        status.rename(copy)
+        status.symlink_to(copy)
+        with self.assertRaises(ValueError):
+            r2.check(self.root)
+
+    def test_changed_environment_and_resealed_report(self):
+        (self.local / "environment.txt").write_bytes(b"altered")
+        with self.assertRaises(ValueError):
+            r2.check(self.root)
+        shutil.copyfile(r2.RETAINED / "local/environment.txt", self.local / "environment.txt")
+        path = self.local / "verification.json"
+        path.write_bytes(path.read_bytes().replace(b"UNVERIFIED", b"VERIFIED"))
+        index = b"".join(f"{r2.digest((self.local / n).read_bytes())}  {n}\n".encode()
+                         for n in r2.LOCAL_FILES)
+        (self.local / "SHA256SUMS").write_bytes(index)
+        with self.assertRaises(ValueError):
+            r2.check(self.root)
+        # Even changing the local trust anchor cannot replace the hosted comparison.
+        with patch.object(r2, "LOCAL_INDEX", r2.digest(index)), self.assertRaises(ValueError):
+            r2.check(self.root)
+
+    def test_changed_hosted_control_and_failed_workstation_exit(self):
+        control = self.root / "hosted/blocked.json"
+        control.write_bytes((control.parent / "return.json").read_bytes())
+        with self.assertRaises(ValueError):
+            r2.check(self.root)
+        shutil.copyfile(r2.RETAINED / "hosted/blocked.json", control)
+        (self.local / "status.txt").write_bytes(b"verification_exit=1\n")
+        with self.assertRaises(ValueError):
+            r2.check(self.root)

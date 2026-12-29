@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [Release scorecard](DURABLE_RECORD.md#release-scorecard) · [Returned checksums](../evidence/PQCR-205-206/R1/SHA256SUMS) · [Audit code](../scripts/workstation.py)
 
-**R1 · 30 December 2026, Adelaide · REPRODUCED on Ubuntu x86-64.** EmergentMonk independently repeated the bounded admission proof and returned a verified package comparison. The review covers a separate operator running the project’s tools on a second x86-64 workstation. The [predeclared Ubuntu 24.04 ARM64 target](../terrain/PLAN.md) still requires a separate operator.
+**R1 · 30 December 2026, Adelaide · REPRODUCED on Ubuntu x86-64.** EmergentMonk independently repeated the bounded admission proof and returned a verified package comparison. The review covers a separate operator running the project’s tools on a second x86-64 workstation. The [subsequent R2 review](INDEPENDENT_ARM64.md#reviewed-return) covers the predeclared Ubuntu 24.04 ARM64 target.
 
 ## Question and result
 

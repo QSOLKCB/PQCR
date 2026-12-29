@@ -15,6 +15,8 @@
 
 ## Towards v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
 
+**Qualification complete · 30 December 2026.** The [final scorecard](docs/DURABLE_RECORD.md#release-scorecard) records all ten criteria and the three research decisions. EmergentMonk [repeated the proof and transfer on x86-64](docs/V2_WORKSTATION.md) and [operated the ARM64 replay](docs/INDEPENDENT_ARM64.md#reviewed-return). The published release remains v1.0.0.
+
 **PQCR-200A — THE TIME CAPSULE** is the first step on the [v2 roadmap](ROADMAP.md#v200--the-portable-crypto-agility-record). Can a future reader still recover v1 after the working code changes? From the development checkout, run this offline with Python 3.11+ and the standard library.
 
 ```sh
@@ -86,7 +88,7 @@ uv run --offline --no-project python -I -B -S scripts/long_haul.py check
 
 [Repeat the full run on Linux](docs/LONG_HAUL.md#repeat-the-qualification) · [Qualification summary](evidence/PQCR-202A/summary.json) · [Tests](tests/test_long_haul.py)
 
-The run used local files and disposable workers. Power loss and independent transfer to a second platform remain open.
+The run used local files and disposable workers. Power loss remains untested. [PQCR-204-R2](docs/INDEPENDENT_ARM64.md#reviewed-return) covers the separate ARM64 transfer.
 
 ### PQCR-203 — THE AGILITY MATRIX
 
@@ -112,13 +114,19 @@ Audit the ARM64 return, the [x86-64 control](evidence/PQCR-204/control.json) and
 uv run --offline --no-project python -I -B -S terrain/study.py check
 ```
 
-The ARM64 run used GitHub Actions. **Independent ARM64 operator confirmation remains open.** [Study and limits](docs/SECOND_TERRAIN.md) · [Run a separate replay](docs/SECOND_TERRAIN.md#operator-handoff) · [Record digests](terrain/records.sha256)
+The first ARM64 run used project automation. [Study and limits](docs/SECOND_TERRAIN.md) · [Run a separate replay](docs/SECOND_TERRAIN.md#operator-handoff) · [Record digests](terrain/records.sha256)
 
 ### PQCR-204-R2 — THE INDEPENDENT ARM64 REPLAY
 
-**Ready for manual dispatch.** A separate operator can [check the package pin and run the replay](docs/INDEPENDENT_ARM64.md#dispatch-from-main) on GitHub-hosted Ubuntu 24.04 ARM64. Select **PQCR-204-R2 independent ARM64 replay** in Actions. The [manual workflow](.github/workflows/terrain-r2.yml) keeps both the unprepared control and the live comparison, together with the run provenance and checksums.
+**Independent replay accepted.** EmergentMonk [dispatched the Ubuntu 24.04 ARM64 run](https://github.com/QSOLKCB/PQCR/actions/runs/52599410256/attempts/1). The [control](evidence/PQCR-204-R2/hosted/blocked.json) verified both archive tables and preserved 76 unresolved live cases. The [prepared run](evidence/PQCR-204-R2/hosted/return.json) matched **76/76**. The offline reader reproduced the [Ubuntu x86-64 verification report](evidence/PQCR-204-R2/local/verification.json) byte for byte.
 
-[Verify the downloaded evidence offline](docs/INDEPENDENT_ARM64.md#verify-the-downloaded-evidence) and return it with an operator statement. The PR rehearsal counts as automation. Independent qualification remains pending until a reviewer checks the return and confirms operator separation.
+Check both returns and the workstation report offline with Python 3.11+ and no provider installation.
+
+```sh
+uv run --offline --no-project python -I -B -S terrain/r2.py check
+```
+
+The receipts retain `independence=UNVERIFIED`. The [operator review](docs/INDEPENDENT_ARM64.md#reviewed-return) documents the separate decision and its limits. [Run another comparison](docs/INDEPENDENT_ARM64.md#dispatch-from-main).
 
 ### PQCR-205 — THE CHECKED BOUNDARY II
 
@@ -144,11 +152,11 @@ Verify all three retained returns offline with Python 3.11+ and the standard lib
 uv run --offline --no-project python -I -B -S durable/study.py check
 ```
 
-The audit expects the blocked result and makes no live provider calls. [Ubuntu x86-64 and ARM64 automation](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216) repeated the transfer. The [v2 review](docs/DURABLE_RECORD.md#release-scorecard) tracks the remaining ARM64 requirement.
+The audit expects the blocked result and makes no live provider calls. [Ubuntu x86-64 and ARM64 automation](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216) repeated the transfer. The [v2 review](docs/DURABLE_RECORD.md#release-scorecard) links the independent returns for both platforms.
 
 ### Independent v2 workstation qualification
 
-**EmergentMonk reproduced 1,500/1,500 admission decisions, discharged 77/77 SPARK checks and matched 76/76 live cases** on an Ubuntu 26.04.1 LTS Ryzen 9 5950X workstation. The [independent return](docs/V2_WORKSTATION.md) preserves the audit, the deliberately blocked comparison and the verified correction. This x86-64 run satisfies the independent PQCR-205 and PQCR-206 repetitions. PQCR-204 still needs a separate operator on Ubuntu 24.04 ARM64.
+**EmergentMonk reproduced 1,500/1,500 admission decisions, discharged 77/77 SPARK checks and matched 76/76 live cases** on an Ubuntu 26.04.1 LTS Ryzen 9 5950X workstation. The [independent return](docs/V2_WORKSTATION.md) preserves the audit, the deliberately blocked comparison and the verified correction. This x86-64 run satisfies the independent PQCR-205 and PQCR-206 repetitions.
 
 Audit the ten returned files offline without a compiler or providers.
 

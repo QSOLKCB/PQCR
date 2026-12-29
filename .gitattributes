@@ -42,6 +42,7 @@ evidence/PQCR-203/** -text
 evidence/PQCR-203-unavailable/** -text
 terrain/** text eol=lf
 evidence/PQCR-204/** -text
+evidence/PQCR-204-R2/** -text
 boundary/** text eol=lf
 evidence/PQCR-205/** -text
 durable/** text eol=lf

@@ -18,7 +18,7 @@ The correction records reason `SETUP` and the SHA-256 of the complete blocked fi
 
 **REPRODUCED by automation.** [Ubuntu 24.04 x86-64](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216/job/162726726932) and [Ubuntu 24.04 ARM64](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216/job/162726727604) each prepared a collector and a separate reviewer directory, retained a blocked comparison, installed pinned wheels, matched all 76 live cases and verified the correction. Linux network namespaces denied networking during collection and review. Fresh run IDs, environment details and native identities can differ. The 615,825 original ZIP bytes stayed unchanged.
 
-**REPRODUCED by a separate operator.** EmergentMonk’s [Ubuntu x86-64 qualification](V2_WORKSTATION.md) independently repeated the audit, preserved the blocked parent and matched 76/76 in the correction. The [v1 workstation return](WORKSTATION_REPLAY.md) remains separate. The x86-64 result leaves the ARM64 target open.
+**REPRODUCED by a separate operator.** EmergentMonk’s [Ubuntu x86-64 qualification](V2_WORKSTATION.md) independently repeated the audit, preserved the blocked parent and matched 76/76 in the correction. The [v1 workstation return](WORKSTATION_REPLAY.md) remains separate. The [R2 review](INDEPENDENT_ARM64.md#reviewed-return) covers the independent ARM64 replay.
 
 ## Operator handoff
 
@@ -131,19 +131,23 @@ Exit 0 means audit-only success or a full match for the **requested** profiles. 
 
 ## Release scorecard
 
-The [original criteria](archive/PQCR_V2_ROADMAP.md#release-scorecard) remain in force. This is a review of the development record. No v2 tag or publication is implied.
+**v2.0.0 final qualification · 30 December 2026, Adelaide.** All ten [original criteria](archive/PQCR_V2_ROADMAP.md#release-scorecard) are satisfied for the recorded scope. The assessment covers the retained runs and controls. It leaves tagging and publication to the maintainer.
 
-| Criterion | Evidence and outstanding work |
+| Criterion | Evidence supporting acceptance |
 | --- | --- |
-| v1 regression | [Time capsule](TIME_CAPSULE.md) retains the 110-test historical suite and four replay outcomes. |
-| Profile registry | [Imported and admitted profiles](PROFILE_REGISTRY.md) and [invalid declarations](../tests/test_profiles.py) cover both profiles and 27 rehashed alterations. |
-| CBOM coverage | [Six prior bindings](CBOM.md), [agility phases](AGILITY_MATRIX.md), [terrain](SECOND_TERRAIN.md) and the three returns above carry run-linked evidence. The partial archive control retained 16 unsupported cases. |
-| Package integrity | [Two clean transfers and rejection tests](PORTABLE_EVIDENCE.md#local-observations-and-limits) and [3,200 synthetic cycles](LONG_HAUL.md) include 100 recoveries and 100 rejected mutations. |
-| Agility | [Baseline, update and rollback](AGILITY_MATRIX.md) matched 228 cases. [Absent rollback](../evidence/PQCR-203-unavailable/matrix.json) retained 76 unresolved rows. |
-| Platform diversity | [Hosted ARM64](../evidence/PQCR-204/arm64.json) matched the x86-64 reference. [Unprepared control](../evidence/PQCR-204/blocked.json) retained 76 unresolved. A separate operator on the [declared target](../terrain/PLAN.md) remains pending. |
-| Formal evidence | [77 discharged checks and 1,500 cases](CHECKED_BOUNDARY_II.md) cover bounded admission. The [independent proof replay](../evidence/PQCR-205-206/R1/proof.txt) matched the obligation counts and all admission outcomes. |
-| Independent operation | **Verified on x86-64.** EmergentMonk supplied a [separate audit and comparison](V2_WORKSTATION.md) with an intact blocked parent and a verified SETUP correction. Independence is based on operator disclosure and review. |
-| Hygiene | [Development audit](../durable/study.py) and [workstation review](../scripts/workstation.py) found zero undeclared members and zero sentinel findings in their checked inventories. |
-| Offline operation | [Transfer CI](../.github/workflows/durable.yml) separates preparation from network-denied audit, execution and return verification. Local disconnection remains operator-declared. |
+| v1 regression | The [time capsule](../evidence/PQCR-200A/result.json) restored 129 files and passed the original 110 tests. The four historical results include the unsupported attempt and its correction. |
+| Profile registry | [One import and one admission](PROFILE_REGISTRY.md) cover 20 and 32 cases. The [registry tests](../tests/test_profiles.py) reject 27 rehashed invalid declarations. |
+| CBOM coverage | All retained v2 live runs carry or link to bills of materials. The [six bindings](CBOM.md#local-observations), [agility phases](AGILITY_MATRIX.md), [terrain returns](INDEPENDENT_ARM64.md#reviewed-return) and [durable returns](../durable/records.sha256) preserve missing capabilities, including the 16 unsupported profile cases. |
+| Package integrity | [Two clean transfers](PORTABLE_EVIDENCE.md#local-observations-and-limits) reproduced 615,825 bytes. [3,200 synthetic cycles](LONG_HAUL.md) include 100 recoveries and 100 rejected mutations. Power loss remains untested. |
+| Agility | [Baseline, update and rollback](AGILITY_MATRIX.md#observations) matched 228/228 cases. [Unavailable rollback](../evidence/PQCR-203-unavailable/matrix.json) kept 76 unresolved cases. |
+| Platform diversity | [EmergentMonk’s ARM64 replay](INDEPENDENT_ARM64.md#reviewed-return) matched 76/76 against x86-64. The [blocked control](../evidence/PQCR-204-R2/hosted/blocked.json) kept 76 unresolved. All three native module digests changed across architectures. |
+| Formal evidence | Ada and Python agreed on [1,500 cases](CHECKED_BOUNDARY_II.md#observations), including 1,031 rejections. The [independent proof](../evidence/PQCR-205-206/R1/proof.txt) repeated 77/77 checks. [Proof limits](CHECKED_BOUNDARY_II.md#proof-record) exclude providers, ZIP decoding and compiled equivalence. |
+| Independent operation | The [x86-64 operator return](V2_WORKSTATION.md) includes the audit, blocked parent and verified correction. [ARM64 provenance](../evidence/PQCR-204-R2/hosted/provenance.json) and the [2,634-byte local report](../evidence/PQCR-204-R2/local/verification.json) support the separate operator decision. |
+| Evidence hygiene | The [package](PORTABLE_EVIDENCE.md), [durable](../durable/study.py), [workstation](../scripts/workstation.py) and [R2 checks](INDEPENDENT_ARM64.md#audit-the-retained-return) enforce closed inventories. The reviewed returns had zero undeclared members and zero private-key or shared-secret sentinel findings. |
+| Offline operation | [Transfer CI](../.github/workflows/durable.yml), [R2 collection](../.github/actions/arm64-replay/action.yml) and [review](../.github/workflows/terrain.yml) deny external networking during audit and replay. Preparation and upload are separate. Workstation disconnection is operator-declared. |
 
-For release notes credit EmergentMonk for the independent x86-64 proof and transfer. Retain the unsuccessful controls above, the [unsupported historical R1a](INDEPENDENT_REPLAY.md), the [detached signature negative](PORTABLE_EVIDENCE.md#optional-detached-verification), both blocked PQCR-206 parents and any future unsuccessful submissions. The independent portable evidence and live portability decisions still require the declared ARM64 environment.
+### Release decisions
+
+- **Research complete.** Each planned study has evidence or a recorded limitation. The [unsupported R1a](INDEPENDENT_REPLAY.md), [failed detached signature](PORTABLE_EVIDENCE.md#local-observations-and-limits), blocked parents and unavailable rollback remain part of the record.
+- **Portable evidence demonstrated.** The separate operator verified package closure, history, identities and both decision tables on the [predeclared target](../terrain/PLAN.md). Offline review reproduced the workstation report byte for byte.
+- **Live portability demonstrated for these builds.** The prepared ARM64 run matched both archive profiles and ML-KEM-768. Functional agreement is distinct from binary identity and gives no assurance of general portability or deployment suitability.

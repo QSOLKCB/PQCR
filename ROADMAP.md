@@ -4,7 +4,7 @@
 
 ## v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
 
-**PQCR-205 and PQCR-206 independently repeated on Ubuntu x86-64.** [EmergentMonk’s workstation return](docs/V2_WORKSTATION.md) verifies the bounded proof and the package comparison. The [release scorecard](docs/DURABLE_RECORD.md#release-scorecard) still requires an independent return on the declared ARM64 target. v1.0.0 remains the published release.
+**Qualification complete · 30 December 2026.** The [final review](docs/DURABLE_RECORD.md#release-scorecard) accepts the [x86-64 workstation return](docs/V2_WORKSTATION.md) and the [independently operated ARM64 replay](docs/INDEPENDENT_ARM64.md#reviewed-return). Tagging and publication remain maintainer decisions. v1.0.0 remains the published release.
 
 The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. This roadmap governs implementation. [PQCR-100](https://qsol-imc.com/research/accessions/pqcr-100/) remains the institutional accession for v1.0.0. The proposed missions 100–106 become 200–206 in order. Two additional missions cover preservation before import and endurance before live comparisons.
 
@@ -18,8 +18,8 @@ The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. 
 | [PQCR-202 · THE PORTABLE EVIDENCE PACKAGE](docs/PORTABLE_EVIDENCE.md) | Implemented | [66 public members](evidence/PQCR-202/result.json), two clean transfers and a byte-identical rebuild. The [tests](tests/test_package.py) cover inventory drift, broken evidence links and correction cycles. A changed [detached signature](docs/PORTABLE_EVIDENCE.md#optional-detached-verification) fails separately from package integrity. Independent second-terrain transfer remains open. |
 | [PQCR-202A · THE LONG HAUL](docs/LONG_HAUL.md) | Implemented | [3,200/3,200 synthetic cycles qualified](evidence/PQCR-202A/summary.json). The [3,300 records](evidence/PQCR-202A/cycles.jsonl) include 50 cooperative stops, 50 forced worker exits and all 100 retries. All 100 distinct historical mutations were rejected. |
 | [PQCR-203 · THE AGILITY MATRIX](docs/AGILITY_MATRIX.md) | Implemented | [228/228 functional rows](evidence/PQCR-203/matrix.json) across baseline, update and rollback. Two archive profiles, fresh ML-KEM-768 cases in both directions, CBOM differences and 180 gated raw timings. A [missing rollback](evidence/PQCR-203-unavailable/matrix.json) retained all 76 unresolved cases. |
-| [PQCR-204 · THE SECOND TERRAIN](docs/SECOND_TERRAIN.md) | Implemented · independent return pending | [Predeclared Ubuntu ARM64](terrain/PLAN.md) verified the package and reproduced both decision tables. [Hosted replay](evidence/PQCR-204/arm64.json) matched 76/76 live cases with different module digests. The [blocked control](evidence/PQCR-204/blocked.json) preserved 76 unresolved cases. A separate operator must still [return a record](docs/SECOND_TERRAIN.md#operator-handoff). |
-| [PQCR-204-R2 · THE INDEPENDENT ARM64 REPLAY](docs/INDEPENDENT_ARM64.md) | Manual workflow ready · review pending | A separate operator checks the ZIP pin, dispatches on Ubuntu 24.04 ARM64, verifies the downloaded control and live records offline and submits a statement. Review the run provenance and separation before crediting independent operation. |
+| [PQCR-204 · THE SECOND TERRAIN](docs/SECOND_TERRAIN.md) | Independently reproduced · ARM64 | [Predeclared Ubuntu ARM64](terrain/PLAN.md) verified the package and reproduced both decision tables. [Hosted replay](evidence/PQCR-204/arm64.json) matched 76/76 live cases with different module digests. The [blocked control](evidence/PQCR-204/blocked.json) preserved 76 unresolved cases. |
+| [PQCR-204-R2 · THE INDEPENDENT ARM64 REPLAY](docs/INDEPENDENT_ARM64.md) | Independent return accepted | EmergentMonk [dispatched attempt 1](https://github.com/QSOLKCB/PQCR/actions/runs/52599410256/attempts/1). Both returns verified 20 + 32 protocol cases. The control kept 76 unresolved and the prepared return matched 76/76. [Offline review](docs/INDEPENDENT_ARM64.md#audit-the-retained-return) reproduced all 2,634 workstation report bytes. |
 | [PQCR-205 · THE CHECKED BOUNDARY II](docs/CHECKED_BOUNDARY_II.md) | Independently reproduced · x86-64 | [Workstation GNATprove](evidence/PQCR-205-206/R1/gnatprove.out) discharged 77/77 checks. All [1,500 decisions](evidence/PQCR-205-206/R1/parity/summary.json) including 1,031 rejections reproduced byte for byte across the corpus covering all six payload classes. |
 | [PQCR-206 · THE DURABLE RECORD](docs/DURABLE_RECORD.md) | Independent return verified · x86-64 | EmergentMonk’s [audit](evidence/PQCR-205-206/R1/audit.json) and [76 unresolved cases](evidence/PQCR-205-206/R1/blocked.json) remain linked to the [76/76 correction](evidence/PQCR-205-206/R1/corrected.json). [Repeat the review](docs/V2_WORKSTATION.md#audit-offline). |
 
@@ -35,13 +35,13 @@ The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. 
 
 PQCR-202A completed **1,000 constructions, 1,000 transfer and restore cycles, 1,000 diagnostic parity comparisons, 100 interruption and recovery probes and 100 historical mutations**. The [offline audit](docs/LONG_HAUL.md#qualification-rules) checks each interruption and retry separately and retains the first failure. It found zero silent losses, zero undeclared acceptances and zero unexplained drift. The recovery test covers interrupted workers on one host. Power loss remains untested. A failed qualification limits the claim while other studies can proceed.
 
-| Decision | Evidence required |
+| Decision | Final assessment and evidence |
 | --- | --- |
-| Research complete | Every planned case and scorecard item has a linked outcome or an explicit explanation of the gap. Include unsupported, failed and unexecuted work. |
-| Portable evidence demonstrated | An independent operator on the predeclared different environment verifies package closure, history and identities offline and returns a valid comparison. |
-| Live portability demonstrated | On that second terrain a named supported profile completes with matching functional results for every required case. Report exact byte and build comparisons separately. |
+| Research complete | **Satisfied.** All ten [scorecard criteria](docs/DURABLE_RECORD.md#release-scorecard) have linked evidence, including failed and unexecuted controls. |
+| Portable evidence demonstrated | **Satisfied.** The [separate operator](docs/INDEPENDENT_ARM64.md#reviewed-return) verified closure, identities, six runs and four history records offline on the declared ARM64 target. |
+| Live portability demonstrated | **Satisfied for the tested builds.** The [live return](evidence/PQCR-204-R2/hosted/return.json) matched all 20 archive-v1, 32 archive-v2 and 24 ML-KEM-768 cases. Native module hashes differed across architectures. |
 
-The [current review](docs/DURABLE_RECORD.md#release-scorecard) maps the [original scorecard](docs/archive/PQCR_V2_ROADMAP.md#release-scorecard) to evidence. Next, obtain a separate operator’s [Ubuntu 24.04 ARM64 return](docs/INDEPENDENT_ARM64.md#return-and-review) and evaluate the two portability decisions above. Require zero private-key or shared-secret sentinel findings, zero undeclared members and network-denied audit and replay after preparation. Report proof limitations, unresolved capabilities and unsuccessful attempts in the release notes. The v1 DOI and accession continue to identify v1 alone.
+For publication, retain the [original criteria](docs/archive/PQCR_V2_ROADMAP.md#release-scorecard), evidence pins, unsuccessful attempts, unresolved capabilities, proof limits and the distinction between automated and separately operated runs. The v1 DOI and accession continue to identify v1 alone.
 
 ## v1.0.0 — THE REPRODUCIBLE ARCHIVE
 
