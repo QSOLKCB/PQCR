@@ -10,11 +10,11 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pqcr.excavation import DONORS, CheckError, check_sample, check_source, register
 from pqcr.plan import matrix
-from pqcr import glass, ledger, qualification
+from pqcr import archive, glass, ledger, qualification
 
 
 def main():
-    parser = argparse.ArgumentParser(description="PQCR offline preparation and synthetic ledger")
+    parser = argparse.ArgumentParser(description="PQCR offline research laboratory")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="check the plan, register and public sample")
     commands.add_parser("matrix", help="print the planned PQCR-001 rows as JSON")
@@ -36,6 +36,12 @@ def main():
     trace.add_argument("scenario", choices=qualification.SCENARIOS)
     modes.add_parser("qualify", help="create a new evidence directory").add_argument("directory", type=Path)
     modes.add_parser("replay", help="recheck an existing qualification").add_argument("directory", type=Path)
+    signed = commands.add_parser("archive", help="real ML-DSA-65 study (archive extra)")
+    operations = signed.add_subparsers(dest="operation", required=True)
+    operations.add_parser("run", help="create a new public study").add_argument("directory", type=Path)
+    review = operations.add_parser("replay", help="verify public bundles against separate pins")
+    review.add_argument("directory", type=Path)
+    review.add_argument("--pins", required=True, type=Path)
     args = parser.parse_args()
     try:
         data = register(ROOT)
@@ -47,7 +53,10 @@ def main():
             print(json.dumps(data, indent=2))
         else:
             check_sample(ROOT)
-            if args.command == "glass":
+            if args.command == "archive":
+                report = archive.execute(args.directory, getattr(args, "pins", None))
+                print(json.dumps(report, indent=2))
+            elif args.command == "glass":
                 if args.mode == "trace":
                     attempt, stages = glass.attempt("preview-" + args.scenario, args.scenario,
                                                     diagnostics=True)

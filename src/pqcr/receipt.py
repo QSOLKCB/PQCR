@@ -81,7 +81,7 @@ def check_id(identity):
             "invalid receipt identity")
 
 
-def _classify(row, expected):
+def classify(row, expected):
     require(type(row) is dict and row.get("id") == expected["id"],
             "missing, duplicate, unknown or out-of-order case")
     status = row.get("status")
@@ -118,7 +118,7 @@ def _build(attempt):
     counts = dict.fromkeys(CATEGORIES, 0)
     results = []
     for row, expected in zip(observations, plan["rows"], strict=True):
-        category = _classify(row, expected)
+        category = classify(row, expected)
         counts[category] += 1
         results.append({**expected, "classification": category})
 
