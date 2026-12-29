@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pqcr.excavation import DONORS, CheckError, check_sample, check_source, register
 from pqcr.plan import matrix
-from pqcr import ledger
+from pqcr import glass, ledger, qualification
 
 
 def main():
@@ -30,6 +30,12 @@ def main():
     verify = actions.add_parser("verify", help="recompute a receipt and its correction history")
     verify.add_argument("directory", type=Path)
     verify.add_argument("identity")
+    lab = commands.add_parser("glass", help="synthetic protocol and 1,000-cycle qualification")
+    modes = lab.add_subparsers(dest="mode", required=True)
+    trace = modes.add_parser("trace", help="print a synthetic attempt with stage diagnostics")
+    trace.add_argument("scenario", choices=qualification.SCENARIOS)
+    modes.add_parser("qualify", help="create a new evidence directory").add_argument("directory", type=Path)
+    modes.add_parser("replay", help="recheck an existing qualification").add_argument("directory", type=Path)
     args = parser.parse_args()
     try:
         data = register(ROOT)
@@ -41,7 +47,19 @@ def main():
             print(json.dumps(data, indent=2))
         else:
             check_sample(ROOT)
-            if args.command == "ledger":
+            if args.command == "glass":
+                if args.mode == "trace":
+                    attempt, stages = glass.attempt("preview-" + args.scenario, args.scenario,
+                                                    diagnostics=True)
+                    report = {"scope": "SYNTHETIC", "attempt": attempt, "stages": stages}
+                elif args.mode == "qualify":
+                    if args.directory.resolve().is_relative_to(ROOT / "studies"):
+                        raise CheckError("keep qualification outside studies")
+                    report = qualification.qualify(args.directory)
+                else:
+                    report = qualification.replay(args.directory)
+                print(json.dumps(report, indent=2))
+            elif args.command == "ledger":
                 if args.action == "add":
                     if args.directory.resolve().is_relative_to(ROOT / "studies"):
                         raise CheckError("keep the ledger outside studies")

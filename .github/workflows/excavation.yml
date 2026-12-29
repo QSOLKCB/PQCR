@@ -1,4 +1,4 @@
-name: PQCR foundation and ledger
+name: PQCR foundation, ledger and glass box
 on:
   push:
     branches: [main]
@@ -32,3 +32,17 @@ jobs:
           identity=$(python3 -I -B scripts/pqcr.py ledger add "$store" tests/fixtures/ledger/attempt.json)
           cmp "$store/$identity.json" tests/fixtures/ledger/golden.json
           python3 -I -B scripts/pqcr.py ledger verify "$store" "$identity"
+      - name: Qualify 1,000 synthetic cycles offline and replay in a fresh process
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          run_isolated_glass() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/python3 -I -B scripts/pqcr.py glass "$@"
+          }
+          run_isolated_glass qualify "$work/run"
+          cmp tests/fixtures/glass/summary.json "$work/run/summary.json"
+          run_isolated_glass replay "$work/run"
+          cat "$work/run/measurements.jsonl"
