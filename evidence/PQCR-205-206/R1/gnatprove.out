@@ -1,0 +1,39 @@
+Summary of SPARK analysis
+=========================
+
+------------------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                               Provers   Justified   Unproved
+------------------------------------------------------------------------------------------------------------
+Data Dependencies                 5           5                                     .           .          .
+Flow Dependencies                 .           .                                     .           .          .
+Initialization                    1           1                                     .           .          .
+Non-Aliasing                      .           .                                     .           .          .
+Run-time Checks                  37           .    37 (CVC5 70%, Z3 19%, altergo 10%)           .          .
+Assertions                       14           .    14 (CVC5 17%, Z3 67%, altergo 17%)           .          .
+Functional Contracts              6           .                  6 (CVC5 67%, Z3 33%)           .          .
+LSP Verification                  .           .                                     .           .          .
+Termination                      14          14                                     .           .          .
+Concurrency                       .           .                                     .           .          .
+------------------------------------------------------------------------------------------------------------
+Total                            77    20 (26%)                              57 (74%)           .          .
+
+
+max steps used for successful proof: 1346
+
+Analyzed 1 unit
+in unit admission, 15 subprograms and packages out of 15 analyzed
+  Admission at admission.ads:2 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Admission.Admit at admission.ads:96 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (11 checks)
+  Admission.Allowed at admission.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (8 checks)
+  Admission.Check_Graph at admission.ads:89 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (7 checks)
+  Admission.Fold at admission.ads:38 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Linked at admission.ads:71 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Occurrences at admission.ads:68 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (4 checks)
+  Admission.Portable at admission.ads:53 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Profiles_Closed at admission.ads:77 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Reserved at admission.ads:41 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (13 checks)
+  Admission.Rooted at admission.ads:86 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Admission.Same at admission.ads:57 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+  Admission.Step at admission.ads:82 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Total at admission.ads:65 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+  Admission.Unique at admission.ads:61 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)

@@ -46,3 +46,5 @@ boundary/** text eol=lf
 evidence/PQCR-205/** -text
 durable/** text eol=lf
 evidence/PQCR-206/** -text
+evidence/PQCR-205-206/** -text
+scripts/workstation.py text eol=lf

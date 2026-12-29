@@ -112,7 +112,7 @@ Audit the ARM64 return, the [x86-64 control](evidence/PQCR-204/control.json) and
 uv run --offline --no-project python -I -B -S terrain/study.py check
 ```
 
-The ARM64 run used GitHub Actions. **Independent operator confirmation remains open.** [Study and limits](docs/SECOND_TERRAIN.md) · [Run a separate replay](docs/SECOND_TERRAIN.md#operator-handoff) · [Record digests](terrain/records.sha256)
+The ARM64 run used GitHub Actions. **Independent ARM64 operator confirmation remains open.** [Study and limits](docs/SECOND_TERRAIN.md) · [Run a separate replay](docs/SECOND_TERRAIN.md#operator-handoff) · [Record digests](terrain/records.sha256)
 
 ### PQCR-205 — THE CHECKED BOUNDARY II
 
@@ -124,7 +124,7 @@ Audit the [retained results](evidence/PQCR-205/summary.json) offline with Python
 uv run --offline --no-project python -I -B -S boundary/parity.py check
 ```
 
-GNATprove [discharged 77/77 checks](evidence/PQCR-205/gnatprove.txt) for the bounded policy over supplied facts. ZIP parsing, hashing, provider behaviour and compiled equivalence remain outside the proof. [Read the scope](docs/CHECKED_BOUNDARY_II.md) or [rebuild and repeat the proof](docs/CHECKED_BOUNDARY_II.md#operator-replay). Independent operator confirmation remains open.
+GNATprove [discharged 77/77 checks](evidence/PQCR-205/gnatprove.txt) for the bounded policy over supplied facts. ZIP parsing, hashing, provider behaviour and compiled equivalence remain outside the proof. [Read the scope](docs/CHECKED_BOUNDARY_II.md) or [rebuild and repeat the proof](docs/CHECKED_BOUNDARY_II.md#operator-replay). EmergentMonk [repeated the proof and reproduced both parity files](docs/V2_WORKSTATION.md) on Ubuntu x86-64.
 
 ### PQCR-206 — THE DURABLE RECORD
 
@@ -138,7 +138,17 @@ Verify all three retained returns offline with Python 3.11+ and the standard lib
 uv run --offline --no-project python -I -B -S durable/study.py check
 ```
 
-The audit expects the blocked result and makes no live provider calls. [Ubuntu x86-64 and ARM64 automation](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216) repeated the transfer. The [v2 review](docs/DURABLE_RECORD.md#release-scorecard) still needs an external operator’s return and an independent proof replay attempt.
+The audit expects the blocked result and makes no live provider calls. [Ubuntu x86-64 and ARM64 automation](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216) repeated the transfer. The [v2 review](docs/DURABLE_RECORD.md#release-scorecard) tracks the remaining ARM64 requirement.
+
+### Independent v2 workstation qualification
+
+**EmergentMonk reproduced 1,500/1,500 admission decisions, discharged 77/77 SPARK checks and matched 76/76 live cases** on an Ubuntu 26.04.1 LTS Ryzen 9 5950X workstation. The [independent return](docs/V2_WORKSTATION.md) preserves the audit, the deliberately blocked comparison and the verified correction. This x86-64 run satisfies the independent PQCR-205 and PQCR-206 repetitions. PQCR-204 still needs a separate operator on Ubuntu 24.04 ARM64.
+
+Audit the ten returned files offline without a compiler or providers.
+
+```sh
+uv run --offline --no-project python -I -B -S scripts/workstation.py check
+```
 
 ## PQCR-006-R3 — Independent workstation replay
 

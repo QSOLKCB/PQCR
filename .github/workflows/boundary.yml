@@ -16,9 +16,16 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Verify the independent PQCR-205 and PQCR-206 workstation return offline
+        run: |
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/python3 -I -B -S scripts/workstation.py check
       - name: Prepare pinned Ada and SPARK tools
+        if: ${{ !cancelled() }}
         run: bash checked/prepare.sh "$RUNNER_TEMP/tools"
       - name: Build and compare all admission cases offline
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail

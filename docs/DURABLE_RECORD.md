@@ -18,7 +18,7 @@ The correction records reason `SETUP` and the SHA-256 of the complete blocked fi
 
 **REPRODUCED by automation.** [Ubuntu 24.04 x86-64](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216/job/162726726932) and [Ubuntu 24.04 ARM64](https://github.com/QSOLKCB/PQCR/actions/runs/52589424216/job/162726727604) each prepared a collector and a separate reviewer directory, retained a blocked comparison, installed pinned wheels, matched all 76 live cases and verified the correction. Linux network namespaces denied networking during collection and review. Fresh run IDs, environment details and native identities can differ. The 615,825 original ZIP bytes stayed unchanged.
 
-**UNRESOLVED.** No separate human operator has submitted a v2 audit. The local alias is Codex and the hosted alias is github-actions. A maintainer must establish separation and provenance outside the submitted JSON. The [v1 workstation return](WORKSTATION_REPLAY.md) remains a v1 result.
+**REPRODUCED by a separate operator.** EmergentMonk’s [Ubuntu x86-64 qualification](V2_WORKSTATION.md) independently repeated the audit, preserved the blocked parent and matched 76/76 in the correction. The [v1 workstation return](WORKSTATION_REPLAY.md) remains separate. The x86-64 result leaves the ARM64 target open.
 
 ## Operator handoff
 
@@ -141,9 +141,9 @@ The [original criteria](archive/PQCR_V2_ROADMAP.md#release-scorecard) remain in 
 | Package integrity | [Two clean transfers and rejection tests](PORTABLE_EVIDENCE.md#local-observations-and-limits) and [3,200 synthetic cycles](LONG_HAUL.md) include 100 recoveries and 100 rejected mutations. |
 | Agility | [Baseline, update and rollback](AGILITY_MATRIX.md) matched 228 cases. [Absent rollback](../evidence/PQCR-203-unavailable/matrix.json) retained 76 unresolved rows. |
 | Platform diversity | [Hosted ARM64](../evidence/PQCR-204/arm64.json) matched the x86-64 reference. [Unprepared control](../evidence/PQCR-204/blocked.json) retained 76 unresolved. A separate operator on the [declared target](../terrain/PLAN.md) remains pending. |
-| Formal evidence | [77 discharged checks and 1,500 cases](CHECKED_BOUNDARY_II.md) cover bounded admission. Local Why3 socket access failed. A separate operator must [repeat or document inability](CHECKED_BOUNDARY_II.md#operator-replay). |
-| Independent operation | **Open.** The three development returns and two hosted jobs exercise the workflow. A reviewed external audit or bounded discrepancy is still needed. |
-| Hygiene | [Retained audit](../durable/study.py) found zero undeclared handoff members and zero sentinel findings across the 12 inputs and three returns. |
+| Formal evidence | [77 discharged checks and 1,500 cases](CHECKED_BOUNDARY_II.md) cover bounded admission. The [independent proof replay](../evidence/PQCR-205-206/R1/proof.txt) matched the obligation counts and all admission outcomes. |
+| Independent operation | **Verified on x86-64.** EmergentMonk supplied a [separate audit and comparison](V2_WORKSTATION.md) with an intact blocked parent and a verified SETUP correction. Independence is based on operator disclosure and review. |
+| Hygiene | [Development audit](../durable/study.py) and [workstation review](../scripts/workstation.py) found zero undeclared members and zero sentinel findings in their checked inventories. |
 | Offline operation | [Transfer CI](../.github/workflows/durable.yml) separates preparation from network-denied audit, execution and return verification. Local disconnection remains operator-declared. |
 
-For release notes retain the unsuccessful controls above, the [unsupported historical R1a](INDEPENDENT_REPLAY.md), the [detached signature negative](PORTABLE_EVIDENCE.md#optional-detached-verification), the blocked PQCR-206 parent and any future unsuccessful submissions. List independent operators only after review. Independent portable evidence and live portability remain open.
+For release notes credit EmergentMonk for the independent x86-64 proof and transfer. Retain the unsuccessful controls above, the [unsupported historical R1a](INDEPENDENT_REPLAY.md), the [detached signature negative](PORTABLE_EVIDENCE.md#optional-detached-verification), both blocked PQCR-206 parents and any future unsuccessful submissions. The independent portable evidence and live portability decisions still require the declared ARM64 environment.
