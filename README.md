@@ -44,7 +44,21 @@ For a fresh capability check, [prepare the providers](#prepare-the-python-provid
 
 [Inspect the import](profiles/archive-v1.json) · [Inspect the new profile](profiles/archive-v2.json) · [Read the controls and limitations](docs/PROFILE_REGISTRY.md#fixtures-and-controls)
 
-Next, PQCR-201 will record provider builds and shared implementation dependencies in a cryptographic bill of materials.
+### PQCR-201 — THE CRYPTOGRAPHIC BILL OF MATERIALS
+
+Each profile probe now returns a [run record](docs/CBOM.md#record-format-and-trust-boundary) with its original result under `observation`, a cryptographic bill of materials (CBOM) and a receipt binding both by SHA-256. The CBOM separates the locked dependencies from the builds the adapters observed. Missing facts stay visible.
+
+Audit all six records and the shared OpenSSL control offline with Python 3.11+ and the standard library.
+
+```sh
+uv run --offline --no-project python -I -B -S scripts/cbom.py check
+```
+
+The [full v2 run](evidence/PQCR-201/live-v2.json) matched 32/32 cases. The [partial run](evidence/PQCR-201/live-partial.json) preserved 16 unsupported rows and returned exit 1. The [synthetic control](evidence/PQCR-201/shared-openssl.json) distinguishes two front ends sharing identical native bytes from two builds of the same family.
+
+[Record and verify a new run](docs/CBOM.md#record-and-verify-a-new-run) · [Provider relationships](docs/CBOM.md#provider-relationships) · [Evidence digests](evidence/PQCR-201/SHA256SUMS)
+
+Next, PQCR-202 will package these records for independent offline transfer.
 
 ## PQCR-006-R3 — Independent workstation replay
 

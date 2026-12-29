@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pqcr import profiles, probe
+from pqcr import profiles, cbom
 from pqcr.excavation import CheckError
 from pqcr.receipt import canonical
 
@@ -27,7 +27,7 @@ def main():
         elif args.action == "show":
             sys.stdout.buffer.write(canonical(records[args.profile][0]))
         else:
-            result = probe.run(*records[args.profile])
+            result = cbom.live(records[args.profile])
             sys.stdout.buffer.write(canonical(result))
             return int(result["status"] != "MATCH")
         return 0

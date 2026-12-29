@@ -28,7 +28,7 @@ for id in archive-v1 archive-v2; do
 done
 ```
 
-A probe requires an explicit ID. Exit 0 means all planned decisions and stages matched. Exit 1 with JSON retains a discrepancy or missing capability. Invalid inputs or a failed local read return nonzero without a success report. For CI invoke the probe directly and honour its exit code. A second host may have different native module hashes.
+A probe requires an explicit ID. From PQCR-201 onward the [run record](CBOM.md#record-format-and-trust-boundary) includes the original probe under `observation`, alongside its CBOM and receipt. Exit 0 means all planned decisions and stages matched. Exit 1 with JSON retains a discrepancy or missing capability. Invalid inputs or a failed local read return nonzero without a success report. For CI invoke the probe directly and honour its exit code. A second host may have different native module hashes.
 
 ## Closed declarations
 
@@ -76,4 +76,4 @@ The first two probes used the locked archive extra. The partial run used `uv run
 
 The first integration attempt modified the historical CLI and failed 11 migration tests because PQCR-004 checks its exact digest. The dedicated [registry CLI](../scripts/profiles.py) preserves that pin. The original [independent witness](INDEPENDENT_WITNESS.md) reconstructed all 15,327 report bytes and the capsule result remained identical. [Profile CI](../.github/workflows/profiles.yml) exercises the registry without providers. [Archive CI](../.github/workflows/archive.yml) runs the live probes after wheel preparation. Both deny network access during checks.
 
-These results cover the specified fixtures and adapters. Registry admission records past controls. Only a fresh probe observes local availability. Provider lineage and a complete cryptographic bill of materials remain open for PQCR-201. No certification, fresh signer authentication or portability beyond the reported runs is claimed.
+These results cover the specified fixtures and adapters. Registry admission records past controls. Only a fresh probe observes local availability. [PQCR-201](CBOM.md) records provider relationships and unresolved build details separately. No certification, fresh signer authentication or portability beyond the reported runs is claimed.
