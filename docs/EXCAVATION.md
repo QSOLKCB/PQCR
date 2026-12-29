@@ -52,7 +52,7 @@ The foundation reads a local checkout with Python's standard library. No keys, s
 
 - `pqcr.donors.v1` fixes five records with repository, 40-character Git commit, licence identifier and a map of relative file paths to lowercase SHA-256 digests. The register must match its pinned bytes before use. A reviewed change to these pins must explain the new scope and preserve the historical proposal.
 - `pqcr.plan.v1` is a generated JSON object with `status=PLANNED` and ordered `rows`. Each row identifies the expected signer, verifier, case, expected decision and first failure. The original has a null first failure. For an unexpected signer the ID retains the **expected** identity, even though the supplied bundle changes.
-- Readers of a given version should reject unknown fields and unsupported versions. Change the version for structural or semantic changes. Preserve old records with their original interpretation. The CLI's indented JSON is for inspection. The canonical receipt contract belongs to 000B.
+- Readers of a given version should reject unknown fields and unsupported versions. Change the version for structural or semantic changes. Preserve old records with their original interpretation. The CLI's indented JSON is for inspection. See the [000B canonical receipt contract](LEDGER.md).
 - Exit codes are 0 for successful checks or output, 1 for an input failure and 2 for argument errors. Redirected JSON goes to standard output. Failures go to standard error.
 
 ## Risks and limits

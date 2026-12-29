@@ -1,4 +1,4 @@
-name: PQCR-000A
+name: PQCR foundation and ledger
 on:
   push:
     branches: [main]
@@ -26,3 +26,9 @@ jobs:
           sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
             --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
             /usr/bin/python3 -I -B -m unittest discover -s tests -v
+      - name: Replay the synthetic ledger against the frozen bytes
+        run: |
+          store=$(mktemp -d)
+          identity=$(python3 -I -B scripts/pqcr.py ledger add "$store" tests/fixtures/ledger/attempt.json)
+          cmp "$store/$identity.json" tests/fixtures/ledger/golden.json
+          python3 -I -B scripts/pqcr.py ledger verify "$store" "$identity"

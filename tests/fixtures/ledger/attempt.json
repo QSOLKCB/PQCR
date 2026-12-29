@@ -1,0 +1,124 @@
+{
+  "schema": "pqcr.synthetic-attempt.v1",
+  "run_id": "fixture-001",
+  "correction": null,
+  "observations": [
+    {
+      "id": "PQCR-001.AA.original",
+      "status": "DECIDED",
+      "decision": "ACCEPT",
+      "first_failure": null
+    },
+    {
+      "id": "PQCR-001.AA.changed-payload",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "SIGNATURE"
+    },
+    {
+      "id": "PQCR-001.AA.changed-manifest",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "SIGNATURE"
+    },
+    {
+      "id": "PQCR-001.AA.unexpected-signer",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "KEY_TRUST"
+    },
+    {
+      "id": "PQCR-001.AA.missing-signature",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "REQUIRED_INPUT"
+    },
+    {
+      "id": "PQCR-001.AB.original",
+      "status": "DECIDED",
+      "decision": "ACCEPT",
+      "first_failure": null
+    },
+    {
+      "id": "PQCR-001.AB.changed-payload",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "PAYLOAD_DIGEST"
+    },
+    {
+      "id": "PQCR-001.AB.changed-manifest",
+      "status": "EXECUTION_ERROR",
+      "reason": "TIMEOUT"
+    },
+    {
+      "id": "PQCR-001.AB.unexpected-signer",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "KEY_TRUST"
+    },
+    {
+      "id": "PQCR-001.AB.missing-signature",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "REQUIRED_INPUT"
+    },
+    {
+      "id": "PQCR-001.BA.original",
+      "status": "UNSUPPORTED",
+      "reason": "CAPABILITY_MISSING"
+    },
+    {
+      "id": "PQCR-001.BA.changed-payload",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "PAYLOAD_DIGEST"
+    },
+    {
+      "id": "PQCR-001.BA.changed-manifest",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "SIGNATURE"
+    },
+    {
+      "id": "PQCR-001.BA.unexpected-signer",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "KEY_TRUST"
+    },
+    {
+      "id": "PQCR-001.BA.missing-signature",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "REQUIRED_INPUT"
+    },
+    {
+      "id": "PQCR-001.BB.original",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "KEY_TRUST"
+    },
+    {
+      "id": "PQCR-001.BB.changed-payload",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "PAYLOAD_DIGEST"
+    },
+    {
+      "id": "PQCR-001.BB.changed-manifest",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "SIGNATURE"
+    },
+    {
+      "id": "PQCR-001.BB.unexpected-signer",
+      "status": "DECIDED",
+      "decision": "REJECT",
+      "first_failure": "KEY_TRUST"
+    },
+    {
+      "id": "PQCR-001.BB.missing-signature",
+      "status": "UNEXECUTED",
+      "reason": "INTERRUPTED"
+    }
+  ]
+}
