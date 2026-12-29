@@ -79,6 +79,15 @@ class ReplayTests(unittest.TestCase):
         shutil.copyfile(self.kit / "archive/B/manifest.sig", self.kit / "archive/A/manifest.sig")
         self.assertEqual(self.cli("check").returncode, 2)
 
+    def test_hosted_comparison(self):
+        hosted, depth = run.audit(self.kit, PIN, self.w, self.store,
+                                  "6539040e38eb54e211166d99e37854ccfcb2c60cddf1fab6948f62457e81c798")
+        self.assertEqual(depth, 1)
+        self.assertEqual(hosted["metadata"]["operator"], "github-ci")
+        self.assertEqual(hosted["outcome"], "MATCH")
+        for key in ("comparison", "native", "answers"):
+            self.assertEqual(hosted[key], self.head[key])
+
     def test_retained_correction_and_missing_parent(self):
         result = self.cli("audit", self.store, HEAD)
         self.assertEqual(result.returncode, 0)

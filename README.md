@@ -6,7 +6,7 @@ Can another operator recover a signed archive’s decision table on a clean mach
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first studies cover signed archives and shared secrets across OpenSSL and PQClean.
 
-**[PQCR-006 — INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md)** packages the public signed archive with its standalone witness and a [versioned inventory](evidence/PQCR-006/release.json). A fresh local environment recovered **20/20 decisions** and **all 15,327 report bytes**. The [correction record](evidence/PQCR-006/records/a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff.json) also preserves the link to an earlier unsupported attempt. A separate human operator’s comparison remains open.
+**[PQCR-006 — INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md)** packages the public signed archive with its standalone witness and a [versioned inventory](evidence/PQCR-006/release.json). Fresh Debian and Ubuntu environments each recovered **20/20 decisions** and **all 15,327 report bytes**. The [correction record](evidence/PQCR-006/records/a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff.json) also preserves the link to an earlier unsupported attempt. A separate human operator’s comparison remains open.
 
 **[PQCR-005 — CHECKED INTERFACES](docs/CHECKED_INTERFACES.md)** models the signed archive’s file policy, decision order and 77-byte manifest grammar in Ada/SPARK. GNATprove discharged **28/28 checks** in the policy package. The executable passed 34 policy tests and matched the Python reader on **601/601 manifest cases**. The proof covers the parser and its supplied inputs. Signature verification and payload hashing remain separate.
 
@@ -22,7 +22,7 @@ PQCR studies how to use standardised post-quantum cryptography in software that 
 
 ## Replay from the portable kit
 
-The [v1 ZIP](evidence/PQCR-006/PQCR-006-v1.zip) contains public inputs, code, provider requirements and instructions. From a trusted checkout with Python 3.11+ and GNU coreutils, inspect the kit and audit both retained attempts offline. This first step needs no provider wheels.
+The [v1 ZIP](evidence/PQCR-006/PQCR-006-v1.zip) contains public inputs, code, provider requirements and instructions. From a trusted checkout with Python 3.11+ and GNU coreutils, inspect the kit and audit the local correction chain offline. This first step needs no provider wheels.
 
 ```sh
 work=$(mktemp -d)
