@@ -15,3 +15,7 @@ evidence/PQCR-003/*.json -text
 migration/corpus.json -text
 evidence/PQCR-004/report.json -text
 evidence/PQCR-005/*.txt text eol=lf
+replay/* text eol=lf
+evidence/PQCR-006/*.json text eol=lf
+evidence/PQCR-006/*.zip binary
+evidence/PQCR-006/records/*.json text eol=lf
