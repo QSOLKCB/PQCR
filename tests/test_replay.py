@@ -19,6 +19,8 @@ RELEASE = ROOT / "evidence/PQCR-006"
 ZIP = RELEASE / "PQCR-006-v1.zip"
 PIN = "2b65fa4d12b84fcb4b947c3e2f18bf6af87c81f18622cf23f865d936b4402f18"
 HEAD = "a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff"
+HOSTED = "6539040e38eb54e211166d99e37854ccfcb2c60cddf1fab6948f62457e81c798"
+WORKSTATION = "08d56c4604b7aaba590c3d24ae4c71e9bf1fbc07b97f3f1aa51e53772009f827"
 
 
 class ReplayTests(unittest.TestCase):
@@ -80,13 +82,38 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(self.cli("check").returncode, 2)
 
     def test_hosted_comparison(self):
-        hosted, depth = run.audit(self.kit, PIN, self.w, self.store,
-                                  "6539040e38eb54e211166d99e37854ccfcb2c60cddf1fab6948f62457e81c798")
+        hosted, depth = run.audit(self.kit, PIN, self.w, self.store, HOSTED)
         self.assertEqual(depth, 1)
         self.assertEqual(hosted["metadata"]["operator"], "github-ci")
         self.assertEqual(hosted["outcome"], "MATCH")
         for key in ("comparison", "native", "answers"):
             self.assertEqual(hosted[key], self.head[key])
+
+    def test_workstation_submission(self):
+        folder = RELEASE / "R3"
+        sums = (folder / "SHA256SUMS").read_bytes()
+        self.assertEqual(run.digest(sums),
+                         "383d1b91f7f2f8be30f4ca78e80ac577c1f5169e106411adb82a8749d9fbf3ad")
+        for line in sums.decode("ascii").splitlines():
+            expected, path = line.split("  ")
+            self.assertEqual(run.digest(run.read(ROOT / path)), expected, path)
+        result = self.cli("audit", self.store, WORKSTATION)
+        self.assertEqual(result.returncode, 0)
+        for name in ("audit.json", "result.json"):
+            self.assertEqual(result.stdout, (folder / name).read_bytes())
+        self.assertEqual((folder / "status.txt").read_text(), "replay=0 audit=0\n")
+
+    def test_workstation_matches_original_and_both_replays(self):
+        workstation, depth = run.audit(self.kit, PIN, self.w, self.store, WORKSTATION)
+        self.assertEqual(depth, 1)
+        self.assertEqual(workstation["metadata"]["operator"], "EmergentMonk")
+        self.assertEqual(workstation["outcome"], "MATCH")
+        self.assertEqual(self.w.encode(workstation["comparison"]),
+                         (ROOT / "evidence/PQCR-001A/archive/report.json").read_bytes())
+        for identity in (HEAD, HOSTED):
+            prior, _ = run.audit(self.kit, PIN, self.w, self.store, identity)
+            for key in ("comparison", "native", "answers"):
+                self.assertEqual(workstation[key], prior[key], (identity, key))
 
     def test_retained_correction_and_missing_parent(self):
         result = self.cli("audit", self.store, HEAD)

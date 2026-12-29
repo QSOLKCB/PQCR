@@ -31,6 +31,15 @@ jobs:
           echo "$ZIP_SHA  rebuilt.zip" | sha256sum -c -
           python3 -I -B -m zipfile -e rebuilt.zip kit
           python3 -I -B kit/run.py --sha256 "$RELEASE_SHA" check
+      - name: Audit the retained workstation replay without providers
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --strict --check evidence/PQCR-006/R3/SHA256SUMS
+          python3 -I -S -B "$WORK/kit/run.py" --sha256 "$RELEASE_SHA" audit evidence/PQCR-006/records \
+            08d56c4604b7aaba590c3d24ae4c71e9bf1fbc07b97f3f1aa51e53772009f827 | tee "$WORK/r3.json"
+          cmp "$WORK/r3.json" evidence/PQCR-006/R3/result.json
+          cmp "$WORK/r3.json" evidence/PQCR-006/R3/audit.json
       - name: Prepare pinned uv and the four portable wheels
         shell: bash
         run: |

@@ -1,0 +1,1 @@
+{"record_sha256": "08d56c4604b7aaba590c3d24ae4c71e9bf1fbc07b97f3f1aa51e53772009f827", "chain_length": 1, "outcome": "MATCH", "report_sha256": "373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153", "summary": {"planned": 20, "matched": 20, "mismatched": 0, "execution_error": 0, "unsupported": 0, "unexecuted": 0}}

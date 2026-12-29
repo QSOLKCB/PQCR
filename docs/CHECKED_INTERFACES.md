@@ -38,7 +38,7 @@ The [hosted run](https://github.com/QSOLKCB/PQCR/actions/runs/52444610478/job/16
 
 **DECLARED assumptions.** The literal names, inequalities and grammar in the specification define the policy. Each length fits Ada Natural, with −1 reserved internally for absence. The caller supplies a complete inventory and a 256-character buffer whose declared prefix contains the same bytes passed for verification. The trust flag and verdict describe that same snapshot. The model assumes valid Ada values, the toolchain and solver semantics.
 
-**UNRESOLVED outside the model.** File enumeration, symlinks, races, resource exhaustion, reliable I/O, key provenance, provider behaviour, actual call scheduling, hashing and compiled-code equivalence remain outside proof. The result establishes a decision function over supplied facts. It establishes neither archive authenticity nor a proof about the Python reader. Independent operator replay remains PQCR-006.
+**UNRESOLVED outside the model.** File enumeration, symlinks, races, resource exhaustion, reliable I/O, key provenance, provider behaviour, actual call scheduling, hashing and compiled-code equivalence remain outside proof. The result establishes a decision function over supplied facts. It establishes neither archive authenticity nor a proof about the Python reader. The [R3 workstation replay](WORKSTATION_REPLAY.md) covers the signed archive only. Independent repetition of the SPARK proof remains open.
 
 ## Executable comparisons
 

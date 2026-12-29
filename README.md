@@ -1,24 +1,20 @@
-# PQCR — Post-Quantum Cryptography Research
+# ![PQCR — Post-Quantum Cryptography Research](docs/assets/pqcr.svg)
 
-**QSOL-IMC · Adelaide, South Australia · Independent research**
+PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. QSOL-IMC conducts this independent research in Adelaide, South Australia.
 
-Can another operator recover a signed archive’s decision table on a clean machine, without the original checkout or a populated package cache?
+[Roadmap](ROADMAP.md) · [Replay the public archive](#replay-from-the-portable-kit) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
 
-PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first studies cover signed archives and shared secrets across OpenSSL and PQClean.
+## PQCR-006-R3 — Independent workstation replay
 
-**[PQCR-006 — INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md)** packages the public signed archive with its standalone witness and a [versioned inventory](evidence/PQCR-006/release.json). Fresh Debian and Ubuntu environments each recovered **20/20 decisions** and **all 15,327 report bytes**. The [correction record](evidence/PQCR-006/records/a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff.json) also preserves the link to an earlier unsupported attempt. A separate human operator’s comparison remains open.
+**A separate operator matched all 20 decisions and first failures and reproduced the 15,327-byte report exactly.** On 29 December 2026, `EmergentMonk` ran the [portable kit](evidence/PQCR-006/PQCR-006-v1.zip) on Ubuntu 26.04.1 LTS with a Ryzen 9 5950X. Both verifiers accepted each of the two original bundles. All 16 altered cases failed at the expected check.
 
-**[PQCR-005 — CHECKED INTERFACES](docs/CHECKED_INTERFACES.md)** models the signed archive’s file policy, decision order and 77-byte manifest grammar in Ada/SPARK. GNATprove discharged **28/28 checks** in the policy package. The executable passed 34 policy tests and matched the Python reader on **601/601 manifest cases**. The proof covers the parser and its supplied inputs. Signature verification and payload hashing remain separate.
+| Replay | Environment | Decisions | Report |
+| --- | --- | ---: | --- |
+| [R1b · Local](docs/INDEPENDENT_REPLAY.md#observations) | Debian 13 · Python 3.12.16 | 20/20 | Byte-identical |
+| [R2 · CI](evidence/PQCR-006/records/6539040e38eb54e211166d99e37854ccfcb2c60cddf1fab6948f62457e81c798.json) | Ubuntu 24.04.5 · Python 3.12.3 | 20/20 | Byte-identical |
+| [R3 · Workstation](evidence/PQCR-006/records/08d56c4604b7aaba590c3d24ae4c71e9bf1fbc07b97f3f1aa51e53772009f827.json) | Ubuntu 26.04.1 · Python 3.12.13 | 20/20 | Byte-identical |
 
-**[PQCR-004 — PROVIDER MIGRATION](docs/PROVIDER_MIGRATION.md)** recovered the expected decisions and first failures for **10/10 historical cases** with system OpenSSL 3.5.10. The two original providers matched all 20 cases before the switch and all 20 after it. On rollback the original reader reproduced the entire 15,327-byte archive report.
-
-**[PQCR-003 — THE COST OF VERIFICATION](docs/VERIFICATION_COST.md)** compared ML-DSA-65 with SLH-DSA-SHA2-192s on one Linux host. All 28 functional controls matched before timing. On the 8 MiB workload, median signature checks took 0.127 ms and 0.380 ms respectively. Including key checks, key import and payload hashing brought those medians to 4.091 ms and 4.425 ms.
-
-**[PQCR-002 — SHARED SECRETS](docs/SHARED_SECRETS.md)** recorded agreement in **both ML-KEM-768 cross-provider directions** and both local controls. All 24 cases matched their expected outcomes. Twelve compared secrets in memory and twelve checked how PQCR handles malformed inputs. The [public report](evidence/PQCR-002/report.json) contains decisions, provider requirements and fingerprints of public inputs.
-
-**[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
-
-[Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
+The three runs shared the same public inputs and provider binaries. The [study record](docs/WORKSTATION_REPLAY.md) explains the scope of the comparison and preserves the submitted evidence. [Audit R3 without installing providers](docs/WORKSTATION_REPLAY.md#audit-r3-without-providers) or run your own comparison below.
 
 ## Replay from the portable kit
 
@@ -56,6 +52,20 @@ If changing machines, transfer the original ZIP and `wheels` and extract the ver
 ```
 
 Keep the printed record digest and the new `records` directory even when a run fails. [Read the operator instructions](replay/OPERATOR.md) for auditing, correcting or submitting a comparison.
+
+## Earlier studies
+
+**[PQCR-006 — INDEPENDENT REPLAY](docs/INDEPENDENT_REPLAY.md)** packages the public signed archive with its standalone witness and a [versioned inventory](evidence/PQCR-006/release.json). The [correction record](evidence/PQCR-006/records/a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff.json) links the successful local replay to its earlier unsupported attempt.
+
+**[PQCR-005 — CHECKED INTERFACES](docs/CHECKED_INTERFACES.md)** models the signed archive’s file policy, decision order and 77-byte manifest grammar in Ada/SPARK. GNATprove discharged **28/28 checks** in the policy package. The executable passed 34 policy tests and matched the Python reader on **601/601 manifest cases**. The proof covers the parser and its supplied inputs. Signature verification and payload hashing remain separate.
+
+**[PQCR-004 — PROVIDER MIGRATION](docs/PROVIDER_MIGRATION.md)** recovered the expected decisions and first failures for **10/10 historical cases** with system OpenSSL 3.5.10. The two original providers matched all 20 cases before the switch and all 20 after it. On rollback the original reader reproduced the entire 15,327-byte archive report.
+
+**[PQCR-003 — THE COST OF VERIFICATION](docs/VERIFICATION_COST.md)** compared ML-DSA-65 with SLH-DSA-SHA2-192s on one Linux host. All 28 functional controls matched before timing. On the 8 MiB workload, median signature checks took 0.127 ms and 0.380 ms respectively. Including key checks, key import and payload hashing brought those medians to 4.091 ms and 4.425 ms.
+
+**[PQCR-002 — SHARED SECRETS](docs/SHARED_SECRETS.md)** recorded agreement in **both ML-KEM-768 cross-provider directions** and both local controls. All 24 cases matched their expected outcomes. Twelve compared secrets in memory and twelve checked how PQCR handles malformed inputs. The [public report](evidence/PQCR-002/report.json) contains decisions, provider requirements and fingerprints of public inputs.
+
+**[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
 
 ## Check the manifest reader
 

@@ -19,3 +19,4 @@ replay/* text eol=lf
 evidence/PQCR-006/*.json text eol=lf
 evidence/PQCR-006/*.zip binary
 evidence/PQCR-006/records/*.json text eol=lf
+evidence/PQCR-006/R3/* text eol=lf
