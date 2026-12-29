@@ -2,6 +2,46 @@
 
 [Project overview](README.md) · [Research method](docs/METHOD.md)
 
+## v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
+
+**In development.** Can a separate operator recover the historical evidence, identify what changed in a provider or platform and return a verifiable comparison without rewriting the original?
+
+The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. This roadmap governs implementation. [PQCR-100](https://qsol-imc.com/research/accessions/pqcr-100/) remains the institutional accession for v1.0.0. The proposed missions 100–106 become 200–206 in order. Two additional missions cover preservation before import and endurance before live comparisons.
+
+### Mission sequence and minimum evidence
+
+| Mission | Status | What must be demonstrated |
+| --- | --- | --- |
+| [PQCR-200A · THE TIME CAPSULE](docs/TIME_CAPSULE.md) | Implemented | Recover all 129 tagged files independently of current code. Run 110 frozen tests and audit R1a, R1b, R2 and R3 with the original reader. Preserve the correction and compare all 15,327 report bytes. [Local result](evidence/PQCR-200A/result.json) |
+| PQCR-200 · THE PROFILE REGISTRY | Proposed next | Import v1 by reference and admit one new v2 archive profile. Specify canonical bytes, algorithm, parameters, encodings, context, keys, capabilities and expected stages. Exercise at least 12 invalid profiles including unknown versions, missing fields and duplicate keys. |
+| PQCR-201 · THE CRYPTOGRAPHIC BILL OF MATERIALS | Proposed | Bind every live v2 run to a CBOM. Separate declared dependencies, observed builds and unresolved identities. Exercise two front ends sharing an OpenSSL backend and record that common lineage. |
+| PQCR-202 · THE PORTABLE EVIDENCE PACKAGE | Proposed | Verify two clean transfers offline and at least ten negative cases covering inventory, bytes, paths, missing dependencies and correction links. Report optional detached signatures separately. |
+| PQCR-202A · THE LONG HAUL | Proposed | Qualify the package machinery with the synthetic schedule below. Publish raw outcomes and recovery records separately from live observations. |
+| PQCR-203 · THE AGILITY MATRIX | Proposed | Record baseline, selected update, CBOM delta and rollback for both ML-DSA and ML-KEM. Document unavailable rollbacks. Preserve historical archive inputs. Use fresh disposable KEM keys in both directions and compare role outcomes only. Admit raw timings only after matching functional controls for the exact workload. |
+| PQCR-204 · THE SECOND TERRAIN | Proposed | Predeclare a different OS or CPU architecture and a separate operator. Record package audit, protocol comparison, live provider availability and results separately, including every blocked capability. |
+| PQCR-205 · THE CHECKED BOUNDARY II | Proposed | Model one bounded admission policy in Ada/SPARK. Compare executable decisions on at least 800 cases across every member class, including at least 20 negatives. Attempt an independent proof replay. Publish source, assumptions, toolchain and all outstanding obligations. Limit claims to discharged properties. |
+| PQCR-206 · THE DURABLE RECORD | Proposed | An external operator receives the package and a trusted digest, audits offline, prepares dependencies separately, runs selected studies offline and returns a verifiable child record. Retain the original package and every discrepancy or failed transfer. |
+
+### Identity and compatibility rules
+
+- Keep the [ten invariants](docs/INVARIANTS.md) and [evidence labels](docs/METHOD.md#evidence-labels). Use the [experiment template](docs/EXPERIMENT.md) to declare workloads, negative controls, acceptance criteria and limits before each study. Preserve v1 formats, identities and reader. A new interpretation gets a new record.
+- Assign a run ID before collecting a profile, CBOM and observations. A receipt references their digests. The CBOM shares the run ID and never needs the future receipt digest. Hash canonical bytes excluding only the defined self-identity field. Version incompatible schemas explicitly and reject unknown required semantics.
+- The package manifest inventories its payload. Keep its own digest and the outer package pin outside their respective inputs. Check exact names, sizes, digests and reference closure before replay. Corrections point to prior identities and give a reason. Reject cycles and missing parents. Derive reverse links without editing historical records.
+- Report detached assurance as `NOT_PRESENT`, `VERIFIED`, `FAILED` or `UNAVAILABLE` against independently supplied trust pins. A failed signature blocks a signature claim. Keep the inventory verdict visible even when assurance fails.
+- Compare package integrity, decisions and first failures, report bytes, native binary identity, shared implementation lineage, timing and formal evidence separately. Preserve every planned row, including unexecuted work. Classify compatibility as `SUPPORTED_AND_MATCHED`, `SUPPORTED_BUT_DIFFERENT`, `EXPLICITLY_UNSUPPORTED`, `EXECUTION_FAILED` or `UNRESOLVED`, with the original observation and reason retained.
+
+### Synthetic endurance and release decisions
+
+PQCR-202A schedules **1,000 constructions, 1,000 transfer and restore cycles, 1,000 diagnostic parity comparisons, 100 interruption and recovery probes and 100 historical mutations**. Retain the first failure and each retry. Require zero silent losses, zero undeclared acceptance and zero unexplained drift for qualification. Distinguish cooperative interruption from a process crash. A failed qualification limits the claim while other studies can proceed.
+
+| Decision | Evidence required |
+| --- | --- |
+| Research complete | Every planned case and scorecard item has a linked outcome or an explicit explanation of the gap. Include unsupported, failed and unexecuted work. |
+| Portable evidence demonstrated | An independent operator on the predeclared different environment verifies package closure, history and identities offline and returns a valid comparison. |
+| Live portability demonstrated | On that second terrain a named supported profile completes with matching functional results for every required case. Report exact byte and build comparisons separately. |
+
+For release review, link each row of the [original scorecard](docs/archive/PQCR_V2_ROADMAP.md#release-scorecard) to its evidence and state which decisions the results support. Require zero private-key or shared-secret sentinel findings, zero undeclared members and network-denied audit and replay after preparation. Report proof limitations, unresolved capabilities and unsuccessful attempts in the release notes. The v1 DOI and accession continue to identify v1 alone.
+
 ## v1.0.0 — THE REPRODUCIBLE ARCHIVE
 
 Released on **29 December 2026** at [`928b342dd92f85ae0bf5ec8bb87eba655268e72a`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a). All six original missions are implemented. The [workstation replay](docs/WORKSTATION_REPLAY.md) reproduced the signed archive’s 20 decisions and first failures and all 15,327 report bytes. The evidence for the other studies is listed separately below.
@@ -58,7 +98,7 @@ Further operators can follow the [transfer instructions](replay/OPERATOR.md) and
 
 ## Open research questions
 
-These are candidate studies beyond v1.0.0. Each needs its own evidence before a result can be claimed.
+These questions from v1.0.0 motivate the v2 missions above. Each needs its own evidence before a result can be claimed.
 
 | Question | Evidence to collect |
 | --- | --- |
@@ -72,6 +112,7 @@ These are candidate studies beyond v1.0.0. Each needs its own evidence before a 
 - **Proposed** means the question is open. A contributor may explore it and record partial observations.
 - **In progress** links to the work and the exact study design.
 - **In review** means the deliverables are available for inspection. Include failed, missing and unsupported cases.
+- **Implemented** means the code and local evidence are available for review ahead of release.
 - **Released** means the implementation and supporting material are included in a published version.
 - **Recorded** links to the merged record and states what was observed. Reserve **independently reproduced** for a separate replay with its own evidence.
 
