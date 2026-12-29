@@ -1,0 +1,83 @@
+{
+  "schema": "pqcr.capsule.v1",
+  "scope": "HISTORICAL_AUDIT",
+  "tag": "v1.0.0",
+  "commit": "928b342dd92f85ae0bf5ec8bb87eba655268e72a",
+  "tree": "040e80c39f5bd5650cee7adf6cdd15359b74b4ee",
+  "doi": "10.6084/m9.figshare.35508883.v1",
+  "accession": "PQCR-100",
+  "source_sha256": "79748b523b762871e7f6c448f7f525b31baf17636e49fea7536729998667a471",
+  "inventory_sha256": "4ed79ee70a5c36b548d7d51a7d97484ba75c6fe7c08b2f283e1845ae94f40725",
+  "files": 129,
+  "legacy_tests_passed": 110,
+  "kit_sha256": "2e94197fb85326355ff0907134cc62ac0ba4165976ff3f83c923cb4518f0ab47",
+  "release_sha256": "2b65fa4d12b84fcb4b947c3e2f18bf6af87c81f18622cf23f865d936b4402f18",
+  "report_bytes": 15327,
+  "report_sha256": "373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153",
+  "records": {
+    "R1a": {
+      "record_sha256": "1ea1a86f370210c1088ee6a36673182d0a18b3adfad5131eabc49cc87075765a",
+      "chain_length": 1,
+      "outcome": "UNSUPPORTED",
+      "report_sha256": "35dd291f7b86dd74f725d620467ee835d9fee3e83d0f242541e958165981debd",
+      "summary": {
+        "planned": 20,
+        "matched": 0,
+        "mismatched": 0,
+        "execution_error": 0,
+        "unsupported": 20,
+        "unexecuted": 0
+      },
+      "exit_code": 1,
+      "corrects": null
+    },
+    "R1b": {
+      "record_sha256": "a3db1b7d47a04bf0276f1086a5d664fde88d6b5dbd59a6aebde7572406401fff",
+      "chain_length": 2,
+      "outcome": "MATCH",
+      "report_sha256": "373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153",
+      "summary": {
+        "planned": 20,
+        "matched": 20,
+        "mismatched": 0,
+        "execution_error": 0,
+        "unsupported": 0,
+        "unexecuted": 0
+      },
+      "exit_code": 0,
+      "corrects": "1ea1a86f370210c1088ee6a36673182d0a18b3adfad5131eabc49cc87075765a"
+    },
+    "R2": {
+      "record_sha256": "6539040e38eb54e211166d99e37854ccfcb2c60cddf1fab6948f62457e81c798",
+      "chain_length": 1,
+      "outcome": "MATCH",
+      "report_sha256": "373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153",
+      "summary": {
+        "planned": 20,
+        "matched": 20,
+        "mismatched": 0,
+        "execution_error": 0,
+        "unsupported": 0,
+        "unexecuted": 0
+      },
+      "exit_code": 0,
+      "corrects": null
+    },
+    "R3": {
+      "record_sha256": "08d56c4604b7aaba590c3d24ae4c71e9bf1fbc07b97f3f1aa51e53772009f827",
+      "chain_length": 1,
+      "outcome": "MATCH",
+      "report_sha256": "373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153",
+      "summary": {
+        "planned": 20,
+        "matched": 20,
+        "mismatched": 0,
+        "execution_error": 0,
+        "unsupported": 0,
+        "unexecuted": 0
+      },
+      "exit_code": 0,
+      "corrects": null
+    }
+  }
+}

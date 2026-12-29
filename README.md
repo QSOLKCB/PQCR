@@ -2,7 +2,7 @@
 
 [![Release v1.0.0](docs/assets/badges/release.svg)](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0)
 [![Figshare DOI 10.6084/m9.figshare.35508883.v1](docs/assets/badges/doi.svg)](https://doi.org/10.6084/m9.figshare.35508883.v1)
-[![6 of 6 research missions implemented](docs/assets/badges/missions.svg)](ROADMAP.md)
+[![6 of 6 v1.0.0 research missions implemented](docs/assets/badges/missions.svg)](ROADMAP.md)
 [![v1.0.0 regression tests passed, 110 of 110](docs/assets/badges/tests.svg)](#run-the-foundation-checks)
 [![SPARK policy checks discharged, 28 of 28](docs/assets/badges/spark.svg)](docs/CHECKED_INTERFACES.md#proof-record)
 [![Mozilla Public License 2.0](docs/assets/badges/licence.svg)](LICENSE)
@@ -12,6 +12,20 @@
 **Released 29 December 2026.** PQCR is an offline-first research project from QSOL-IMC in Adelaide, South Australia. Its first six studies cover signed archives, shared secrets, verification costs, provider migration, Ada/SPARK interface checks and independent replay.
 
 [Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Cite this release](#cite-v100) · [Tagged source](https://github.com/QSOLKCB/PQCR/tree/v1.0.0) · [Roadmap](ROADMAP.md) · [Replay the archive](#replay-from-the-portable-kit) · [Research method](docs/METHOD.md)
+
+## Towards v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
+
+**PQCR-200A — THE TIME CAPSULE** is the first step on the [v2 roadmap](ROADMAP.md#v200--the-portable-crypto-agility-record). Can a future reader still recover v1 after the working code changes? From the development checkout, run this offline with Python 3.11+ and the standard library.
+
+```sh
+uv run --offline --no-project python -I -B -S capsule/verify.py
+```
+
+The verifier restores all 129 tagged files in a temporary directory and runs the original 110 tests. The frozen reader audits four saved records. Success requires R1a to remain unsupported, R1b to correct it and R1b, R2 and R3 each to match all 20 rows and the 15,327-byte report. This historical check needs no Git history or provider wheels. For fresh provider observations, use the [portable kit](#replay-from-the-portable-kit).
+
+[Inspect the result](evidence/PQCR-200A/result.json) · [Check an independent source ZIP](docs/TIME_CAPSULE.md) · [Original v2 proposal](docs/archive/PQCR_V2_ROADMAP.md)
+
+Next, PQCR-200 will describe the old archive and a new profile explicitly. Later studies will track provider builds, transfer evidence, test recovery and compare a separately operated platform. The roadmap distinguishes a completed study, a successful offline transfer and a matching live run.
 
 ## PQCR-006-R3 — Independent workstation replay
 
@@ -241,7 +255,7 @@ One changed payload was rejected at the signature check instead of the file dige
 
 ## Run the foundation checks
 
-The v1.0.0 test suite contains 110 tests. These commands use Python 3.11+ and the standard library. Without uv, start each command at `python` using your installed interpreter.
+These checks run the current checkout. The [Time Capsule](docs/TIME_CAPSULE.md) runs the 110 tests shipped with v1.0.0 separately. These commands use Python 3.11+ and the standard library. Without uv, start each command at `python` using your installed interpreter.
 
 ```sh
 uv run --offline --no-project python -I -B scripts/pqcr.py check

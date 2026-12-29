@@ -20,3 +20,7 @@ evidence/PQCR-006/*.json text eol=lf
 evidence/PQCR-006/*.zip binary
 evidence/PQCR-006/records/*.json text eol=lf
 evidence/PQCR-006/R3/* text eol=lf
+docs/archive/PQCR_V2_ROADMAP.md -text
+evidence/PQCR-200A/*.zip binary
+evidence/PQCR-200A/*.json text eol=lf
+evidence/PQCR-200A/SHA256SUMS text eol=lf
