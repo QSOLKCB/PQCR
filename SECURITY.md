@@ -2,6 +2,8 @@
 
 The [signed archive](docs/SIGNED_ARCHIVE.md) uses disposable research keys only. Keep the expected fingerprints under separate trusted control. Never provide real credentials or production keys. Keep all local outputs outside the allowlisted study tree. Use only synthetic inputs and non-sensitive public run IDs in [the ledger](docs/LEDGER.md). Keep a separate trusted copy of each identity. The ledger does not authenticate a producer. There are no supported production releases. Use synthetic inputs and disposable test keys for experiments.
 
+[SHARED SECRETS](docs/SHARED_SECRETS.md) generates disposable keys internally. Keep the workers isolated. Never log local variables, private key bytes, shared values or their hashes. Share only the validated public report. Process exit does not guarantee memory erasure.
+
 ## Reporting a concern
 
 For a harmless documentation error or a reproducibility question, open an issue with the affected path, commit SHA and expected behaviour.
