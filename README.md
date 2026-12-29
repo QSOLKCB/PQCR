@@ -102,7 +102,19 @@ uv run --offline --no-project python -I -B -S agility/study.py check
 
 [Prepare and repeat the live study](docs/AGILITY_MATRIX.md#repeat-the-study) · [CBOM changes](evidence/PQCR-203/matrix.json) · [Scope and timing controls](docs/AGILITY_MATRIX.md#what-the-results-cover)
 
-Next is PQCR-204 — THE SECOND TERRAIN.
+### PQCR-204 — THE SECOND TERRAIN
+
+**Ubuntu 24.04 ARM64 matched all 76 live cases from the x86-64 reference.** The [hosted return](evidence/PQCR-204/arm64.json) verified the 66-member package, reproduced both canonical archive tables without providers and then matched 52 live ML-DSA-65 cases and 24 fresh ML-KEM-768 cases. All three native modules had different SHA-256 digests on ARM64.
+
+Audit the ARM64 return, the [x86-64 control](evidence/PQCR-204/control.json) and the [unprepared run](evidence/PQCR-204/blocked.json) offline. The last record deliberately retains 76 unresolved live cases.
+
+```sh
+uv run --offline --no-project python -I -B -S terrain/study.py check
+```
+
+The ARM64 run used GitHub Actions. **Independent operator confirmation remains open.** [Study and limits](docs/SECOND_TERRAIN.md) · [Run a separate replay](docs/SECOND_TERRAIN.md#operator-handoff) · [Record digests](terrain/records.sha256)
+
+Next is PQCR-205 — THE CHECKED BOUNDARY II.
 
 ## PQCR-006-R3 — Independent workstation replay
 

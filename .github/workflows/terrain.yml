@@ -21,6 +21,9 @@ jobs:
         run: |
           set -euo pipefail
           test "$(uname -m)" = aarch64
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/python3 -I -B -S terrain/study.py check
           sh terrain/handoff.sh "$RUNNER_TEMP/incoming"
           cd "$RUNNER_TEMP/incoming"
           rc=0
