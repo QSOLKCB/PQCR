@@ -1,4 +1,4 @@
-name: PQCR-001A signed archive and PQCR-001B independent witness
+name: PQCR signed archive, independent witness and shared secrets
 on:
   push:
     branches: [main]
@@ -17,6 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare the pinned provider wheels
+        id: wheels
         shell: bash
         run: |
           set -euo pipefail
@@ -81,3 +82,19 @@ jobs:
           fi
           test ! -s output
           grep -F 'PQCR-001.AB.original observed SIGNATURE' diagnostic
+      - name: Check PQCR-002 evidence and repeat ML-KEM-768 offline
+        if: ${{ !cancelled() && steps.wheels.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          kem() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              "$PWD/.venv/bin/python" -I -B kem/study.py "$@"
+          }
+          kem verify evidence/PQCR-002 --sha256 5db7c6292a4c72ff971f4b0e495c14441bae6c4a2071fd1af3fdd99e7c06871d
+          work=$(mktemp -d)
+          kem run "$work/new" | tee "$work/result.json"
+          digest=$(python3 -I -B -c 'import json,sys; print(json.load(sys.stdin)["report_sha256"])' < "$work/result.json")
+          cp -R "$work/new" "$work/clean"
+          kem verify "$work/clean" --sha256 "$digest"

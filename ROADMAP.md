@@ -15,7 +15,7 @@ The [preserved advanced plan](docs/archive/PQCR_ADVANCED_PLAN.md) records the pr
 | [PQCR-000B · THE LEDGER](docs/LEDGER.md) | Merged | [Replay a synthetic receipt](README.md#replay-a-synthetic-receipt) against frozen Unicode bytes. Verify identity exclusion, exact ID coverage, failure stages, all five totals and correction history. [Regression tests](tests/test_ledger.py) include rehashed inconsistent claims. |
 | [PQCR-000C · THE GLASS BOX](docs/GLASS_BOX.md) | Merged | [Run 1,000 synthetic cycles](README.md#run-the-glass-box) through ordered checks, simulated provider outcomes, ledger replay and diagnostic comparisons. Retain fault and interruption probes separately. |
 | [PQCR-001A · THE SIGNED ARCHIVE](docs/SIGNED_ARCHIVE.md) | Merged | [Replay the signed archive](README.md#verify-the-signed-archive). OpenSSL and PQClean matched four public vector checks and all 20 archive decisions across four directions. The [record](evidence/PQCR-001A/archive/report.json) preserves case digests, stages and outcomes. |
-| [PQCR-001B · THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md) | In review | [Run the second reader](README.md#run-the-independent-witness). It matched all 20 decisions and first failures, rebuilt the [15,327-byte archive report](evidence/PQCR-001A/archive/report.json) and reproduced the [Unicode ledger fixture](tests/fixtures/ledger/golden.json). |
+| [PQCR-001B · THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md) | Merged | [Run the second reader](README.md#run-the-independent-witness). It matched all 20 decisions and first failures, rebuilt the [15,327-byte archive report](evidence/PQCR-001A/archive/report.json) and reproduced the [Unicode ledger fixture](tests/fixtures/ledger/golden.json). |
 
 ### Separate engineering qualification
 
@@ -27,11 +27,13 @@ PQCR-001A recorded four acceptances and sixteen rejections. Twelve cases reached
 
 PQCR-001B also checked a fresh run and a deliberately substituted signature. The [comparison record](docs/INDEPENDENT_WITNESS.md#observations-and-disagreements) distinguishes protocol agreement from a separate operator's replay. PQCR-006 retains that question. Optional PROVENANCE packaging remains open and must preserve public artefact identities.
 
-## Subsequent studies
+## Shared secrets and subsequent studies
+
+[Run PQCR-002](README.md#run-the-shared-secret-study) to repeat the ML-KEM-768 exchanges with disposable keys. The retained report supports a structural check against a trusted digest. Repeating the cryptographic comparisons requires new keys. The [study record](docs/SHARED_SECRETS.md) separates the twelve in-memory comparisons, twelve input checks and two injected failure probes.
 
 | Mission | Status | Research question | Evidence for review |
 | --- | --- | --- | --- |
-| PQCR-002 · Shared secrets | Proposed | Can two ML-KEM-768 providers agree in both directions? | Record which side generated keys and which encapsulated. Compare secrets in memory. Publish only the agreement verdict, versions and public test references. |
+| [PQCR-002 · SHARED SECRETS](docs/SHARED_SECRETS.md) | In review | Can two ML-KEM-768 providers agree in both directions? | [24/24 cases matched](evidence/PQCR-002/report.json). Four originals agreed. Eight changed-ciphertext or wrong-key cases disagreed. Twelve malformed inputs stopped at PQCR checks. |
 | PQCR-003 · The cost of verification | Proposed | What does a second signature family cost on the same workload? | Report ML-DSA and SLH-DSA parameter sets, encoded sizes, verification latency distributions and peak memory, with raw observations and hardware details. |
 | PQCR-004 · Provider migration | Proposed | Can a replacement verifier still read historical bundles? | Replay a fixed archive corpus before and after a provider change. Document format compatibility, explicit unsupported cases and rollback behaviour. |
 | PQCR-005 · Checked interfaces | Proposed | Which properties of a manifest reader can we prove? | Specify bounds and parsing contracts in Ada/SPARK or an equivalent tool. Record tool versions, assumptions, discharged obligations and open ones. |

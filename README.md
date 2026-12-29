@@ -2,13 +2,34 @@
 
 **QSOL-IMC · Adelaide, South Australia · Independent research**
 
-Can a researcher verify a signed archive years after the original signing software has disappeared?
+Can two cryptographic libraries establish the same shared secret without leaving a copy in the research record?
 
-PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first study asks whether OpenSSL and PQClean can verify each other's ML-DSA-65 signatures over the same research manifest.
+PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first studies cover signed archives and shared secrets across OpenSSL and PQClean.
+
+**[PQCR-002 — SHARED SECRETS](docs/SHARED_SECRETS.md)** recorded agreement in **both ML-KEM-768 cross-provider directions** and both local controls. All 24 cases matched their expected outcomes. Twelve compared secrets in memory and twelve checked how PQCR handles malformed inputs. The [public report](evidence/PQCR-002/report.json) contains decisions, provider requirements and fingerprints of public inputs.
 
 **[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
+
+## Run the shared secret study
+
+To check the retained report from a trusted checkout, use Python 3.11+ and the standard library. This checks the published digest, roles, observations and counts. The record contains no private keys or shared values.
+
+```sh
+uv run --offline --no-project python -I -B kem/study.py verify evidence/PQCR-002 \
+  --sha256 5db7c6292a4c72ff971f4b0e495c14441bae6c4a2071fd1af3fdd99e7c06871d
+```
+
+To repeat the exchanges, use the [same one-time wheel setup](#verify-the-signed-archive) as the signature study. Then run offline from the repository root on Linux x86-64.
+
+```sh
+work=$(mktemp -d)
+printf 'Study directory: %s/new\n' "$work"
+.venv/bin/python -I -B kem/study.py run "$work/new"
+```
+
+Expect four original `AGREED` verdicts, 24 matches and two separate fault probes. In `AB`, A generates the keys and decapsulates while B encapsulates. New keys change the public fingerprints and report digest. [Read the case definitions and limits](docs/SHARED_SECRETS.md#what-the-cases-test).
 
 ## Verify the signed archive
 
@@ -41,7 +62,7 @@ uv run --offline --no-project python -I -B witness/verify.py ledger tests/fixtur
 
 The first command should reproduce the [archive comparison](evidence/PQCR-001B/archive.json), including 12 signature checks. The second uses only the standard library to rebuild a separate [6,702-byte synthetic receipt](tests/fixtures/ledger/golden.json). Both commands exit 1 on disagreement. [Compare the exact bytes or run from a clean directory](docs/INDEPENDENT_WITNESS.md#replay-without-the-producer).
 
-**Next up** is PQCR-002, a study of ML-KEM-768 shared-secret agreement.
+**Next up** is PQCR-003, a comparison of signature sizes and verification costs.
 
 ## Replay a synthetic receipt
 
