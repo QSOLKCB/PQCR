@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="24" viewBox="0 0 294 24" role="img" aria-labelledby="title">
+  <title id="title">Figshare DOI 10.6084/m9.figshare.35508883.v1</title>
+  <rect width="294" height="24" rx="4" fill="#11293e"/>
+  <path fill="#8dcaff" d="M42 0h248q4 0 4 4v16q0 4-4 4H42z"/>
+  <g font-family="monospace" font-size="12" text-anchor="middle">
+    <text x="21" y="16" fill="#f2f8ff">DOI</text>
+    <text x="168" y="16" fill="#07121e" font-weight="bold">10.6084/m9.figshare.35508883.v1</text>
+  </g>
+</svg>

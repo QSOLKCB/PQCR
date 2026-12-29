@@ -6,7 +6,7 @@
 
 Released on **29 December 2026** at [`928b342dd92f85ae0bf5ec8bb87eba655268e72a`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a). All six original missions are implemented. The [workstation replay](docs/WORKSTATION_REPLAY.md) reproduced the signed archive’s 20 decisions and first failures and all 15,327 report bytes. The evidence for the other studies is listed separately below.
 
-[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Replay v1.0.0](README.md#replay-from-the-portable-kit) · [Open research questions](#open-research-questions)
+[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Figshare DOI 10.6084/m9.figshare.35508883.v1](https://doi.org/10.6084/m9.figshare.35508883.v1) · [Replay v1.0.0](README.md#replay-from-the-portable-kit) · [Open research questions](#open-research-questions)
 
 ## From preparation to replay
 

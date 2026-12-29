@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite this DOI for the PQCR v1.0.0 software deposit. For a replay result, also identify the study and record digest."
+type: software
+title: "PQCR — Post-Quantum Cryptography Research: The Reproducible Archive"
+authors:
+  - family-names: "Slade"
+    given-names: "Trent"
+    affiliation: "QSOL-IMC"
+    orcid: "https://orcid.org/0009-0002-4515-9237"
+version: "1.0.0"
+date-released: "2026-12-29"
+doi: "10.6084/m9.figshare.35508883.v1"
+repository-code: "https://github.com/QSOLKCB/PQCR"
+commit: "928b342dd92f85ae0bf5ec8bb87eba655268e72a"
+url: "https://qsol-imc.com/research/accessions/pqcr-100/"
+license: "MPL-2.0"

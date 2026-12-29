@@ -1,6 +1,7 @@
 # ![PQCR — Post-Quantum Cryptography Research](docs/assets/pqcr.svg)
 
 [![Release v1.0.0](docs/assets/badges/release.svg)](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0)
+[![Figshare DOI 10.6084/m9.figshare.35508883.v1](docs/assets/badges/doi.svg)](https://doi.org/10.6084/m9.figshare.35508883.v1)
 [![6 of 6 research missions implemented](docs/assets/badges/missions.svg)](ROADMAP.md)
 [![v1.0.0 regression tests passed, 110 of 110](docs/assets/badges/tests.svg)](#run-the-foundation-checks)
 [![SPARK policy checks discharged, 28 of 28](docs/assets/badges/spark.svg)](docs/CHECKED_INTERFACES.md#proof-record)
@@ -10,7 +11,7 @@
 
 **Released 29 December 2026.** PQCR is an offline-first research project from QSOL-IMC in Adelaide, South Australia. Its first six studies cover signed archives, shared secrets, verification costs, provider migration, Ada/SPARK interface checks and independent replay.
 
-[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Tagged source](https://github.com/QSOLKCB/PQCR/tree/v1.0.0) · [Roadmap](ROADMAP.md) · [Replay the archive](#replay-from-the-portable-kit) · [Research method](docs/METHOD.md)
+[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Cite this release](#cite-v100) · [Tagged source](https://github.com/QSOLKCB/PQCR/tree/v1.0.0) · [Roadmap](ROADMAP.md) · [Replay the archive](#replay-from-the-portable-kit) · [Research method](docs/METHOD.md)
 
 ## PQCR-006-R3 — Independent workstation replay
 
@@ -296,9 +297,11 @@ The Australian Signals Directorate [recommends planning for migration](https://w
 
 ## Cite v1.0.0
 
-Trent Slade (QSOL-IMC). 2026. *[PQCR — Post-Quantum Cryptography Research, The Reproducible Archive](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0)* (v1.0.0). Computer software and research evidence. GitHub.
+[Slade, Trent](https://orcid.org/0009-0002-4515-9237) (2026). *PQCR — Post-Quantum Cryptography Research: The Reproducible Archive* (v1.0.0). Figshare. Software. [DOI 10.6084/m9.figshare.35508883.v1](https://doi.org/10.6084/m9.figshare.35508883.v1)
 
-[Release commit `928b342dd92f85ae0bf5ec8bb87eba655268e72a`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a) · [Replay kit inventory](https://github.com/QSOLKCB/PQCR/blob/v1.0.0/evidence/PQCR-006/release.json)
+The DOI covers the four-file software deposit. It includes the complete source archive, a standalone copy of the [replay kit](evidence/PQCR-006/PQCR-006-v1.zip), a guide and SHA-256 checksums. When citing an individual replay, include the study ID and the record’s SHA-256 digest.
+
+[Citation file](CITATION.cff) · [QSOL-IMC record PQCR-100](https://qsol-imc.com/research/accessions/pqcr-100/) · [Release commit `928b342dd92f85ae0bf5ec8bb87eba655268e72a`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a) · [Replay kit inventory](https://github.com/QSOLKCB/PQCR/blob/v1.0.0/evidence/PQCR-006/release.json)
 
 ## Participate
 
@@ -310,4 +313,4 @@ When citing work in progress, include QSOL-IMC, the project title, the experimen
 
 ## Licence
 
-[Mozilla Public License 2.0](LICENSE). External standards, test data and libraries retain their respective terms.
+The tagged source includes the [Mozilla Public License 2.0](LICENSE). The depositor selected [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the Figshare item. External standards, test data and libraries retain their respective terms.
