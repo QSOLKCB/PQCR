@@ -1,0 +1,8 @@
+project Checked is
+   for Source_Dirs use (".");
+   for Object_Dir use "obj";
+   for Main use ("read_manifest.adb", "test_policy.adb");
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata", "-gnato");
+   end Compiler;
+end Checked;
