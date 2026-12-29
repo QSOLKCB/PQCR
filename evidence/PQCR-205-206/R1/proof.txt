@@ -1,0 +1,187 @@
+PQCR205-BEGIN
+GNAT 14.2.0
+Copyright (C) 1996-2024, Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+GPRBUILD 22.0.0 (2021-11-09) (x86_64-pc-linux-gnu)
+Copyright (C) 2004-2021, AdaCore
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+0.0w
+Why3 for gnatprove version 1.6.0+git
+WORK/tools/gnatprove/libexec/spark/bin/alt-ergo: Alt-Ergo version 2.4.0
+WORK/tools/gnatprove/libexec/spark/bin/cvc5: This is cvc5 version 1.1.2 [git tag 1.1.2 branch HEAD]
+compiled with GCC version 9.4.0
+on Mar  1 2024 17:23:16
+
+Copyright (c) 2009-2023 by the authors and their institutional
+affiliations listed at https://cvc5.github.io/people.html
+
+cvc5 is open-source and is covered by the BSD license (modified).
+
+THIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.
+USE AT YOUR OWN RISK.
+
+This version of cvc5 is linked against the following non-(L)GPL'ed
+third party libraries.
+
+  CaDiCaL - Simplified Satisfiability Solver
+  See https://github.com/arminbiere/cadical for copyright information.
+
+  Editline Library
+  See https://thrysoee.dk/editline
+  for copyright information.
+
+  SymFPU - The Symbolic Floating Point Unit
+  See https://github.com/martin-cs/symfpu/tree/CVC4 for copyright information.
+
+This version of cvc5 is linked against the following third party
+libraries covered by the LGPLv3 license.
+See licenses/lgpl-3.0.txt for more information.
+
+  GMP - Gnu Multi Precision Arithmetic Library
+  See http://gmplib.org for copyright information.
+
+  LibPoly polynomial library
+  See https://github.com/SRI-CSL/libpoly for copyright and
+  licensing information.
+
+cvc5 is statically linked against these libraries. To recompile
+this version of cvc5 with different versions of these libraries
+follow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md
+
+See the file COPYING (distributed with the source code, and with
+all binaries) for the full cvc5 copyright, licensing, and (lack of)
+warranty information.
+
+WORK/tools/gnatprove/libexec/spark/bin/z3: Z3 version 4.13.0 - 64 bit
+
+51a935161d447b5a57f3d7ecc5e8b4dfb41033aa503c8349fcbc140a581a7021  boundary/admission.ads
+b8936389da887d4c668c0defd3dd0bec67e2123dd2578a81d3f8c76f67e046f0  boundary/admission.adb
+dc1bdc90779cca4ea3adb0f4a9aa9de55c684f8810ef7a7afc8e39c2f05e4b74  boundary/boundary.gpr
+4f1417aa38d82a2f13b2e2c248baf192a658ff5ce5f3f41d777d3f8310d1db32  boundary/prove.sh
+68e137371a8be776ceb704aaf6cc19cb569d875a7c076445db4e5a0b8913bba9  checked/prepare.sh
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+admission.adb:3:07: info: initialization of "Prefix" proved
+admission.adb:8:32: info: index check proved
+admission.adb:8:53: info: overflow check proved
+admission.adb:8:53: info: index check proved
+admission.adb:8:76: info: overflow check proved
+admission.adb:8:76: info: index check proved
+admission.adb:9:21: info: overflow check proved
+admission.adb:9:43: info: overflow check proved
+admission.adb:9:43: info: index check proved
+admission.adb:12:57: info: overflow check proved
+admission.adb:12:57: info: index check proved
+admission.adb:13:30: info: overflow check proved
+admission.adb:13:52: info: overflow check proved
+admission.adb:13:52: info: index check proved
+admission.adb:20:21: info: overflow check proved
+admission.adb:21:33: info: loop invariant initialization proved
+admission.adb:21:33: info: loop invariant preservation proved
+admission.adb:21:42: info: overflow check proved
+admission.adb:31:28: info: range check proved
+admission.adb:33:33: info: loop invariant preservation proved
+admission.adb:33:33: info: loop invariant initialization proved
+admission.adb:44:33: info: loop invariant initialization proved
+admission.adb:44:33: info: loop invariant preservation proved
+admission.adb:44:74: info: index check proved
+admission.adb:50:33: info: loop invariant preservation proved
+admission.adb:50:33: info: loop invariant initialization proved
+admission.adb:50:82: info: range check proved
+admission.adb:67:33: info: loop invariant initialization proved
+admission.adb:67:33: info: loop invariant preservation proved
+admission.adb:67:73: info: index check proved
+admission.adb:76:33: info: loop invariant initialization proved
+admission.adb:76:33: info: loop invariant preservation proved
+admission.adb:76:63: info: index check proved
+admission.adb:88:13: info: loop invariant initialization proved
+admission.adb:88:13: info: loop invariant preservation proved
+admission.ads:38:13: info: implicit aspect Always_Terminates on "Fold" has been proved, subprogram will terminate
+admission.ads:39:64: info: range check proved
+admission.ads:41:13: info: implicit aspect Always_Terminates on "Reserved" has been proved, subprogram will terminate
+admission.ads:42:31: info: data dependencies proved
+admission.ads:44:13: info: implicit aspect Always_Terminates on "Allowed" has been proved, subprogram will terminate
+admission.ads:45:15: info: index check proved
+admission.ads:46:28: info: index check proved
+admission.ads:47:64: info: index check proved
+admission.ads:48:28: info: index check proved
+admission.ads:49:49: info: overflow check proved
+admission.ads:49:49: info: index check proved
+admission.ads:50:44: info: index check proved
+admission.ads:50:64: info: precondition proved
+admission.ads:53:13: info: implicit aspect Always_Terminates on "Portable" has been proved, subprogram will terminate
+admission.ads:55:38: info: precondition proved
+admission.ads:57:13: info: implicit aspect Always_Terminates on "Same" has been proved, subprogram will terminate
+admission.ads:59:58: info: index check proved
+admission.ads:59:82: info: index check proved
+admission.ads:61:13: info: implicit aspect Always_Terminates on "Unique" has been proved, subprogram will terminate
+admission.ads:63:54: info: index check proved
+admission.ads:63:70: info: index check proved
+admission.ads:65:13: info: implicit aspect Always_Terminates on "Total" has been proved, subprogram will terminate
+admission.ads:66:11: info: data dependencies proved
+admission.ads:66:35: info: postcondition proved
+admission.ads:68:13: info: implicit aspect Always_Terminates on "Occurrences" has been proved, subprogram will terminate
+admission.ads:69:11: info: data dependencies proved
+admission.ads:69:35: info: postcondition proved
+admission.ads:71:13: info: implicit aspect Always_Terminates on "Linked" has been proved, subprogram will terminate
+admission.ads:74:21: info: index check proved
+admission.ads:77:13: info: implicit aspect Always_Terminates on "Profiles_Closed" has been proved, subprogram will terminate
+admission.ads:80:65: info: index check proved
+admission.ads:82:13: info: implicit aspect Always_Terminates on "Step" has been proved, subprogram will terminate
+admission.ads:83:34: info: index check proved
+admission.ads:86:13: info: implicit aspect Always_Terminates on "Rooted" has been proved, subprogram will terminate
+admission.ads:89:13: info: implicit aspect Always_Terminates on "Check_Graph" has been proved, subprogram will terminate
+admission.ads:90:11: info: data dependencies proved
+admission.ads:91:19: info: postcondition proved
+admission.ads:96:13: info: implicit aspect Always_Terminates on "Admit" has been proved, subprogram will terminate
+admission.ads:98:11: info: data dependencies proved
+admission.ads:99:19: info: postcondition proved
+admission.ads:102:66: info: index check proved
+admission.ads:104:52: info: index check proved
+Summary logged in WORK/source/boundary/obj/gnatprove/gnatprove.out
+Summary of SPARK analysis
+=========================
+
+------------------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                               Provers   Justified   Unproved
+------------------------------------------------------------------------------------------------------------
+Data Dependencies                 5           5                                     .           .          .
+Flow Dependencies                 .           .                                     .           .          .
+Initialization                    1           1                                     .           .          .
+Non-Aliasing                      .           .                                     .           .          .
+Run-time Checks                  37           .    37 (CVC5 70%, Z3 19%, altergo 10%)           .          .
+Assertions                       14           .    14 (CVC5 17%, Z3 67%, altergo 17%)           .          .
+Functional Contracts              6           .                  6 (CVC5 67%, Z3 33%)           .          .
+LSP Verification                  .           .                                     .           .          .
+Termination                      14          14                                     .           .          .
+Concurrency                       .           .                                     .           .          .
+------------------------------------------------------------------------------------------------------------
+Total                            77    20 (26%)                              57 (74%)           .          .
+
+
+max steps used for successful proof: 1346
+
+Analyzed 1 unit
+in unit admission, 15 subprograms and packages out of 15 analyzed
+  Admission at admission.ads:2 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Admission.Admit at admission.ads:96 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (11 checks)
+  Admission.Allowed at admission.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (8 checks)
+  Admission.Check_Graph at admission.ads:89 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (7 checks)
+  Admission.Fold at admission.ads:38 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Linked at admission.ads:71 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Occurrences at admission.ads:68 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (4 checks)
+  Admission.Portable at admission.ads:53 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Profiles_Closed at admission.ads:77 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Reserved at admission.ads:41 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (13 checks)
+  Admission.Rooted at admission.ads:86 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Admission.Same at admission.ads:57 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+  Admission.Step at admission.ads:82 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Admission.Total at admission.ads:65 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+  Admission.Unique at admission.ads:61 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+PQCR205-END
+in unit admission, 15 subprograms and packages out of 15 analyzed

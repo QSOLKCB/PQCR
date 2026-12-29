@@ -48,7 +48,9 @@ GNATprove discharged **77 checks**. Flow covered five data dependencies, one ini
 
 The proof assumes accurate member roles, links, sizes and bytes. It excludes their extraction, I/O, symlink races, ZIP and JSON decoding, the batch adapter, hashing, authentication, provider behaviour and equivalence of the compiled binary. Synthetic edits change facts in memory. A model pass on an edited input gives no authority to restore that package.
 
-**UNRESOLVED · independent repetition.** The local full proof initially stopped because the sandbox denied the Why3 Unix socket. Local flow analysis passed separately. A [second hosted run](https://github.com/QSOLKCB/PQCR/actions/runs/52584818557/job/162710836938) on the differential revision reproduced both files byte for byte and discharged all 77 checks with networking disabled. No second human operator has returned a proof record or a blocker.
+**Earlier attempts.** The local full proof initially stopped because the sandbox denied the Why3 Unix socket. Local flow analysis passed separately. A [second hosted run](https://github.com/QSOLKCB/PQCR/actions/runs/52584818557/job/162710836938) on the differential revision reproduced both files byte for byte and discharged all 77 checks with networking disabled.
+
+**REPRODUCED · independent workstation.** On 30 December 2026 in Adelaide, EmergentMonk [repeated the proof](V2_WORKSTATION.md) on Ubuntu 26.04.1 LTS x86-64. The [report](../evidence/PQCR-205-206/R1/gnatprove.out) records 20 flow and 57 prover checks with zero justified or unproved. The case log and summary matched byte for byte. The solver shares changed while the obligation messages agreed.
 
 ## Operator replay
 

@@ -1,0 +1,22 @@
+operator=EmergentMonk
+revision=90bf418ed367f4c9f5ddaa246a2c83ef5e6994d8
+tree=555f6132ddc1c5bad05409058a35d734afbcadd4
+isolation=--manual
+started=2026-12-29T19:18:22Z
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+7.0.0-48-generic x86_64
+model name	: AMD Ryzen 9 5950X 16-Core Processor
+uv 0.13.9 (x86_64-unknown-linux-gnu)
+Python 3.12.13
+68e137371a8be776ceb704aaf6cc19cb569d875a7c076445db4e5a0b8913bba9  checked/prepare.sh
+51a935161d447b5a57f3d7ecc5e8b4dfb41033aa503c8349fcbc140a581a7021  boundary/admission.ads
+b8936389da887d4c668c0defd3dd0bec67e2123dd2578a81d3f8c76f67e046f0  boundary/admission.adb
+dc1bdc90779cca4ea3adb0f4a9aa9de55c684f8810ef7a7afc8e39c2f05e4b74  boundary/boundary.gpr
+92ea38a27b1b7e6a7188361467c288f6f942623f60ae0ab2b4d2e9ace148b146  boundary/decide.adb
+4f1417aa38d82a2f13b2e2c248baf192a658ff5ce5f3f41d777d3f8310d1db32  boundary/prove.sh
+35bd27e16fdf2b98e2c27d9da558265ce052b0fa927df06f94fb7791f60c2b0e  boundary/parity.py
+12532594461e68005f39e11e9c789e925b081f9e62a701decf648e1eb7b369eb  terrain/x86_64.txt
+offline_phase_1=2026-12-29T19:18:31Z --manual
+connected_preparation=2026-12-29T19:18:47Z
+offline_phase_2=2026-12-29T19:20:56Z --manual
+finished=2026-12-29T19:21:07Z
