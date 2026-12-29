@@ -131,7 +131,7 @@ Exit 0 means audit-only success or a full match for the **requested** profiles. 
 
 ## Release scorecard
 
-**v2.0.0 final qualification · 30 December 2026, Adelaide.** All ten [original criteria](archive/PQCR_V2_ROADMAP.md#release-scorecard) are satisfied for the recorded scope. The assessment covers the retained runs and controls. It leaves tagging and publication to the maintainer.
+**v2.0.0 final qualification · 30 December 2026, Adelaide.** All ten [original criteria](archive/PQCR_V2_ROADMAP.md#release-scorecard) are satisfied for the recorded scope. The assessment covers the retained runs and controls. The [published release](https://github.com/QSOLKCB/PQCR/releases/tag/v2.0.0) includes the qualification records and [offline verification instructions](../README.md#verify-the-release-offline).
 
 | Criterion | Evidence supporting acceptance |
 | --- | --- |

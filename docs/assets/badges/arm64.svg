@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="24" viewBox="0 0 118 24" role="img" aria-labelledby="title">
+  <title id="title">ARM64 live cases matched, 76 of 76</title>
+  <rect width="118" height="24" rx="4" fill="#11293e"/>
+  <path fill="#59e8cd" d="M60 0h54q4 0 4 4v16q0 4-4 4H60z"/>
+  <g font-family="monospace" font-size="13" text-anchor="middle">
+    <text x="30" y="16.5" fill="#f2f8ff">ARM64</text>
+    <text x="89" y="16.5" fill="#07121e" font-weight="bold">76/76</text>
+  </g>
+</svg>

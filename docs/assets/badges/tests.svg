@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="134" height="24" viewBox="0 0 134 24" role="img" aria-labelledby="title">
-  <title id="title">v1.0.0 regression tests passed, 110 of 110</title>
+  <title id="title">v2.0.0 regression tests passed, 209 of 209</title>
   <rect width="134" height="24" rx="4" fill="#11293e"/>
   <path fill="#8dcaff" d="M60 0h70q4 0 4 4v16q0 4-4 4H60z"/>
   <g font-family="monospace" font-size="13" text-anchor="middle">
     <text x="30" y="16.5" fill="#f2f8ff">tests</text>
-    <text x="97" y="16.5" fill="#07121e" font-weight="bold">110/110</text>
+    <text x="97" y="16.5" fill="#07121e" font-weight="bold">209/209</text>
   </g>
 </svg>
