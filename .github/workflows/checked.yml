@@ -1,0 +1,45 @@
+name: PQCR-005 checked interfaces
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checked:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Ada and SPARK tools
+        run: bash checked/prepare.sh "$RUNNER_TEMP/tools"
+      - name: Build and compare against the Glass Box offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/tools"
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env PATH="$tools/gnat/bin:$tools/gprbuild/bin:/usr/bin:/bin" \
+            LIBRARY_PATH="$tools/gnat/lib64" bash -eu -c '
+              gnat --version
+              gprbuild --version
+              python3 --version
+              gprbuild -p -P checked/checked.gpr
+              checked/obj/test_policy
+              python3 -I -B checked/parity.py
+            '
+      - name: Prove the policy and parser offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/tools"
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env PATH="$tools/gnat/bin:$tools/gprbuild/bin:$tools/gnatprove/bin:/usr/bin:/bin" \
+            LIBRARY_PATH="$tools/gnat/lib64" bash checked/prove.sh

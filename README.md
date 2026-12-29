@@ -2,9 +2,11 @@
 
 **QSOL-IMC · Adelaide, South Australia · Independent research**
 
-Can a replacement verifier read an old signed archive, and can we still repeat the original checks after switching back?
+When a signed manifest reaches the reader, which checks can we prove it performs before returning a digest?
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first studies cover signed archives and shared secrets across OpenSSL and PQClean.
+
+**[PQCR-005 — CHECKED INTERFACES](docs/CHECKED_INTERFACES.md)** models the signed archive’s file policy, decision order and 77-byte manifest grammar in Ada/SPARK. GNATprove discharged **28/28 checks** in the policy package. The executable passed 34 policy tests and matched the Python reader on **601/601 manifest cases**. The proof covers the parser and its supplied inputs. Signature verification and payload hashing remain separate.
 
 **[PQCR-004 — PROVIDER MIGRATION](docs/PROVIDER_MIGRATION.md)** recovered the expected decisions and first failures for **10/10 historical cases** with system OpenSSL 3.5.10. The two original providers matched all 20 cases before the switch and all 20 after it. On rollback the original reader reproduced the entire 15,327-byte archive report.
 
@@ -15,6 +17,41 @@ PQCR studies how to use standardised post-quantum cryptography in software that 
 **[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
+
+## Check the manifest reader
+
+With GNAT, GPRbuild and Python 3.11+ already installed on Linux, run these offline from the repository root. No Python wheels or cryptographic provider are needed.
+
+```sh
+(
+  set -eu
+  gprbuild -p -P checked/checked.gpr
+  checked/obj/test_policy
+  python3 -I -B checked/parity.py
+  checked/obj/read_manifest < studies/PQCR-001/public/manifest.txt
+)
+```
+
+Expect 34 policy matches, 601 manifest comparisons and `DIGEST_READY` followed by the 64 original hex digits. This stdin demo supplies a synthetic positive signature verdict. A readable digest alone cannot establish authenticity.
+
+### Repeat the SPARK proof
+
+For the same Linux x86-64 tools as CI, run this **once with network access**. You need Bash, curl, tar, sha256sum, a native Linux build environment and a new destination directory. Keep the directory for offline use.
+
+```sh
+bash checked/prepare.sh "$HOME/pqcr-005-tools"
+```
+
+Then run offline. The proof needs local Unix sockets. Use the same environment variables for the runtime commands above to repeat them with the pinned compiler.
+
+```sh
+tools="$HOME/pqcr-005-tools"
+export PATH="$tools/gnat/bin:$tools/gprbuild/bin:$tools/gnatprove/bin:$PATH"
+export LIBRARY_PATH="$tools/gnat/lib64"
+bash checked/prove.sh
+```
+
+[Inspect the proof report](evidence/PQCR-005/gnatprove.txt) · [Review the assumptions and open questions](docs/CHECKED_INTERFACES.md#proof-record)
 
 ## Measure verification cost
 
@@ -115,7 +152,7 @@ uv run --offline --no-project python -I -B witness/verify.py ledger tests/fixtur
 
 The first command should reproduce the [archive comparison](evidence/PQCR-001B/archive.json), including 12 signature checks. The second uses only the standard library to rebuild a separate [6,702-byte synthetic receipt](tests/fixtures/ledger/golden.json). Both commands exit 1 on disagreement. [Compare the exact bytes or run from a clean directory](docs/INDEPENDENT_WITNESS.md#replay-without-the-producer).
 
-**Next up** is PQCR-005, a study of checked interfaces for the manifest reader.
+**Next up** is PQCR-006, an independent operator’s replay of a versioned evidence bundle.
 
 ## Replay a synthetic receipt
 
@@ -187,7 +224,7 @@ A matching checksum alone cannot establish who supplied the file. An archive tha
 | [FIPS 203 · ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) | Shared secret establishment | Check agreement between providers without recording secrets. |
 | [FIPS 205 · SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final) | Stateless hash-based signatures | Measure signature size and verification cost on the same archive. |
 
-Later work covers formal checks on the software that handles evidence and replay by another operator. The provider integrations use established cryptographic libraries. A successful experiment supports a claim about the tested versions and inputs only.
+The provider integrations use established cryptographic libraries. A successful experiment supports a claim about the tested versions and inputs only.
 
 ## Australian context
 

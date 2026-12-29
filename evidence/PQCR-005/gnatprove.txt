@@ -1,0 +1,63 @@
+Policy checks matched 34
+Manifest comparisons 601 {'DIGEST_READY': 21, 'FILENAME_POLICY': 2, 'MANIFEST_FORMAT': 578}
+archive_policy.adb:5:44: info: index check proved
+archive_policy.adb:8:23: info: index check proved
+archive_policy.adb:19:13: info: loop invariant initialization proved
+archive_policy.adb:19:13: info: loop invariant preservation proved
+archive_policy.adb:19:67: info: index check proved
+archive_policy.adb:48:17: info: range check proved
+archive_policy.adb:57:13: info: loop invariant initialization proved
+archive_policy.adb:57:13: info: loop invariant preservation proved
+archive_policy.adb:57:42: info: index check proved
+archive_policy.adb:59:49: info: range check proved
+archive_policy.ads:13:13: info: implicit aspect Always_Terminates on "Identify" has been proved, subprogram will terminate
+archive_policy.ads:22:11: info: data dependencies proved
+archive_policy.ads:24:13: info: postcondition proved
+archive_policy.ads:25:41: info: index check proved
+archive_policy.ads:29:46: info: range check proved
+archive_policy.ads:29:46: info: index check proved
+archive_policy.ads:33:13: info: implicit aspect Always_Terminates on "Complete" has been proved, subprogram will terminate
+archive_policy.ads:35:13: info: implicit aspect Always_Terminates on "Within_Policy" has been proved, subprogram will terminate
+archive_policy.ads:44:13: info: implicit aspect Always_Terminates on "Preflight" has been proved, subprogram will terminate
+archive_policy.ads:45:11: info: data dependencies proved
+archive_policy.ads:46:19: info: postcondition proved
+archive_policy.ads:60:13: info: implicit aspect Always_Terminates on "Grammar" has been proved, subprogram will terminate
+archive_policy.ads:61:28: info: range check proved
+archive_policy.ads:66:13: info: implicit aspect Always_Terminates on "Inspect" has been proved, subprogram will terminate
+archive_policy.ads:69:11: info: data dependencies proved
+archive_policy.ads:71:13: info: postcondition proved
+archive_policy.ads:81:40: info: discriminant check proved
+archive_policy.ads:81:50: info: range check proved
+
+Summary of SPARK analysis
+=========================
+
+-----------------------------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total       Flow                                           Provers   Justified   Unproved
+-----------------------------------------------------------------------------------------------------------------------
+Data Dependencies                 3          3                                                 .           .          .
+Flow Dependencies                 .          .                                                 .           .          .
+Initialization                    .          .                                                 .           .          .
+Non-Aliasing                      .          .                                                 .           .          .
+Run-time Checks                  12          .                 12 (CVC5 54%, Z3 37%, altergo 9%)           .          .
+Assertions                        4          .                              4 (CVC5 25%, Z3 75%)           .          .
+Functional Contracts              3          .    3 (CVC5 33%, Trivial 11%, Z3 44%, altergo 11%)           .          .
+LSP Verification                  .          .                                                 .           .          .
+Termination                       6          6                                                 .           .          .
+Concurrency                       .          .                                                 .           .          .
+-----------------------------------------------------------------------------------------------------------------------
+Total                            28    9 (32%)                                          19 (68%)           .          .
+
+
+max steps used for successful proof: 112
+
+Analyzed 1 unit
+in unit archive_policy, 8 subprograms and packages out of 8 analyzed
+  Archive_Policy at archive_policy.ads:2 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Archive_Policy.Add at archive_policy.ads:21 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (6 checks)
+  Archive_Policy.Complete at archive_policy.ads:33 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Archive_Policy.Grammar at archive_policy.ads:60 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Archive_Policy.Identify at archive_policy.ads:13 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Archive_Policy.Inspect at archive_policy.ads:66 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (8 checks)
+  Archive_Policy.Preflight at archive_policy.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (4 checks)
+  Archive_Policy.Within_Policy at archive_policy.ads:35 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
