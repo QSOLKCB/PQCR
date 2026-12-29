@@ -35,6 +35,8 @@ Use one row per planned observation. Replace the placeholder row. Attach raw mea
 
 ## Interpretation
 
+Apply the [evidence labels](METHOD.md#evidence-labels) to each claim and cite its basis.
+
 - What the recorded evidence supports
 - Unresolved differences, limitations and alternative explanations
 - Replay operator, environment changes, result and link to the replay record

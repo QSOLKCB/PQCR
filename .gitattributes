@@ -1,0 +1,3 @@
+docs/archive/PQCR_ADVANCED_PLAN.md -text
+docs/donors.json text eol=lf
+studies/PQCR-001/public/* -text

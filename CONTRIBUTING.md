@@ -23,7 +23,7 @@ git diff --cached --check
 
 Preview changed Markdown. Follow each relative link, including heading fragments, and check external references against the original publication. If the [sample](docs/PQCR-001.md#recreate-the-sample) changes, run it in a fresh directory and compare the manifest bytes and digest with the documented values.
 
-This documentation baseline has no build or automated test suite. State which checks you ran locally and which remain unverified.
+Run the [foundation checks](README.md#run-the-foundation-checks). Use a local checkout of a donor only when checking its [selected source files](docs/EXCAVATION.md#verify-a-local-donor). Keep the preserved plan byte-identical and record amendments in the active documentation. State which checks you ran locally and which remain unverified.
 
 ## Submit for review
 

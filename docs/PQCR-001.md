@@ -51,6 +51,8 @@ The final check should print `sample.txt: OK`. Compare the generated line with t
 
 Record all five cases for A → A, A → B, B → A and B → B. This gives **20 planned observations**. A → B means A signs and B verifies. A provider error, missing capability or unexecuted case cannot count as an expected rejection.
 
+[Print the planned matrix](../README.md#run-the-foundation-checks) to inspect the stable case IDs. The totals are four expected acceptances and sixteen expected rejections. Each future observation must preserve execution status separately from the archive decision and first failed check. Additional robustness cases belong in a separate suite.
+
 ## What to publish
 
 Include the public fixtures, SHA-256 fingerprints of the pinned public keys and their source, provider identities, exact commands, the [experiment record](EXPERIMENT.md) and a row per observation. Keep private signing material out of the bundle. Replaying a saved signature tests agreement on the decision. Fresh signatures may differ in bytes.

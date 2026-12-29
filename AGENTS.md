@@ -24,4 +24,4 @@ Prefer small, inspectable changes. For Python, prefer the standard library and `
 
 For documentation, follow the [local checks](CONTRIBUTING.md#local-checks), inspect rendered Markdown and verify relative links and heading fragments. Keep mission IDs and status consistent across documents.
 
-For future executable changes, run the affected tests and the smallest relevant offline replay. Report the commands, outcomes, skipped cases and remaining uncertainties. Never invent a build command, test count or CI result.
+For executable changes, run the [foundation checks](README.md#run-the-foundation-checks) and the smallest relevant offline replay. Keep the [archived proposal](docs/archive/PQCR_ADVANCED_PLAN.md) unchanged. Report the commands, outcomes, skipped cases and remaining uncertainties. Never invent a build command, test count or CI result.
