@@ -4,24 +4,26 @@
 
 ## v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
 
-**Qualification complete · 30 December 2026.** The [final review](docs/DURABLE_RECORD.md#release-scorecard) accepts the [x86-64 workstation return](docs/V2_WORKSTATION.md) and the [independently operated ARM64 replay](docs/INDEPENDENT_ARM64.md#reviewed-return). Tagging and publication remain maintainer decisions. v1.0.0 remains the published release.
+**[Released 30 December 2026](https://github.com/QSOLKCB/PQCR/releases/tag/v2.0.0)** (Adelaide) at [`d82742926a4534273084f61d7c86482a363daba7`](https://github.com/QSOLKCB/PQCR/commit/d82742926a4534273084f61d7c86482a363daba7). All **ten criteria** in the [release scorecard](docs/DURABLE_RECORD.md#release-scorecard) were satisfied for the tested builds. The [x86-64 workstation review](docs/V2_WORKSTATION.md) and [independent ARM64 replay](docs/INDEPENDENT_ARM64.md#reviewed-return) document the two operator returns.
 
-The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. This roadmap governs implementation. [PQCR-100](https://qsol-imc.com/research/accessions/pqcr-100/) remains the institutional accession for v1.0.0. The proposed missions 100–106 become 200–206 in order. Two additional missions cover preservation before import and endurance before live comparisons.
+[Download and verify v2.0.0](README.md#verify-the-release-offline) · [Cite v2.0.0](README.md#cite-v200) · [Changes since v1.0.0](https://github.com/QSOLKCB/PQCR/compare/v1.0.0...v2.0.0) · [Open research questions](#open-research-questions)
+
+The [original proposal](docs/archive/PQCR_V2_ROADMAP.md) is preserved verbatim. The release uses IDs 200–206 for the proposed missions 100–106, leaving [PQCR-100](https://qsol-imc.com/research/accessions/pqcr-100/) as the institutional accession for v1.0.0. Two additional missions cover historical preservation and endurance.
 
 ### Mission sequence and minimum evidence
 
-| Mission | Status | What must be demonstrated |
+| Mission | Status | Release evidence and limits |
 | --- | --- | --- |
-| [PQCR-200A · THE TIME CAPSULE](docs/TIME_CAPSULE.md) | Implemented | Recover all 129 tagged files independently of current code. Run 110 frozen tests and audit R1a, R1b, R2 and R3 with the original reader. Preserve the correction and compare all 15,327 report bytes. [Local result](evidence/PQCR-200A/result.json) |
-| [PQCR-200 · THE PROFILE REGISTRY](docs/PROFILE_REGISTRY.md) | Implemented | The [v1 import](profiles/archive-v1.json) preserves 20 cases. The [new profile](profiles/archive-v2.json) matched [32/32 controls](evidence/PQCR-200/admission.json) across four directions. [Tests](tests/test_profiles.py) reject 27 rehashed alterations and additional malformed inputs. The [partial run](evidence/PQCR-200/partial.json) retains 16 unsupported rows. |
-| [PQCR-201 · THE CRYPTOGRAPHIC BILL OF MATERIALS](docs/CBOM.md) | Implemented | [Six verified bindings](docs/CBOM.md#local-observations) cover three retained probes and three fresh runs, including partial results. Each new profile probe emits a CBOM and receipt. The [shared OpenSSL control](evidence/PQCR-201/shared-openssl.json) covers identical bytes and different builds of one family. Installed wheel origins and indirect dependencies remain unresolved. |
-| [PQCR-202 · THE PORTABLE EVIDENCE PACKAGE](docs/PORTABLE_EVIDENCE.md) | Implemented | [66 public members](evidence/PQCR-202/result.json), two clean transfers and a byte-identical rebuild. The [tests](tests/test_package.py) cover inventory drift, broken evidence links and correction cycles. A changed [detached signature](docs/PORTABLE_EVIDENCE.md#optional-detached-verification) fails separately from package integrity. Independent second-terrain transfer remains open. |
-| [PQCR-202A · THE LONG HAUL](docs/LONG_HAUL.md) | Implemented | [3,200/3,200 synthetic cycles qualified](evidence/PQCR-202A/summary.json). The [3,300 records](evidence/PQCR-202A/cycles.jsonl) include 50 cooperative stops, 50 forced worker exits and all 100 retries. All 100 distinct historical mutations were rejected. |
-| [PQCR-203 · THE AGILITY MATRIX](docs/AGILITY_MATRIX.md) | Implemented | [228/228 functional rows](evidence/PQCR-203/matrix.json) across baseline, update and rollback. Two archive profiles, fresh ML-KEM-768 cases in both directions, CBOM differences and 180 gated raw timings. A [missing rollback](evidence/PQCR-203-unavailable/matrix.json) retained all 76 unresolved cases. |
-| [PQCR-204 · THE SECOND TERRAIN](docs/SECOND_TERRAIN.md) | Independently reproduced · ARM64 | [Predeclared Ubuntu ARM64](terrain/PLAN.md) verified the package and reproduced both decision tables. [Hosted replay](evidence/PQCR-204/arm64.json) matched 76/76 live cases with different module digests. The [blocked control](evidence/PQCR-204/blocked.json) preserved 76 unresolved cases. |
-| [PQCR-204-R2 · THE INDEPENDENT ARM64 REPLAY](docs/INDEPENDENT_ARM64.md) | Independent return accepted | EmergentMonk [dispatched attempt 1](https://github.com/QSOLKCB/PQCR/actions/runs/52599410256/attempts/1). Both returns verified 20 + 32 protocol cases. The control kept 76 unresolved and the prepared return matched 76/76. [Offline review](docs/INDEPENDENT_ARM64.md#audit-the-retained-return) reproduced all 2,634 workstation report bytes. |
-| [PQCR-205 · THE CHECKED BOUNDARY II](docs/CHECKED_BOUNDARY_II.md) | Independently reproduced · x86-64 | [Workstation GNATprove](evidence/PQCR-205-206/R1/gnatprove.out) discharged 77/77 checks. All [1,500 decisions](evidence/PQCR-205-206/R1/parity/summary.json) including 1,031 rejections reproduced byte for byte across the corpus covering all six payload classes. |
-| [PQCR-206 · THE DURABLE RECORD](docs/DURABLE_RECORD.md) | Independent return verified · x86-64 | EmergentMonk’s [audit](evidence/PQCR-205-206/R1/audit.json) and [76 unresolved cases](evidence/PQCR-205-206/R1/blocked.json) remain linked to the [76/76 correction](evidence/PQCR-205-206/R1/corrected.json). [Repeat the review](docs/V2_WORKSTATION.md#audit-offline). |
+| [PQCR-200A · THE TIME CAPSULE](docs/TIME_CAPSULE.md) | Released | The [capsule](evidence/PQCR-200A/result.json) restored 129 files and passed 110/110 frozen tests. The original reader preserved unsupported R1a and its correction. R1b, R2 and R3 matched all 15,327 report bytes. |
+| [PQCR-200 · THE PROFILE REGISTRY](docs/PROFILE_REGISTRY.md) | Released | The [v1 import](profiles/archive-v1.json) preserves 20 cases. The [new profile](profiles/archive-v2.json) matched [32/32 controls](evidence/PQCR-200/admission.json) across four directions. [Tests](tests/test_profiles.py) reject 27 rehashed alterations and additional malformed inputs. The [partial run](evidence/PQCR-200/partial.json) retains 16 unsupported rows. |
+| [PQCR-201 · THE CRYPTOGRAPHIC BILL OF MATERIALS](docs/CBOM.md) | Released | [Six verified bindings](docs/CBOM.md#local-observations) cover three retained probes and three fresh runs, including partial results. Each new profile probe emits a CBOM and receipt. The [shared OpenSSL control](evidence/PQCR-201/shared-openssl.json) covers identical bytes and different builds of one family. Installed wheel origins and indirect dependencies remain unresolved. |
+| [PQCR-202 · THE PORTABLE EVIDENCE PACKAGE](docs/PORTABLE_EVIDENCE.md) | Released | [66 public members](evidence/PQCR-202/result.json), two clean transfers and a byte-identical rebuild. The [tests](tests/test_package.py) cover inventory drift, broken evidence links and correction cycles. A changed [detached signature](docs/PORTABLE_EVIDENCE.md#optional-detached-verification) fails separately from package integrity. The [independent ARM64 transfer](docs/INDEPENDENT_ARM64.md#reviewed-return) verified the same package. |
+| [PQCR-202A · THE LONG HAUL](docs/LONG_HAUL.md) | Released | [3,200/3,200 synthetic cycles qualified](evidence/PQCR-202A/summary.json). The [3,300 records](evidence/PQCR-202A/cycles.jsonl) include 50 cooperative stops, 50 forced worker exits and all 100 retries. All 100 distinct historical mutations were rejected. |
+| [PQCR-203 · THE AGILITY MATRIX](docs/AGILITY_MATRIX.md) | Released | [228/228 functional rows](evidence/PQCR-203/matrix.json) across baseline, update and rollback. Two archive profiles, fresh ML-KEM-768 cases in both directions, CBOM differences and 180 gated raw timings. A [missing rollback](evidence/PQCR-203-unavailable/matrix.json) retained all 76 unresolved cases. |
+| [PQCR-204 · THE SECOND TERRAIN](docs/SECOND_TERRAIN.md) | Released | [Predeclared Ubuntu ARM64](terrain/PLAN.md) verified the package and reproduced both decision tables. [Hosted replay](evidence/PQCR-204/arm64.json) matched 76/76 live cases with different module digests. The [blocked control](evidence/PQCR-204/blocked.json) preserved 76 unresolved cases. |
+| [PQCR-204-R2 · THE INDEPENDENT ARM64 REPLAY](docs/INDEPENDENT_ARM64.md) | Recorded · independent return accepted | EmergentMonk [dispatched attempt 1](https://github.com/QSOLKCB/PQCR/actions/runs/52599410256/attempts/1). Both returns verified 20 + 32 protocol cases. The control kept 76 unresolved and the prepared return matched 76/76. [Offline review](docs/INDEPENDENT_ARM64.md#audit-the-retained-return) reproduced all 2,634 workstation report bytes. |
+| [PQCR-205 · THE CHECKED BOUNDARY II](docs/CHECKED_BOUNDARY_II.md) | Released | [GNATprove on the independent workstation](evidence/PQCR-205-206/R1/gnatprove.out) discharged 77/77 checks. All [1,500 decisions](evidence/PQCR-205-206/R1/parity/summary.json) including 1,031 rejections reproduced byte for byte across the corpus covering all six payload classes. |
+| [PQCR-206 · THE DURABLE RECORD](docs/DURABLE_RECORD.md) | Released | EmergentMonk returned a [separate audit](evidence/PQCR-205-206/R1/audit.json) on x86-64. The [76/76 correction](evidence/PQCR-205-206/R1/corrected.json) links to the [blocked run](evidence/PQCR-205-206/R1/blocked.json) with 76 unresolved cases. [Repeat the review](docs/V2_WORKSTATION.md#audit-offline). |
 
 ### Identity and compatibility rules
 
@@ -41,7 +43,7 @@ PQCR-202A completed **1,000 constructions, 1,000 transfer and restore cycles, 1,
 | Portable evidence demonstrated | **Satisfied.** The [separate operator](docs/INDEPENDENT_ARM64.md#reviewed-return) verified closure, identities, six runs and four history records offline on the declared ARM64 target. |
 | Live portability demonstrated | **Satisfied for the tested builds.** The [live return](evidence/PQCR-204-R2/hosted/return.json) matched all 20 archive-v1, 32 archive-v2 and 24 ML-KEM-768 cases. Native module hashes differed across architectures. |
 
-For publication, retain the [original criteria](docs/archive/PQCR_V2_ROADMAP.md#release-scorecard), evidence pins, unsuccessful attempts, unresolved capabilities, proof limits and the distinction between automated and separately operated runs. The v1 DOI and accession continue to identify v1 alone.
+The [published release](https://github.com/QSOLKCB/PQCR/releases/tag/v2.0.0) preserves the [original criteria](docs/archive/PQCR_V2_ROADMAP.md#release-scorecard), evidence pins, unsuccessful attempts, unresolved capabilities, proof limits and the distinction between automated and separately operated runs. The v1 DOI and accession continue to identify v1 alone.
 
 ## v1.0.0 — THE REPRODUCIBLE ARCHIVE
 
@@ -99,14 +101,14 @@ Further operators can follow the [transfer instructions](replay/OPERATOR.md) and
 
 ## Open research questions
 
-These questions from v1.0.0 motivate the v2 missions above. Each needs its own evidence before a result can be claimed.
+The v2.0.0 results narrow the questions raised by v1.0.0. The remaining work below has no assigned release.
 
-| Question | Evidence to collect |
+| Open question | Evidence still needed |
 | --- | --- |
-| Can a different operating system or CPU architecture reproduce the archive? | Record the toolchain and native binaries, then compare decisions, first failures and report bytes. Preserve any unsupported cases. |
-| Can a second operator repeat the [SPARK proof](docs/CHECKED_INTERFACES.md#proof-record)? | Compare the source, assumptions, tool versions and discharged or outstanding obligations. |
-| How do provider updates affect [migration](docs/PROVIDER_MIGRATION.md) and [verification cost](docs/VERIFICATION_COST.md)? | Replay the historical corpus before and after the switch, check rollback and retain raw timings on matched workloads. |
-| Can a long-term evidence package preserve the original record identities? | Check the public inventory and correction history after transfer and recovery. Document how the trusted digests were obtained. |
+| Do the [Linux results](docs/SECOND_TERRAIN.md) extend to another operating system? | Record native builds, compare both archive tables and live outcomes, and retain unsupported cases. |
+| Can a separate operator repeat the original [PQCR-005 manifest proof](docs/CHECKED_INTERFACES.md#proof-record)? | Compare the 28 manifest checks separately from the [77 admission checks](docs/CHECKED_BOUNDARY_II.md#proof-record) reproduced in v2. |
+| Do the [update and rollback results](docs/AGILITY_MATRIX.md) hold across more provider versions and hosts? | Repeat the same workloads, record build identities and compare timing samples only after functional agreement. |
+| Can a later reader recover the evidence after storage failure? | Verify independently retained pins, package bytes and correction history. [PQCR-202A](docs/LONG_HAUL.md) tested worker interruption. Physical power loss remains untested. |
 
 ## How study status changes
 

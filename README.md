@@ -1,23 +1,44 @@
 # ![PQCR — Post-Quantum Cryptography Research](docs/assets/pqcr.svg)
 
-[![Release v1.0.0](docs/assets/badges/release.svg)](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0)
-[![Figshare DOI 10.6084/m9.figshare.35508883.v1](docs/assets/badges/doi.svg)](https://doi.org/10.6084/m9.figshare.35508883.v1)
-[![6 of 6 v1.0.0 research missions implemented](docs/assets/badges/missions.svg)](ROADMAP.md)
-[![v1.0.0 regression tests passed, 110 of 110](docs/assets/badges/tests.svg)](#run-the-foundation-checks)
-[![SPARK policy checks discharged, 28 of 28](docs/assets/badges/spark.svg)](docs/CHECKED_INTERFACES.md#proof-record)
+[![Release v2.0.0](docs/assets/badges/release.svg)](https://github.com/QSOLKCB/PQCR/releases/tag/v2.0.0)
+[![v2.0.0 release criteria satisfied, 10 of 10](docs/assets/badges/missions.svg)](docs/DURABLE_RECORD.md#release-scorecard)
+[![v2.0.0 regression tests passed, 209 of 209](docs/assets/badges/tests.svg)](#run-the-foundation-checks)
+[![ARM64 live cases matched, 76 of 76](docs/assets/badges/arm64.svg)](docs/INDEPENDENT_ARM64.md#reviewed-return)
+[![SPARK admission checks discharged, 77 of 77](docs/assets/badges/spark.svg)](docs/CHECKED_BOUNDARY_II.md#proof-record)
 [![Mozilla Public License 2.0](docs/assets/badges/licence.svg)](LICENSE)
 
-## v1.0.0 — THE REPRODUCIBLE ARCHIVE
+## v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
 
-**Released 29 December 2026.** PQCR is an offline-first research project from QSOL-IMC in Adelaide, South Australia. Its first six studies cover signed archives, shared secrets, verification costs, provider migration, Ada/SPARK interface checks and independent replay.
+**Released 30 December 2026 in Adelaide.** PQCR is an offline-first research project from QSOL-IMC. Can another operator reproduce the same cryptographic decisions on a different processor?
 
-[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Cite this release](#cite-v100) · [Tagged source](https://github.com/QSOLKCB/PQCR/tree/v1.0.0) · [Roadmap](ROADMAP.md) · [Replay the archive](#replay-from-the-portable-kit) · [Research method](docs/METHOD.md)
+[EmergentMonk’s Ubuntu ARM64 replay](docs/INDEPENDENT_ARM64.md#reviewed-return) matched **76/76 live cases** against the Linux x86-64 reference. All three native module hashes changed. Without providers, the control still verified the package and reconstructed both archive tables, leaving all 76 live cases unresolved. These results apply to the tested builds and inputs.
 
-## Towards v2.0.0 — THE PORTABLE CRYPTO-AGILITY RECORD
+[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v2.0.0) · [Scorecard](docs/DURABLE_RECORD.md#release-scorecard) · [Roadmap](ROADMAP.md) · [Research method](docs/METHOD.md) · [Cite v2.0.0](#cite-v200) · [v1.0.0 archive DOI](#cite-v100)
 
-**Qualification complete · 30 December 2026.** The [final scorecard](docs/DURABLE_RECORD.md#release-scorecard) records all ten criteria and the three research decisions. EmergentMonk [repeated the proof and transfer on x86-64](docs/V2_WORKSTATION.md) and [operated the ARM64 replay](docs/INDEPENDENT_ARM64.md#reviewed-return). The published release remains v1.0.0.
+### Verify the release offline
 
-**PQCR-200A — THE TIME CAPSULE** is the first step on the [v2 roadmap](ROADMAP.md#v200--the-portable-crypto-agility-record). Can a future reader still recover v1 after the working code changes? From the development checkout, run this offline with Python 3.11+ and the standard library.
+For a first audit, download the [evidence package](https://github.com/QSOLKCB/PQCR/releases/download/v2.0.0/PQCR-202-v1.zip) and [standalone verifier](https://github.com/QSOLKCB/PQCR/releases/download/v2.0.0/PQCR-202-verify.py) into one directory. The `v1` in the ZIP name identifies the package format. From that directory on Linux, use Python 3.11+ and GNU coreutils with a trusted copy of these SHA-256 pins.
+
+```sh
+echo 'f09c280328484fa46d002a25a50ce6457da92da5ad5606fdcb5ad850af48128b  PQCR-202-verify.py' | sha256sum -c - &&
+  python3 -I -B -S PQCR-202-verify.py verify PQCR-202-v1.zip \
+    --sha256 0590064e9be5333a98866b976300ae1a4bd4db6f1a00fa39841c66a0a22bac07
+```
+
+Expect `PACKAGE_VERIFIED`, 66 payload members, six run records and four historical attempts. This audits recorded evidence without running providers. Detached signature assurance is optional and reads `NOT_PRESENT` here.
+
+| Other release files | Use |
+| --- | --- |
+| [Operator kit](https://github.com/QSOLKCB/PQCR/releases/download/v2.0.0/PQCR-v2.0.0-Operator-Kit.zip) | [Repeat the transfer](docs/DURABLE_RECORD.md#operator-handoff) and optionally prepare providers for live comparison. |
+| [Qualification records](https://github.com/QSOLKCB/PQCR/releases/download/v2.0.0/PQCR-v2.0.0-Qualification.zip) | Inspect the retained outcomes, controls and proof reports behind the scorecard. |
+| [Source archive](https://github.com/QSOLKCB/PQCR/releases/download/v2.0.0/PQCR-v2.0.0-Source.zip) | Run the studies below from the extracted root of the [tagged source](https://github.com/QSOLKCB/PQCR/tree/v2.0.0). |
+| [SHA-256 checksums](https://github.com/QSOLKCB/PQCR/releases/download/v2.0.0/PQCR-v2.0.0-SHA256SUMS.txt) | With all six files together, run `sha256sum -c PQCR-v2.0.0-SHA256SUMS.txt` to check the five payloads. |
+
+## Studies in v2.0.0
+
+### PQCR-200A — THE TIME CAPSULE
+
+Can a future reader still recover v1 after the working code changes? From the v2 source root, run this offline with Python 3.11+ and the standard library.
 
 ```sh
 uv run --offline --no-project python -I -B -S capsule/verify.py
@@ -164,7 +185,15 @@ Audit the ten returned files offline without a compiler or providers.
 uv run --offline --no-project python -I -B -S scripts/workstation.py check
 ```
 
-## PQCR-006-R3 — Independent workstation replay
+## v1.0.0 — THE REPRODUCIBLE ARCHIVE
+
+[![v1.0.0 archive DOI 10.6084/m9.figshare.35508883.v1](docs/assets/badges/doi.svg)](https://doi.org/10.6084/m9.figshare.35508883.v1)
+
+**Released 29 December 2026.** The original six studies cover signed archives, shared secrets, verification costs, provider migration, Ada/SPARK interface checks and independent replay. The Figshare DOI identifies this four-file v1.0.0 deposit only.
+
+[Release notes](https://github.com/QSOLKCB/PQCR/releases/tag/v1.0.0) · [Cite v1.0.0](#cite-v100) · [Tagged source](https://github.com/QSOLKCB/PQCR/tree/v1.0.0) · [Replay the archive](#replay-from-the-portable-kit)
+
+### PQCR-006-R3 — Independent workstation replay
 
 **A separate operator matched all 20 decisions and first failures and reproduced the 15,327-byte report exactly.** On 29 December 2026, `EmergentMonk` ran the [portable kit](evidence/PQCR-006/PQCR-006-v1.zip) on Ubuntu 26.04.1 LTS with a Ryzen 9 5950X. Both verifiers accepted each of the two original bundles. All 16 altered cases failed at the expected check.
 
@@ -178,7 +207,7 @@ The three runs shared the same public inputs and provider binaries. The [study r
 
 ## Replay from the portable kit
 
-To use the published version, start with a fresh checkout of [`v1.0.0`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a). If you already have that revision, start at the repository root.
+To replay the original signed archive, start with a fresh checkout of [`v1.0.0`](https://github.com/QSOLKCB/PQCR/commit/928b342dd92f85ae0bf5ec8bb87eba655268e72a). If you already have that revision, start at the repository root.
 
 ```sh
 git clone --branch v1.0.0 --depth 1 https://github.com/QSOLKCB/PQCR.git PQCR-v1.0.0
@@ -446,6 +475,12 @@ The provider integrations use established cryptographic libraries. A successful 
 
 The Australian Signals Directorate [recommends planning for migration](https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography) and completing the transition to post-quantum cryptography by the end of 2030. Its [Information Security Manual](https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography) describes algorithm and parameter choices for the environments it covers. PQCR is independent. These references provide context and imply no government affiliation, validation or endorsement.
 
+## Cite v2.0.0
+
+[Slade, Trent](https://orcid.org/0009-0002-4515-9237) (2026). *PQCR v2.0.0 — The Portable Crypto-Agility Record*. QSOL-IMC. [GitHub release](https://github.com/QSOLKCB/PQCR/releases/tag/v2.0.0), revision [`d82742926a4534273084f61d7c86482a363daba7`](https://github.com/QSOLKCB/PQCR/commit/d82742926a4534273084f61d7c86482a363daba7).
+
+For a specific result, include its study ID and evidence digest. The [citation file](CITATION.cff) records the original Figshare deposit below.
+
 ## Cite v1.0.0
 
 [Slade, Trent](https://orcid.org/0009-0002-4515-9237) (2026). *PQCR — Post-Quantum Cryptography Research: The Reproducible Archive* (v1.0.0). Figshare. Software. [DOI 10.6084/m9.figshare.35508883.v1](https://doi.org/10.6084/m9.figshare.35508883.v1)
@@ -464,4 +499,4 @@ When citing work in progress, include QSOL-IMC, the project title, the experimen
 
 ## Licence
 
-The tagged source includes the [Mozilla Public License 2.0](LICENSE). The depositor selected [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the Figshare item. External standards, test data and libraries retain their respective terms.
+The tagged source includes the [Mozilla Public License 2.0](LICENSE). The depositor selected [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the v1.0.0 Figshare item. External standards, test data and libraries retain their respective terms.
