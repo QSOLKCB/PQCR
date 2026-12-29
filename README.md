@@ -74,7 +74,19 @@ Expect `PACKAGE_VERIFIED` and 66 public members. Detached assurance reads `NOT_P
 
 [Transfer and restore](docs/PORTABLE_EVIDENCE.md#verify-a-transfer) · [Optional signature check](docs/PORTABLE_EVIDENCE.md#optional-detached-verification) · [Checksums](evidence/PQCR-202/SHA256SUMS)
 
-Next, PQCR-202A will test repeated construction, transfer, interruption and recovery.
+### PQCR-202A — THE LONG HAUL
+
+**3,200 of 3,200 synthetic cycles qualified.** The package kept its identity across 1,000 builds and 1,000 local transfers and restores. Diagnostics agreed in 1,000 comparisons. All 100 interrupted copies were rejected, all 100 fresh retries restored the original bytes and all 100 historical mutations failed at the expected check.
+
+Audit the [3,300 attempt records](evidence/PQCR-202A/cycles.jsonl) offline. Each interruption and its retry share one cycle number.
+
+```sh
+uv run --offline --no-project python -I -B -S scripts/long_haul.py check
+```
+
+[Repeat the full run on Linux](docs/LONG_HAUL.md#repeat-the-qualification) · [Qualification summary](evidence/PQCR-202A/summary.json) · [Tests](tests/test_long_haul.py)
+
+The run used local files and disposable workers. Power loss and independent transfer to a second platform remain open. PQCR-203 — THE AGILITY MATRIX is next.
 
 ## PQCR-006-R3 — Independent workstation replay
 

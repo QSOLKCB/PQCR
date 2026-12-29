@@ -35,3 +35,5 @@ evidence/PQCR-202/** -text
 evidence/PQCR-202/*.zip binary
 evidence/PQCR-202/*.key binary
 evidence/PQCR-202/*.sig binary
+scripts/long_haul.py text eol=lf
+evidence/PQCR-202A/** -text
