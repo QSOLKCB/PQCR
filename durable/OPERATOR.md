@@ -1,0 +1,11 @@
+# PQCR-206 · Operator card
+
+This handoff contains the original PQCR-202 ZIP, its reader, two architecture locks, the PQCR-203 update reference and the PQCR-204 workers. Use a new directory on Linux with Python 3.11+ and no concurrent writers. Keep the handoff read-only. Use a separate sibling for returns and tools.
+
+1. Receive the directory and obtain the expected SHA-256 of both the coordinator and original ZIP separately from a trusted source. Compare both before running any received code. A digest supplied only by this directory cannot establish trust.
+2. Disconnect. From the handoff root run `python3 -I -B -S durable/study.py run ../audit.json --operator YOUR_ALIAS`. Use a public alias. Check for AUDIT_ONLY, six CBOM bindings and four historical records. Keep this return even if later work fails.
+3. For live work only, prepare CPython 3.12 and the four binary wheels while connected. On Linux x86_64 or aarch64 run `uv venv --python 3.12 ../providers` and `uv pip sync --python ../providers/bin/python --only-binary :all: --require-hashes "terrain/$(uname -m).txt"`. Stop preparation on any error. Retain a blocked return by omitting the interpreter option in step 4.
+4. Disconnect. Run `python3 -I -B -S durable/study.py run ../live.json --operator YOUR_ALIAS --profile archive-v1 --profile archive-v2 --profile ML-KEM-768 --python ../providers/bin/python`. Select one or more profiles. An incomplete comparison exits 1 and remains reviewable. Invalid evidence or a publication error exits 2. Never replace a previous file.
+5. Review only the public JSON and return its SHA-256 separately. State the source revision, environment, isolation, preparation and any discrepancies. Exclude hostnames, paths, credentials, private material and raw worker output. The recipient runs `python3 -I -B -S durable/study.py verify ../live.json --sha256 "$pin"` with a trusted handoff. The same exit status should result.
+
+For one correction, choose a new output and repeat the same plan and alias with `--parent ../live.json --parent-sha256 "$pin" --reason SETUP` or reason RECHECK. Return both files and their independent pins. Verification requires the same parent and parent digest options. Other attempts can be new comparisons against the unchanged package. A human reviewer establishes operator separation outside these records.
