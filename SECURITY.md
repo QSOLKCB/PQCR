@@ -1,6 +1,6 @@
 # Security reporting
 
-PQCR currently checks a fixed public sample and research inputs offline. Keep all local outputs outside the allowlisted study tree. Use only synthetic inputs and non-sensitive public run IDs in [the ledger](docs/LEDGER.md). Keep a separate trusted copy of each identity. The ledger does not authenticate a producer. There are no supported production releases. Use synthetic inputs and disposable test keys for experiments.
+The [signed archive](docs/SIGNED_ARCHIVE.md) uses disposable research keys only. Keep the expected fingerprints under separate trusted control. Never provide real credentials or production keys. Keep all local outputs outside the allowlisted study tree. Use only synthetic inputs and non-sensitive public run IDs in [the ledger](docs/LEDGER.md). Keep a separate trusted copy of each identity. The ledger does not authenticate a producer. There are no supported production releases. Use synthetic inputs and disposable test keys for experiments.
 
 ## Reporting a concern
 

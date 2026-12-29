@@ -4,11 +4,32 @@
 
 Can a researcher verify a signed archive years after the original signing software has disappeared?
 
-PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first proposed experiment gives two implementations the same public evidence and asks whether they reach the same verdict.
+PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first study asks whether OpenSSL and PQClean can verify each other's ML-DSA-65 signatures over the same research manifest.
 
-**PQCR-000C — THE GLASS BOX** exercises the archive protocol with an in-memory simulator. All 20,000 control observations matched their expectations across 1,000 cycles. We kept the 100 fault probes and ten interrupted attempts separate. No cryptographic provider ran.
+**PQCR-001A — THE SIGNED ARCHIVE** recorded **20/20 matching archive decisions** across both local controls and both cross-provider directions. All four originals were accepted. All sixteen mutations failed at the expected stage. Twelve cases reached signature verification. Eight stopped earlier at the required-input or key-trust checks.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
+
+## Verify the signed archive
+
+[Read the study record](docs/SIGNED_ARCHIVE.md) · [Inspect the public report](evidence/PQCR-001A/archive/report.json) · [Review the key fingerprints](evidence/PQCR-001A/pins.json)
+
+From a trusted checkout on Linux x86-64, prepare the optional provider wheels once with uv and Python 3.12. This step needs package access unless the lockfile dependencies are already cached.
+
+```sh
+uv sync --locked --no-build --extra archive --python 3.12
+```
+
+After setup, replay the public bundles offline. Keep the pins separate from any untrusted archive.
+
+```sh
+.venv/bin/python -I -B scripts/pqcr.py archive replay evidence/PQCR-001A/archive \
+  --pins evidence/PQCR-001A/pins.json
+```
+
+Expect four matching NIST vector checks, 20 matching archive rows and report SHA-256 `373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153`. [Repeat with fresh disposable keys](docs/SIGNED_ARCHIVE.md#repeat-with-new-keys) to create another study. The results apply to these providers, versions and inputs. The archive contains only public evidence.
+
+The foundation, ledger and Glass Box remain standard-library tools. **Next up** is PQCR-001B, a separately implemented reader.
 
 ## Replay a synthetic receipt
 
@@ -60,11 +81,9 @@ Each control exercises the same 20 planned cases. The runner also checks 1,110 p
 
 [Inspect a trace and the qualification record](docs/GLASS_BOX.md) · [Frozen summary](tests/fixtures/glass/summary.json) · [Evidence labels](docs/METHOD.md#evidence-labels)
 
-**Next up** is PQCR-001A, the first study with real providers. PQCR-001B will add an independently implemented reader.
-
 ## Inspect the first study
 
-[Recreate the sample archive](docs/PQCR-001.md#recreate-the-sample) with a shell and SHA-256. This checks the exact bytes that a future implementation will sign. The experiment separates three questions.
+[Recreate the sample archive](docs/PQCR-001.md#recreate-the-sample) with a shell and SHA-256. This checks the exact 77 bytes signed in PQCR-001A. The experiment separates three questions.
 
 | Question | Evidence |
 | --- | --- |
@@ -76,13 +95,13 @@ A matching checksum alone cannot establish who supplied the file. An archive tha
 
 ## Research programme
 
-| Standard | Purpose | Proposed study |
+| Standard | Purpose | Study |
 | --- | --- | --- |
 | [FIPS 204 · ML-DSA](https://csrc.nist.gov/pubs/fips/204/final) | Digital signatures | Check signed manifests across two implementations. |
 | [FIPS 203 · ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) | Shared secret establishment | Check agreement between providers without recording secrets. |
 | [FIPS 205 · SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final) | Stateless hash-based signatures | Measure signature size and verification cost on the same archive. |
 
-Later work covers migration between providers, resource use on ordinary computers and formal checks on the software that handles evidence. Future studies will use established cryptographic libraries. A successful experiment supports a claim about the tested versions and inputs only.
+Later work covers migration between providers, resource use on ordinary computers and formal checks on the software that handles evidence. The provider integrations use established cryptographic libraries. A successful experiment supports a claim about the tested versions and inputs only.
 
 ## Australian context
 
