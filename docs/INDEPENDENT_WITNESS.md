@@ -30,7 +30,7 @@ Both comparisons exited 0. The synthetic receipt retained 15 matches, two mismat
 
 ## Replay without the producer
 
-Start at the repository root after [preparing the pinned wheels](../README.md#verify-the-signed-archive). The local replay used Linux x86-64, AMD EPYC 9V45, CPython 3.12.16, uv 0.13.15 and the [locked wheels](../uv.lock) from cache. The tested [implementation](https://github.com/QSOLKCB/PQCR/commit/dd759de2cdb1e3b72b5f146c47bb1e3b2f233f9f) builds on [merged 001A](https://github.com/QSOLKCB/PQCR/commit/ea339b733a2cb925090d6ff7f928b704b4c22bda). The original code, evidence, lockfile and advanced plan are unchanged.
+Start at the repository root after [preparing the pinned wheels](../README.md#prepare-the-python-providers). The local replay used Linux x86-64, AMD EPYC 9V45, CPython 3.12.16, uv 0.13.15 and the [locked wheels](../uv.lock) from cache. The tested [implementation](https://github.com/QSOLKCB/PQCR/commit/dd759de2cdb1e3b72b5f146c47bb1e3b2f233f9f) builds on [merged 001A](https://github.com/QSOLKCB/PQCR/commit/ea339b733a2cb925090d6ff7f928b704b4c22bda). The original code, evidence, lockfile and advanced plan are unchanged.
 
 The pins below come from a trusted checkout. When receiving an archive from someone else, obtain the pins separately from a trusted source. Substituting both the pins and the archive would change the trust decision. Use stable local files throughout replay.
 

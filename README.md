@@ -2,15 +2,50 @@
 
 **QSOL-IMC · Adelaide, South Australia · Independent research**
 
-Can two cryptographic libraries establish the same shared secret without leaving a copy in the research record?
+How much time does a signature check add when you also have to verify every file in an archive?
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first studies cover signed archives and shared secrets across OpenSSL and PQClean.
+
+**[PQCR-003 — THE COST OF VERIFICATION](docs/VERIFICATION_COST.md)** compared ML-DSA-65 with SLH-DSA-SHA2-192s on one Linux host. All 28 functional controls matched before timing. On the 8 MiB workload, median signature checks took 0.127 ms and 0.380 ms respectively. Including key checks, key import and payload hashing brought those medians to 4.091 ms and 4.425 ms.
 
 **[PQCR-002 — SHARED SECRETS](docs/SHARED_SECRETS.md)** recorded agreement in **both ML-KEM-768 cross-provider directions** and both local controls. All 24 cases matched their expected outcomes. Twelve compared secrets in memory and twelve checked how PQCR handles malformed inputs. The [public report](evidence/PQCR-002/report.json) contains decisions, provider requirements and fingerprints of public inputs.
 
 **[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
+
+## Measure verification cost
+
+**No Python wheels are needed for PQCR-003.** From the repository root, use Python 3.11+ to audit the [saved report](evidence/PQCR-003/report.json) against all six raw sample files. This step only checks the recorded evidence.
+
+```sh
+python3 -I -B cost/bench.py verify evidence/PQCR-003 \
+  --sha256 27e191cf4d6fc110bf4f5a83f3d083823ae3464918e29b286ba30a1c5db8998c
+```
+
+For a fresh measurement, use Linux with the system OpenSSL 3.5 default provider and both signature families available. The first command checks the public signatures and negative controls. The second repeats those checks before timing. It creates a new directory for each run.
+
+```sh
+(
+  set -eu
+  /usr/bin/python3 -I -B cost/bench.py check
+  work=$(mktemp -d)
+  printf 'Measurement directory: %s/run\n' "$work"
+  /usr/bin/python3 -I -B cost/bench.py run "$work/run"
+)
+```
+
+Each worker runs 10 warm-ups and collects 201 samples per scope. [Inspect the raw timings, median, p95, p99 and peak RSS](docs/VERIFICATION_COST.md#observed-results). Expect timings to vary by machine and run.
+
+## Prepare the Python providers
+
+PQCR-001A, the archive mode of PQCR-001B and live PQCR-002 exchanges use the same locked wheels. On a **first checkout** with an empty cache, run this once with package access on Linux x86-64.
+
+```sh
+uv sync --locked --no-build --extra archive --python 3.12
+```
+
+Use `--offline` on later syncs only when those wheels are cached. If uv reports a missing wheel such as `pqcrypto==0.3.4`, stop and repeat the connected setup above. A passing standard-library test suite checks the harness. The live provider commands below must also succeed to establish interoperability. Preserve any earlier unsupported report and use a fresh output directory.
 
 ## Run the shared secret study
 
@@ -21,7 +56,7 @@ uv run --offline --no-project python -I -B kem/study.py verify evidence/PQCR-002
   --sha256 5db7c6292a4c72ff971f4b0e495c14441bae6c4a2071fd1af3fdd99e7c06871d
 ```
 
-To repeat the exchanges, use the [same one-time wheel setup](#verify-the-signed-archive) as the signature study. Then run offline from the repository root on Linux x86-64.
+To repeat the exchanges, use the [same one-time wheel setup](#prepare-the-python-providers) as the signature study. Then run offline from the repository root on Linux x86-64.
 
 ```sh
 work=$(mktemp -d)
@@ -35,13 +70,7 @@ Expect four original `AGREED` verdicts, 24 matches and two separate fault probes
 
 [Read the study record](docs/SIGNED_ARCHIVE.md) · [Inspect the public report](evidence/PQCR-001A/archive/report.json) · [Review the key fingerprints](evidence/PQCR-001A/pins.json)
 
-From a trusted checkout on Linux x86-64, prepare the optional provider wheels once with uv and Python 3.12. This step needs package access unless the lockfile dependencies are already cached.
-
-```sh
-uv sync --locked --no-build --extra archive --python 3.12
-```
-
-After setup, replay the public bundles offline. Keep the pins separate from any untrusted archive.
+After [preparing the Python providers](#prepare-the-python-providers), replay the public bundles offline. Keep the pins separate from any untrusted archive.
 
 ```sh
 .venv/bin/python -I -B scripts/pqcr.py archive replay evidence/PQCR-001A/archive \
@@ -62,7 +91,7 @@ uv run --offline --no-project python -I -B witness/verify.py ledger tests/fixtur
 
 The first command should reproduce the [archive comparison](evidence/PQCR-001B/archive.json), including 12 signature checks. The second uses only the standard library to rebuild a separate [6,702-byte synthetic receipt](tests/fixtures/ledger/golden.json). Both commands exit 1 on disagreement. [Compare the exact bytes or run from a clean directory](docs/INDEPENDENT_WITNESS.md#replay-without-the-producer).
 
-**Next up** is PQCR-003, a comparison of signature sizes and verification costs.
+**Next up** is PQCR-004, a study of provider migration with historical archives.
 
 ## Replay a synthetic receipt
 

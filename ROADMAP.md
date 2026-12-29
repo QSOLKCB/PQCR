@@ -33,11 +33,13 @@ PQCR-001B also checked a fresh run and a deliberately substituted signature. The
 
 | Mission | Status | Research question | Evidence for review |
 | --- | --- | --- | --- |
-| [PQCR-002 · SHARED SECRETS](docs/SHARED_SECRETS.md) | In review | Can two ML-KEM-768 providers agree in both directions? | [24/24 cases matched](evidence/PQCR-002/report.json). Four originals agreed. Eight changed-ciphertext or wrong-key cases disagreed. Twelve malformed inputs stopped at PQCR checks. |
-| PQCR-003 · The cost of verification | Proposed | What does a second signature family cost on the same workload? | Report ML-DSA and SLH-DSA parameter sets, encoded sizes, verification latency distributions and peak memory, with raw observations and hardware details. |
+| [PQCR-002 · SHARED SECRETS](docs/SHARED_SECRETS.md) | Merged | Can two ML-KEM-768 providers agree in both directions? | [24/24 cases matched](evidence/PQCR-002/report.json). Four originals agreed. Eight changed-ciphertext or wrong-key cases disagreed. Twelve malformed inputs stopped at PQCR checks. |
+| [PQCR-003 · THE COST OF VERIFICATION](docs/VERIFICATION_COST.md) | In review | How does archive size affect verification cost for two signature families? | [Run the benchmark](README.md#measure-verification-cost). 28 controls matched before 2,412 timed operations. The [report](evidence/PQCR-003/report.json) binds six raw files, encoded sizes, median, p95, p99, host and worker peak RSS. |
 | PQCR-004 · Provider migration | Proposed | Can a replacement verifier still read historical bundles? | Replay a fixed archive corpus before and after a provider change. Document format compatibility, explicit unsupported cases and rollback behaviour. |
 | PQCR-005 · Checked interfaces | Proposed | Which properties of a manifest reader can we prove? | Specify bounds and parsing contracts in Ada/SPARK or an equivalent tool. Record tool versions, assumptions, discharged obligations and open ones. |
 | PQCR-006 · Independent replay | Proposed | Can another operator reproduce an archived result without the original workstation? | Publish a versioned evidence bundle, SHA-256 inventory, offline instructions and a second operator's comparison with the original record. |
+
+The [PQCR-003 workflow](.github/workflows/cost.yml) checks public fixtures and audits the retained timings separately from the earlier studies. Timing runs are manual. No machine has to beat a latency or memory threshold. PQCR-004 will test historical compatibility across provider versions.
 
 ## How study status changes
 

@@ -56,7 +56,7 @@ Each signing worker generates one disposable key pair and signs once. Its only s
 
 ## Repeat with new keys
 
-After the [one-time preparation](../README.md#verify-the-signed-archive), run from the repository root. The target run directory must be new. Keep it outside the frozen study inventory.
+After the [one-time preparation](../README.md#prepare-the-python-providers), run from the repository root. The target run directory must be new. Keep it outside the frozen study inventory.
 
 ```sh
 work=$(mktemp -d)
