@@ -29,6 +29,8 @@ The receipt binds the package, protocol, operator declaration, host and SHA-256 
 
 ## Operator handoff
 
+For the hosted target, follow [PQCR-204-R2](INDEPENDENT_ARM64.md). The original [terrain workflow](../.github/workflows/terrain.yml) records automation even on manual dispatch. The commands below remain available for a direct handoff.
+
 Use a trusted checkout for the tools and pins. The original ZIP contains the archive readers. The KEM scripts and the later reference travel alongside it. The [handoff script](../terrain/handoff.sh) copies only these public inputs and the terrain tools. Start at the checkout root. Keep the printed path and use the same shell. All preparation is separate from the offline run.
 
 ```sh
