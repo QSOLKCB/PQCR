@@ -6,7 +6,7 @@ Can a researcher verify a signed archive years after the original signing softwa
 
 PQCR studies how to use standardised post-quantum cryptography in software that people can run, inspect and reproduce offline. Our first study asks whether OpenSSL and PQClean can verify each other's ML-DSA-65 signatures over the same research manifest.
 
-**PQCR-001A — THE SIGNED ARCHIVE** recorded **20/20 matching archive decisions** across both local controls and both cross-provider directions. All four originals were accepted. All sixteen mutations failed at the expected stage. Twelve cases reached signature verification. Eight stopped earlier at the required-input or key-trust checks.
+**[PQCR-001B — THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md)** rebuilt the signed archive report without the original PQCR software. The second reader matched **20/20 decisions** and **all 15,327 report bytes**. It accepted all four originals and rejected each of the sixteen mutations at the expected stage. Both readers use the same two pinned cryptographic libraries.
 
 [Roadmap](ROADMAP.md) · [First experiment](docs/PQCR-001.md) · [Research method](docs/METHOD.md) · [Contributing](CONTRIBUTING.md)
 
@@ -29,7 +29,19 @@ After setup, replay the public bundles offline. Keep the pins separate from any 
 
 Expect four matching NIST vector checks, 20 matching archive rows and report SHA-256 `373ab35bded145d9c913b038bf2003887d2350e6d27e6d74492a848a26d9b153`. [Repeat with fresh disposable keys](docs/SIGNED_ARCHIVE.md#repeat-with-new-keys) to create another study. The results apply to these providers, versions and inputs. The archive contains only public evidence.
 
-The foundation, ledger and Glass Box remain standard-library tools. **Next up** is PQCR-001B, a separately implemented reader.
+## Run the independent witness
+
+After the same one-time setup, run the [standalone reader](witness/verify.py) from the repository root. It takes its expectations from the protocol and reads the stored report only after it finishes the checks.
+
+```sh
+.venv/bin/python -I -B witness/verify.py archive evidence/PQCR-001A/archive \
+  --pins evidence/PQCR-001A/pins.json
+uv run --offline --no-project python -I -B witness/verify.py ledger tests/fixtures/ledger
+```
+
+The first command should reproduce the [archive comparison](evidence/PQCR-001B/archive.json), including 12 signature checks. The second uses only the standard library to rebuild a separate [6,702-byte synthetic receipt](tests/fixtures/ledger/golden.json). Both commands exit 1 on disagreement. [Compare the exact bytes or run from a clean directory](docs/INDEPENDENT_WITNESS.md#replay-without-the-producer).
+
+**Next up** is PQCR-002, a study of ML-KEM-768 shared-secret agreement.
 
 ## Replay a synthetic receipt
 

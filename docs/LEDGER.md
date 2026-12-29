@@ -70,4 +70,4 @@ Verification reconstructs the receipt from the embedded attempt and local contra
 
 Exit 0 means the requested ledger operation succeeded, even when a recorded observation failed. Exit 1 indicates invalid evidence or an I/O error. Exit 2 indicates incorrect arguments. Retain the requested identity separately and preserve all parent files when transferring a record.
 
-This local store cannot prevent deletion, authenticate a producer, select an authoritative correction branch or certify crash durability. The verifier shares the writer's v1 rules. A separately implemented reader is planned for 001B.
+This local store cannot prevent deletion, authenticate a producer, select an authoritative correction branch or certify crash durability. The verifier shares the writer's v1 rules. [PQCR-001B](INDEPENDENT_WITNESS.md) independently reconstructs the frozen fixture. General correction chains remain outside that comparison.

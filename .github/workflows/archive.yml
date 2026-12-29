@@ -1,4 +1,4 @@
-name: PQCR-001A signed archive
+name: PQCR-001A signed archive and PQCR-001B independent witness
 on:
   push:
     branches: [main]
@@ -45,3 +45,39 @@ jobs:
           run_offline run "$work/new"
           cp -R "$work/new/archive" "$work/clean"
           run_offline replay "$work/clean" --pins "$work/new/pins.json"
+          echo "FRESH_RUN=$work/new" >> "$GITHUB_ENV"
+      - name: Rebuild retained and fresh reports offline without the producer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python="$PWD/.venv/bin/python"
+          reader=$(mktemp -d)
+          cp witness/verify.py tests/vectors/ml-dsa-65.json "$reader/"
+          cp -R tests/fixtures/ledger evidence/PQCR-001B "$reader/"
+          for source in evidence/PQCR-001A "$FRESH_RUN"; do
+            target="$reader/$(basename "$source")"
+            mkdir "$target"
+            cp -R "$source/archive" "$source/pins.json" "$target/"
+          done
+          cd "$reader"
+          witness() {
+            sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              "$python" -I -B verify.py "$@"
+          }
+          witness ledger ledger | cmp - PQCR-001B/ledger.json
+          witness ledger ledger --emit-report | cmp - ledger/golden.json
+          for run in PQCR-001A new; do
+            args=(archive "$run/archive" --pins "$run/pins.json" --vectors ml-dsa-65.json)
+            witness "${args[@]}" | tee "$run.json"
+            witness "${args[@]}" --emit-report | cmp - "$run/archive/report.json"
+          done
+          cmp PQCR-001A.json PQCR-001B/archive.json
+
+          # Substitute a same-length signature in the disposable copy.
+          cp new/archive/B/manifest.sig new/archive/A/manifest.sig
+          if witness archive new/archive --pins new/pins.json --vectors ml-dsa-65.json --emit-report > output 2> diagnostic; then
+            exit 1
+          fi
+          test ! -s output
+          grep -F 'PQCR-001.AB.original observed SIGNATURE' diagnostic

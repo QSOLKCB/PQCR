@@ -14,8 +14,8 @@ The [preserved advanced plan](docs/archive/PQCR_ADVANCED_PLAN.md) records the pr
 | PQCR-000A · THE EXCAVATION | Merged | [Donor and attribution register](docs/EXCAVATION.md), preserved plan, architecture, Python CLI, exact public inputs, 20 unique planned IDs, negative tests and CI. |
 | [PQCR-000B · THE LEDGER](docs/LEDGER.md) | Merged | [Replay a synthetic receipt](README.md#replay-a-synthetic-receipt) against frozen Unicode bytes. Verify identity exclusion, exact ID coverage, failure stages, all five totals and correction history. [Regression tests](tests/test_ledger.py) include rehashed inconsistent claims. |
 | [PQCR-000C · THE GLASS BOX](docs/GLASS_BOX.md) | Merged | [Run 1,000 synthetic cycles](README.md#run-the-glass-box) through ordered checks, simulated provider outcomes, ledger replay and diagnostic comparisons. Retain fault and interruption probes separately. |
-| [PQCR-001A · THE SIGNED ARCHIVE](docs/SIGNED_ARCHIVE.md) | In review | [Replay the signed archive](README.md#verify-the-signed-archive). OpenSSL and PQClean matched four public vector checks and all 20 archive decisions across four directions. The [record](evidence/PQCR-001A/archive/report.json) preserves case digests, stages and outcomes. |
-| PQCR-001B · THE INDEPENDENT WITNESS | Proposed | Use a separately implemented reader to compare canonical bytes and recompute decisions. Document disagreements. Optional PROVENANCE packaging must preserve public artefact identities. |
+| [PQCR-001A · THE SIGNED ARCHIVE](docs/SIGNED_ARCHIVE.md) | Merged | [Replay the signed archive](README.md#verify-the-signed-archive). OpenSSL and PQClean matched four public vector checks and all 20 archive decisions across four directions. The [record](evidence/PQCR-001A/archive/report.json) preserves case digests, stages and outcomes. |
+| [PQCR-001B · THE INDEPENDENT WITNESS](docs/INDEPENDENT_WITNESS.md) | In review | [Run the second reader](README.md#run-the-independent-witness). It matched all 20 decisions and first failures, rebuilt the [15,327-byte archive report](evidence/PQCR-001A/archive/report.json) and reproduced the [Unicode ledger fixture](tests/fixtures/ledger/golden.json). |
 
 ### Separate engineering qualification
 
@@ -24,6 +24,8 @@ The [000C qualification record](docs/GLASS_BOX.md#local-qualification-record) re
 ### Real provider evidence
 
 PQCR-001A recorded four acceptances and sixteen rejections. Twelve cases reached a signature provider. Eight stopped at earlier checks. Each direction contains an original, a changed payload, a changed manifest, an unexpected signer and a missing signature. Record the first failing check. Keep additional parser robustness cases in a separate suite. An execution error, unsupported case or unexecuted row must remain visible.
+
+PQCR-001B also checked a fresh run and a deliberately substituted signature. The [comparison record](docs/INDEPENDENT_WITNESS.md#observations-and-disagreements) distinguishes protocol agreement from a separate operator's replay. PQCR-006 retains that question. Optional PROVENANCE packaging remains open and must preserve public artefact identities.
 
 ## Subsequent studies
 

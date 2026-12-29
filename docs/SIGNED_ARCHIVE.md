@@ -70,4 +70,4 @@ The [study runner](../src/pqcr/archive.py) performs local directions before cros
 
 Exit 0 requires vector agreement and 20 matching cases. Replay also requires a byte-identical regenerated report. Execution failures, malformed responses and unsupported providers cannot satisfy an expected rejection. A preparation failure can prevent the matrix from starting. Preserve the incomplete directory for diagnosis and choose a fresh directory for a retry. Study inputs must be stable local files during use.
 
-**Remaining questions.** Both executions share the same protocol reader. PQCR-001B will supply a separately implemented reader. This study leaves long-term verification, revocation, trusted timestamps, deployment suitability and general conformance open.
+**Remaining questions.** Both 001A executions share the same protocol reader. [PQCR-001B](INDEPENDENT_WITNESS.md) repeats the checks with a separately implemented reader. This study leaves long-term verification, revocation, trusted timestamps, deployment suitability and general conformance open.
