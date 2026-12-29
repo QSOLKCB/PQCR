@@ -24,3 +24,7 @@ docs/archive/PQCR_V2_ROADMAP.md -text
 evidence/PQCR-200A/*.zip binary
 evidence/PQCR-200A/*.json text eol=lf
 evidence/PQCR-200A/SHA256SUMS text eol=lf
+profiles/*.json -text
+evidence/PQCR-200/** -text
+evidence/PQCR-200/**/public.key binary
+evidence/PQCR-200/**/manifest.sig binary
