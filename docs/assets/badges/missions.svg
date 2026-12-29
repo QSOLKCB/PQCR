@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="24" viewBox="0 0 126 24" role="img" aria-labelledby="title">
+  <title id="title">6 of 6 research missions implemented</title>
+  <rect width="126" height="24" rx="4" fill="#11293e"/>
+  <path fill="#59e8cd" d="M84 0h38q4 0 4 4v16q0 4-4 4H84z"/>
+  <g font-family="monospace" font-size="13" text-anchor="middle">
+    <text x="42" y="16.5" fill="#f2f8ff">missions</text>
+    <text x="105" y="16.5" fill="#07121e" font-weight="bold">6/6</text>
+  </g>
+</svg>
