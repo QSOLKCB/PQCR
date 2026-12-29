@@ -28,3 +28,4 @@ profiles/*.json -text
 evidence/PQCR-200/** -text
 evidence/PQCR-200/**/public.key binary
 evidence/PQCR-200/**/manifest.sig binary
+evidence/PQCR-201/** -text

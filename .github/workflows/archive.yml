@@ -103,9 +103,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for id in archive-v1 archive-v2; do
+          work=$(mktemp -d)
+          offline() {
             sudo /usr/bin/unshare --net -- /usr/bin/setpriv \
-              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
-              "$PWD/.venv/bin/python" -I -B scripts/profiles.py probe "$id"
-            echo
+              --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs "$@"
+          }
+          failed=0
+          for id in archive-v1 archive-v2; do
+            run="$work/$id.json"
+            offline "$PWD/.venv/bin/python" -I -B scripts/profiles.py probe "$id" > "$run" || failed=1
+            pin=$(sha256sum "$run" | cut -d' ' -f1)
+            echo "$id $pin"
+            offline /usr/bin/python3 -I -B -S scripts/cbom.py verify "$run" --sha256 "$pin" || failed=1
           done
+          exit "$failed"
