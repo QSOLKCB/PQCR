@@ -2,9 +2,9 @@
 
 [Roadmap](../ROADMAP.md) · [Method](METHOD.md) · [Blank record](EXPERIMENT.md)
 
-**Proposed study.** Can two implementations verify each other's signatures on the same research manifest, with no network access during verification?
+**Study protocol.** Can two implementations verify each other's signatures on the same research manifest, with no network access during verification?
 
-The sample below is reproducible today. All signature outcomes are expectations for a future experiment. The study covers offline verification at the time of replay. Long-term key custody, revocation and trusted timestamps remain separate questions.
+[PQCR-001A](SIGNED_ARCHIVE.md) records the first execution. The expectations below remain the comparison basis. The study covers offline verification at the time of replay. Long-term key custody, revocation and trusted timestamps remain separate questions.
 
 ## Recreate the sample
 
@@ -31,7 +31,7 @@ Expected contents of `manifest.txt` follow. The line has two ASCII spaces before
 
 The final check should print `sample.txt: OK`. Compare the generated line with the published line too. Regenerating both files from the same mistaken input could otherwise produce a passing check. Use this shell demonstration only with the locally generated sample.
 
-## Proposed protocol
+## Protocol
 
 1. Choose two maintained implementations, A and B. Record versions, build options and underlying providers. If they share a backend, describe the result as wrapper interoperability.
 2. Use pure ML-DSA-65 under [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), an empty context and the exact bytes of `manifest.txt`. Exchange the raw public key (1,952 bytes) and detached signature (3,309 bytes) as specified in Table 2. Document any conversion required by the libraries.
@@ -51,7 +51,7 @@ The final check should print `sample.txt: OK`. Compare the generated line with t
 
 Record all five cases for A → A, A → B, B → A and B → B. This gives **20 planned observations**. A → B means A signs and B verifies. A provider error, missing capability or unexecuted case cannot count as an expected rejection.
 
-[Print the planned matrix](../README.md#run-the-foundation-checks) to inspect the stable case IDs. The totals are four expected acceptances and sixteen expected rejections. Each future observation must preserve execution status separately from the archive decision and first failed check. Additional robustness cases belong in a separate suite.
+[Print the planned matrix](../README.md#run-the-foundation-checks) to inspect the stable case IDs. The totals are four expected acceptances and sixteen expected rejections. Each observation must preserve execution status separately from the archive decision and first failed check. Additional robustness cases belong in a separate suite.
 
 ## What to publish
 

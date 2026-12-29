@@ -3,3 +3,7 @@ docs/donors.json text eol=lf
 studies/PQCR-001/public/* -text
 tests/fixtures/ledger/*.json -text
 tests/fixtures/glass/*.json -text
+tests/vectors/ml-dsa-65.json -text
+evidence/PQCR-001A/** -text
+evidence/PQCR-001A/**/public.key binary
+evidence/PQCR-001A/**/manifest.sig binary
